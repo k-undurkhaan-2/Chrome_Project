@@ -78,7 +78,8 @@ def _check_replay_records(records, counts):
         if not set(record["memory"]).union(missing).issubset(relevant):
             raise ValueError("observation outside supplied contract")
         if record["mapped"]:
-            if set(missing).intersection(words):
+            # Probe this record's missing keys against the global word index.
+            if any(key in words for key in missing):
                 raise ValueError("unavailable observation conflicts with supplied word")
             if any(record["addr"] + offset not in words and record["addr"] + offset not in missing
                    for offset in offsets):
