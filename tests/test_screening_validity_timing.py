@@ -410,7 +410,15 @@ def test_scoring_collection_policy_and_write_controls_are_unchanged():
         return source.split(start, 1)[1].split(end, 1)[0]
 
     report = REPORT.read_text(encoding="utf-8")
-    assert report.split("function MVP0.run(", 1)[0] == previous(REPORT).split("function MVP0.run(", 1)[0]
+    # Permit only the measured deferral of otherwise discarded text-chunk tables.
+    # The classification, consumed chunks and every other policy byte stay fixed.
+    expected_report = previous(REPORT).replace(
+        "      local text_chunks = collect_adjacent_text_chunks(info.value)\n", "", 1
+    ).replace(
+        "        for _, chunk in ipairs(text_chunks) do\n",
+        "        -- Chunk counts are consumed only for fields classified as text-like.\n"
+        "        for _, chunk in ipairs(collect_adjacent_text_chunks(info.value)) do\n", 1)
+    assert report.split("function MVP0.run(", 1)[0] == expected_report.split("function MVP0.run(", 1)[0]
     collector = COLLECTOR.read_text(encoding="utf-8")
     def collection_policy(source):
         # R1 removes one unused retained score tree; all policy code stays frozen.

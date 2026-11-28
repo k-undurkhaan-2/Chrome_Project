@@ -1507,7 +1507,6 @@ local function analyze_advanced_layout(features)
 
       local ascii_textish_word = is_ascii_textish_word(info.value)
       local utf16_word = is_utf16ish_word(info.value)
-      local text_chunks = collect_adjacent_text_chunks(info.value)
       local text_like_field =
         not strong_pointer_evidence
         and (
@@ -1538,7 +1537,8 @@ local function analyze_advanced_layout(features)
         if utf16_word then
           utf16_word_count = utf16_word_count + 1
         end
-        for _, chunk in ipairs(text_chunks) do
+        -- Chunk counts are consumed only for fields classified as text-like.
+        for _, chunk in ipairs(collect_adjacent_text_chunks(info.value)) do
           text_chunk_counts[chunk] = (text_chunk_counts[chunk] or 0) + 1
         end
       end
