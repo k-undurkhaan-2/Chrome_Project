@@ -45,3 +45,6 @@ docs/codex_tasks/
 # Product closure: isolated checkout, generated candidate and private receipts.
 /reports/2026-11-26/g1-alpha-product-closure-local/
 /reports/2026-11-26/g1pc-*/
+
+# CER initial-pool captures, native cache and disposable integration evidence.
+/reports/*/cer-pool-*/
