@@ -18,6 +18,11 @@ if (-not $SdkDirectory) {
     }
 }
 $sdkHeader = (Resolve-Path -LiteralPath (Join-Path $SdkDirectory 'cer.hpp')).Path
+if ((Get-Content -LiteralPath $sdkHeader -Raw) -notmatch 'inline\s+std::string\s+query_regions\s*\(') {
+    throw 'The selected CER SDK lacks regions-query. Use the updated CLI package and its matching SDK, or pass -SdkDirectory explicitly.'
+}
+$cerVersion = (& $cerExecutable --version | Out-String).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Cannot read CER version.' }
 if (-not $OutputDirectory) {
     $OutputDirectory = Join-Path $repository ('reports/{0}/cer-pool-dll' -f (Get-Date -Format 'yyyy-MM-dd'))
 }
@@ -80,7 +85,9 @@ $manifest = [ordered]@{
     schema = 'cer-pool-build/v1'
     built_at_utc = [DateTime]::UtcNow.ToString('o')
     architecture = 'x64'
-    abi_version = 2
+    abi_version = 3
+    required_snapshot_version = 3
+    required_control_operation = 'regions-query'
     configuration = 'Release, C++17, static MSVC runtime'
     dll = $dll
     dll_sha256 = (Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash
@@ -89,10 +96,11 @@ $manifest = [ordered]@{
     sdk_header = $sdkHeader
     sdk_sha256 = (Get-FileHash -LiteralPath $sdkHeader -Algorithm SHA256).Hash
     cer_executable = $cerExecutable
+    cer_version = $cerVersion
     cer_sha256 = (Get-FileHash -LiteralPath $cerExecutable -Algorithm SHA256).Hash
     compiler = $compiler
 }
 $manifestPath = Join-Path $destination 'build.json'
 [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 4) + "`n", [Text.UTF8Encoding]::new($false))
-Write-Host "Built CER V2 x64 DLL: $dll"
+Write-Host "Built CER V3 x64 DLL with native region metadata: $dll"
 [PSCustomObject]@{ DllPath = $dll; BuildManifest = $manifestPath }

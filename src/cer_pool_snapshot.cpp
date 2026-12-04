@@ -1,4 +1,4 @@
-// Build the x64 CER V2 DLL with Build-CerPoolSnapshot.ps1; launch it with
+// Build the x64 CER V3 DLL with Build-CerPoolSnapshot.ps1; launch it with
 // Invoke-CerPoolSnapshot.ps1. Direct `cer cpp` compilation is also supported.
 // Foreground in-process execution owns stdin. No target writes are performed.
 #include "cer.hpp"
@@ -254,11 +254,23 @@ bool contains(const Config& config, std::uint64_t count, std::uint64_t address) 
     return false;
 }
 
-int run(const CeApiV2& api) {
+int run(const CeApiV3& api) {
     check_invocation();
-    const auto& base = api.base;
+    const auto& base = api.base.base;
+    // ABI V3 predates native region metadata. Probe the actual operation rather
+    // than accepting an ABI/version number as proof of this newer capability.
+    // An empty range list performs no target-memory query. The snapshot itself
+    // owns the observations for all windows, including intersecting boundaries.
+    std::string capability;
+    try {
+        capability = cer::query_regions(api, {});
+    } catch (const std::exception& error) {
+        throw std::runtime_error(std::string("BLOCKED_BY_CER_REGION_METADATA_CONTRACT: ") +
+            "CER must support regions-query and V3 candidate-window region observations. " + error.what());
+    }
     print("Full initial candidate pool + candidate-windows capture\n"
-          "One exact scan; all matches; one fixed frame; ground truth is requested AFTER capture.\n");
+          "One exact scan; all matches; one fixed frame with native region metadata.\n"
+          "Ground truth is requested AFTER capture.\n");
     const auto config = configure(base);
     const auto output = config.output.generic_u8string();
     print("Output: " + output + "\n");
@@ -266,11 +278,16 @@ int run(const CeApiV2& api) {
         ",\"mode\":\"exact\",\"epsilon\":0,\"alignment\":" + std::to_string(config.alignment) +
         ",\"start\":" + json(hex(config.start)) + ",\"end\":" + json(hex(config.end)) +
         ",\"before\":" + std::to_string(config.before) + ",\"after\":" + std::to_string(config.after) + "}";
-    const std::string prefix = "{\"schema\":\"cer-initial-pool/v1\",\"scan_request\":" + config_json +
+    const std::string prefix = "{\"schema\":\"cer-initial-pool/v2\",\"scan_request\":" + config_json +
         ",\"pool_file\":\"initial-pool.bin\",\"pool_encoding\":\"little-endian u64 addresses, no header\",\"value_width\":" +
-        std::to_string(config.type.width) + ",\"snapshot\":\"windows.cersnap\",\"annotation\":\"annotation.json\"";
+        std::to_string(config.type.width) + ",\"snapshot\":\"windows.cersnap\",\"annotation\":\"annotation.json\","
+        "\"required_snapshot_version\":3,\"region_metadata\":{\"source\":\"snapshot-frame\",\"frame\":0,"
+        "\"bounds\":\"[base,base+size)\",\"raw_fields\":[\"state\",\"protect\",\"type\",\"allocation_base\",\"allocation_protect\"],"
+        "\"validity\":\"win32.valid_fields\",\"completeness\":\"stats.region_metadata_complete\","
+        "\"query\":\"region_query\"}";
     bool captured = false;
     try {
+        write_json(config.output / "region-capability.json", capability);
         write_json(config.output / "capture.json", prefix + ",\"status\":\"scanning\"}");
         Scan scan{base};
         CeScanSpec spec{};
@@ -297,8 +314,8 @@ int run(const CeApiV2& api) {
             ",\"mode\":\"candidate-windows\",\"sampling\":\"fixed\",\"source\":{\"kind\":\"current-scan\"},\"frames\":1,\"before\":" +
             std::to_string(config.before) + ",\"after\":" + std::to_string(config.after) + "}";
         write_json(config.output / "snapshot-request.json", request);
-        print("Saving candidate-windows for every initial candidate...\n");
-        const auto result = cer::capture_snapshot(api, request, scan.handle);
+        print("Saving candidate-windows and intersecting native regions for every initial candidate...\n");
+        const auto result = cer::capture_snapshot(api.base, request, scan.handle);
         if (result.frames_written != 1 || result.total_frames != 1 || result.records != count)
             throw std::runtime_error("Snapshot frame/count does not cover the initial pool");
         const bool complete = discovery_complete && result.complete != 0;
@@ -313,7 +330,9 @@ int run(const CeApiV2& api) {
             json(config.type.name) + ",\"source\":\"operator\",\"other_candidates\":\"unlabeled\"";
         write_json(config.output / "annotation.json", annotation_prefix + ",\"status\":\"pending\",\"ground_truth_address\":null}");
         print("Capture finished. " + std::to_string(count) + " candidate windows saved.\n");
-        if (!complete) print("INCOMPLETE: some discovery/window bytes could not be read. Inspect frame statistics and validity masks.\n");
+        print("Region bounds, state/protect/type and allocation properties are stored in the snapshot frame.\n"
+              "Use win32.valid_fields before consuming raw fields; inspect region_query for timing and gaps.\n");
+        if (!complete) print("INCOMPLETE: discovery, window bytes or region metadata are incomplete. Inspect frame statistics, validity masks and region_query errors.\n");
         std::uint64_t truth = 0;
         for (;;) {
             const auto value = input(base, "Known ground-truth address (hexadecimal, with or without 0x): ");
@@ -343,4 +362,4 @@ int run(const CeApiV2& api) {
 }
 } // namespace pool_snapshot
 
-CER_ENTRY_V2(pool_snapshot::run)
+CER_ENTRY_V3(pool_snapshot::run)

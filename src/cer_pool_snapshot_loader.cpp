@@ -11,7 +11,7 @@ struct Library {
     ~Library() { if (handle) FreeLibrary(handle); }
 };
 
-int run(const CeApiV2& api) {
+int run(const CeApiV3& api) {
     constexpr auto variable = L"CER_POOL_SNAPSHOT_DLL";
     const DWORD size = GetEnvironmentVariableW(variable, nullptr, 0);
     if (!size) throw std::runtime_error("CER_POOL_SNAPSHOT_DLL is missing; use Invoke-CerPoolSnapshot.ps1");
@@ -26,9 +26,9 @@ int run(const CeApiV2& api) {
     if (!library.handle)
         throw std::runtime_error("Cannot load capture DLL; Win32=" + std::to_string(GetLastError()));
     // FARPROC is an untyped Windows export. memcpy avoids incompatible-function-
-    // cast warnings; these exact signatures are the public CER V2 ABI.
+    // cast warnings; these exact signatures are the public CER V3 ABI.
     using Version = std::uint32_t (*)();
-    using Entry = int (*)(const CeApiV2*);
+    using Entry = int (*)(const CeApiV3*);
     Version version = nullptr;
     Entry entry = nullptr;
     auto version_address = GetProcAddress(library.handle, "ce_script_abi_version");
@@ -36,10 +36,10 @@ int run(const CeApiV2& api) {
     static_assert(sizeof(version) == sizeof(version_address) && sizeof(entry) == sizeof(entry_address));
     std::memcpy(&version, &version_address, sizeof(version));
     std::memcpy(&entry, &entry_address, sizeof(entry));
-    if (!version || !entry || version() != 2)
-        throw std::runtime_error("Capture DLL must export ce_script_abi_version=2 and ce_script_main");
+    if (!version || !entry || version() != 3)
+        throw std::runtime_error("Capture DLL must export ce_script_abi_version=3 and ce_script_main");
     return entry(&api);
 }
 }
 
-CER_ENTRY_V2(run)
+CER_ENTRY_V3(run)

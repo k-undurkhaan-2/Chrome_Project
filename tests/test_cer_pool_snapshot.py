@@ -67,9 +67,11 @@ def capture(target, cache, output, *, entry, before=16, after=32, alignment=1,
             start=None, end=None, answers=None, mode="inproc"):
     if answers is None:
         answers = [hex(target["truth"])]
+    scan_start = target["start"] if start is None else start
+    scan_end = target["end"] if end is None else end
     entries = [str(before), str(after), str(alignment),
-               hex(target["start"] if start is None else start),
-               hex(target["end"] if end is None else end), str(output), *answers]
+               hex(scan_start) if isinstance(scan_start, int) else scan_start,
+               hex(scan_end) if isinstance(scan_end, int) else scan_end, str(output), *answers]
     command = [str(CER), "--pid", str(target["pid"]), *entry[0],
                "--mode", mode, "--timeout-ms", "180000"]
     if entry[0][0] == "cpp":
@@ -100,6 +102,47 @@ def load_dataset(directory):
     return dataset
 
 
+def native_region(target, address):
+    """Independent read-only Win32 oracle; production collection uses CER only."""
+    class MemoryBasicInformation(ctypes.Structure):
+        _fields_ = [("BaseAddress", ctypes.c_void_p), ("AllocationBase", ctypes.c_void_p),
+                    ("AllocationProtect", ctypes.c_uint32), ("PartitionId", ctypes.c_uint16),
+                    ("RegionSize", ctypes.c_size_t), ("State", ctypes.c_uint32),
+                    ("Protect", ctypes.c_uint32), ("Type", ctypes.c_uint32)]
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+    kernel.OpenProcess.restype = ctypes.c_void_p
+    kernel.VirtualQueryEx.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
+                                      ctypes.POINTER(MemoryBasicInformation), ctypes.c_size_t]
+    kernel.VirtualQueryEx.restype = ctypes.c_size_t
+    kernel.CloseHandle.argtypes = [ctypes.c_void_p]
+    kernel.CloseHandle.restype = ctypes.c_int
+    handle = kernel.OpenProcess(0x0400, False, target["pid"])
+    assert handle, ctypes.get_last_error()
+    try:
+        info = MemoryBasicInformation()
+        assert kernel.VirtualQueryEx(handle, address, ctypes.byref(info), ctypes.sizeof(info)) == ctypes.sizeof(info)
+        return {name: getattr(info, name) for name, _ in info._fields_}
+    finally:
+        assert kernel.CloseHandle(handle)
+
+
+def assert_region_matches_native(region, target):
+    expected = native_region(target, int(region["base"], 16))
+    assert int(region["base"], 16) == expected["BaseAddress"]
+    assert region["size"] == expected["RegionSize"]
+    raw = region["win32"]
+    fields = [("state", "State", 1), ("protect", "Protect", 2), ("type", "Type", 4),
+              ("allocation_base", "AllocationBase", 8), ("allocation_protect", "AllocationProtect", 16)]
+    for name, native_name, bit in fields:
+        assert name in raw
+        if raw["valid_fields"] & bit:
+            actual = int(raw[name], 16) if name == "allocation_base" else raw[name]
+            assert actual == expected[native_name], (name, actual, expected[native_name])
+    return raw
+
+
 def test_entire_unaligned_pool_and_separate_positive_label(target, cache, tmp_path, entry):
     output = tmp_path / "full pool 中文 & spaces"
     result = capture(target, cache, output, entry=entry)
@@ -110,6 +153,10 @@ def test_entire_unaligned_pool_and_separate_positive_label(target, cache, tmp_pa
     assert summary["initial_candidates"] == summary["captured_candidates"] == 9001
     assert summary["scan_request"]["value_type"] == "f32"
     assert summary["scan_request"]["value"] == "100"
+    assert summary["schema"] == "cer-initial-pool/v2"
+    assert summary["required_snapshot_version"] == 3
+    assert summary["region_metadata"]["bounds"] == "[base,base+size)"
+    assert read_json(output / "region-capability.json")["complete"] is True
     rows = [row[0] for row in struct.iter_unpack("<Q", (output / "initial-pool.bin").read_bytes())]
     assert rows == [target["first"] + i * 8 for i in range(9001)]
     dataset = load_dataset(output / "windows.cersnap")
@@ -121,6 +168,24 @@ def test_entire_unaligned_pool_and_separate_positive_label(target, cache, tmp_pa
     discovery = list(struct.iter_unpack("<Qf", (frame_dir / "discovery.bin").read_bytes()))
     assert discovery == [(address, 100.0) for address in rows]
     assert frame["stats"]["discovery_complete"] is True
+    assert frame["version"] == 3
+    assert frame["stats"]["region_metadata_complete"] is True
+    assert frame["region_query"]["errors"] == []
+    assert frame["started_us"] <= frame["region_query"]["started_us"] <= frame["region_query"]["finished_us"] <= frame["finished_us"]
+    assert len(frame["regions"]) == 1
+    region = frame["regions"][0]
+    raw = assert_region_matches_native(region, target)
+    assert int(region["base"], 16) == target["base"]
+    assert region["size"] == target["span"]  # Original region, not clipped to a window.
+    assert raw["valid_fields"] == 31
+    assert raw["state"] == 0x1000 and raw["protect"] == 0x04 and raw["type"] == 0x20000
+    assert int(raw["allocation_base"], 16) == target["allocation"] != target["base"]
+    assert raw["allocation_protect"] == 0x01 != raw["protect"]
+    for sample in samples:
+        metadata = dataset.window_regions(0, int(sample["window_start"], 16), sample["window_length"])
+        assert metadata["region_metadata_complete"] is True
+        assert metadata["regions"] == [region]
+        assert metadata["region_query_errors"] == []
     annotation = read_json(output / "annotation.json")
     assert annotation["status"] == "labeled"
     assert annotation["ground_truth_address"] == f"0x{target['truth']:016X}"
@@ -172,6 +237,42 @@ def test_unreadable_window_keeps_candidate_and_reports_incomplete(target, cache,
     assert read_json(output / "annotation.json")["in_initial_pool"] is True
     dataset = load_dataset(output / "windows.cersnap")
     assert dataset.frame(0)["stats"]["capture_complete"] is False
+    assert dataset.frame(0)["stats"]["region_metadata_complete"] is True
+    regions = dataset.frame(0)["regions"]
+    assert len(regions) == 2
+    assert [assert_region_matches_native(region, target)["protect"] for region in regions] == [0x01, 0x04]
+
+
+@pytest.mark.parametrize("boundary", ["guard", "reserved"])
+def test_window_preserves_cross_region_properties(target, cache, tmp_path, entry, boundary):
+    address = target[f"{boundary}_truth"]
+    output = tmp_path / boundary
+    result = capture(target, cache, output, entry=entry, start=address, end=address + 4,
+                     answers=[hex(address)])
+    assert result.returncode != 0  # Missing bytes must not be hidden by complete metadata.
+    summary = read_json(output / "capture.json")
+    assert summary["status"] == "captured" and summary["complete"] is False
+    assert summary["initial_candidates"] == summary["captured_candidates"] == 1
+    assert read_json(output / "annotation.json")["in_initial_pool"] is True
+    dataset = load_dataset(output / "windows.cersnap")
+    frame = dataset.frame(0)
+    assert frame["stats"]["capture_complete"] is False
+    assert frame["stats"]["region_metadata_complete"] is True
+    metadata = dataset.window_regions(0, address - 16, 16 + 4 + 32)
+    assert metadata["region_metadata_complete"] is True
+    assert metadata["region_query_errors"] == []
+    assert len(metadata["regions"]) == 2
+    raw = [assert_region_matches_native(region, target) for region in metadata["regions"]]
+    assert raw[0]["state"] == 0x1000 and raw[0]["protect"] == 0x04
+    if boundary == "guard":
+        assert raw[1]["state"] == 0x1000 and raw[1]["protect"] == 0x104
+        assert raw[1]["valid_fields"] == 31
+    else:
+        assert raw[1]["state"] == 0x2000
+        assert raw[1]["valid_fields"] == 29  # Reserved Protect is undefined.
+        assert int(raw[1]["allocation_base"], 16) == target["reserved_allocation"]
+        assert raw[1]["allocation_protect"] == 0x01
+    assert not metadata["regions"][1]["readable"]
 
 
 def test_zero_results_still_records_independent_truth(target, cache, tmp_path, entry):
@@ -211,12 +312,36 @@ def test_default_windows_and_alignment_include_every_candidate(target, cache, tm
     assert read_json(output / "capture.json")["initial_candidates"] == 9001
 
 
+def test_default_process_scan_retains_all_fixture_candidates(target, cache, tmp_path):
+    output = tmp_path / "whole-process"
+    entry = (["dll", "run", str(Path(os.environ["CER_POOL_DLL"]).resolve())], os.environ.copy())
+    result = capture(target, cache, output, entry=entry, before="", after="", alignment="",
+                     start="", end="")
+    # Default windows cross the fixture's no-access/guard/reserved boundaries.
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = read_json(output / "capture.json")
+    assert summary["status"] == "captured", result.stdout + result.stderr
+    assert summary["scan_request"]["start"] == "0x0000000000000000"
+    assert summary["scan_request"]["end"] == "0xFFFFFFFFFFFFFFFF"
+    assert summary["complete"] is False
+    rows = [row[0] for row in struct.iter_unpack("<Q", (output / "initial-pool.bin").read_bytes())]
+    assert rows == sorted(set(rows))
+    assert summary["initial_candidates"] == summary["captured_candidates"] == len(rows)
+    expected = {target["first"] + i * 8 for i in range(target["count"])}
+    expected.update(target[key] for key in ("boundary", "guard_truth", "reserved_truth"))
+    assert expected.issubset(rows)
+    dataset = load_dataset(output / "windows.cersnap")
+    assert [int(sample["address"], 16) for sample in dataset.iter_samples(0)] == rows
+    assert dataset.frame(0)["stats"]["region_metadata_complete"] is True
+    assert read_json(output / "annotation.json")["in_initial_pool"] is True
+
+
 def test_dll_exports_and_build_receipt():
     dll_path = Path(os.environ["CER_POOL_DLL"])
     library = ctypes.WinDLL(str(dll_path))
     try:
         library.ce_script_abi_version.restype = ctypes.c_uint32
-        assert library.ce_script_abi_version() == 2
+        assert library.ce_script_abi_version() == 3
         library.ce_script_main.argtypes = [ctypes.c_void_p]
         library.ce_script_main.restype = ctypes.c_int
         assert library.ce_script_main(None) == -1
@@ -226,10 +351,16 @@ def test_dll_exports_and_build_receipt():
         assert struct.unpack_from("<H", image, pe + 4)[0] == 0x8664
         assert struct.unpack_from("<H", image, pe + 22)[0] & 0x2000
         manifest = read_json(dll_path.with_name("build.json"))
+        assert manifest["abi_version"] == 3
+        assert manifest["required_snapshot_version"] == 3
+        assert manifest["required_control_operation"] == "regions-query"
         assert manifest["dll_sha256"].lower() == hashlib.sha256(image).hexdigest()
         assert manifest["source_sha256"].lower() == hashlib.sha256((ROOT / "src/cer_pool_snapshot.cpp").read_bytes()).hexdigest()
         assert Path(manifest["cer_executable"]).resolve() == CER.resolve()
         assert manifest["cer_sha256"].lower() == hashlib.sha256(CER.read_bytes()).hexdigest()
+        assert manifest["sdk_sha256"].lower() == hashlib.sha256(Path(manifest["sdk_header"]).read_bytes()).hexdigest()
+        version = subprocess.run([str(CER), "--version"], capture_output=True, text=True, check=True, timeout=15)
+        assert manifest["cer_version"] == version.stdout.strip()
     finally:
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel.FreeLibrary.argtypes = [ctypes.c_void_p]
