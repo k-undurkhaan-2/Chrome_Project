@@ -59,5 +59,5 @@ try {
     Pop-Location
 }
 if ($captureExitCode -ne 0) {
-    throw 'Capture did not finish with complete data and a saved annotation. Inspect the printed output directory and completeness fields.'
+    throw 'Collection operation FAILED. Inspect operation.json, the explicit error and any previously published results. Completeness and annotation status are recorded separately.'
 }

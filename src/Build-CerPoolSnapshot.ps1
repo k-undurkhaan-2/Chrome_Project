@@ -81,6 +81,8 @@ try {
     }
 }
 
+$license = Join-Path $destination 'nlohmann-json-LICENSE.txt'
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'vendor/nlohmann/LICENSE.MIT') -Destination $license -Force
 $manifest = [ordered]@{
     schema = 'cer-pool-build/v1'
     built_at_utc = [DateTime]::UtcNow.ToString('o')
@@ -88,11 +90,20 @@ $manifest = [ordered]@{
     abi_version = 3
     required_snapshot_version = 3
     required_control_operation = 'regions-query'
+    collector_schema = 'cer-initial-pool/v3'
+    runtime_license = 'nlohmann-json-LICENSE.txt'
     configuration = 'Release, C++17, static MSVC runtime'
     dll = $dll
     dll_sha256 = (Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash
     source = $source
     source_sha256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+    dependencies = @(
+        [ordered]@{
+            path = Join-Path $PSScriptRoot 'vendor/nlohmann/json.hpp'
+            version = 'nlohmann/json v3.12.0'
+            sha256 = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'vendor/nlohmann/json.hpp') -Algorithm SHA256).Hash
+        }
+    )
     sdk_header = $sdkHeader
     sdk_sha256 = (Get-FileHash -LiteralPath $sdkHeader -Algorithm SHA256).Hash
     cer_executable = $cerExecutable
@@ -102,5 +113,7 @@ $manifest = [ordered]@{
 }
 $manifestPath = Join-Path $destination 'build.json'
 [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 4) + "`n", [Text.UTF8Encoding]::new($false))
+$package = Join-Path $destination 'cer_pool_snapshot.zip'
+Compress-Archive -LiteralPath $dll, $manifestPath, $license -DestinationPath $package -Force
 Write-Host "Built CER V3 x64 DLL with native region metadata: $dll"
-[PSCustomObject]@{ DllPath = $dll; BuildManifest = $manifestPath }
+[PSCustomObject]@{ DllPath = $dll; BuildManifest = $manifestPath; PackagePath = $package }

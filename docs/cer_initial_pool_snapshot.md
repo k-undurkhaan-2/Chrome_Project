@@ -7,8 +7,10 @@ This collector produces a fixed dataset for offline algorithm development:
 3. Pass that same native scan handle to CER `candidate-windows`, using
    `source=current-scan`, `sampling=fixed`, and one V3 frame. Save every full
    native region intersecting those windows, including its raw Windows fields.
-4. After capture finishes, prompt for one known ground-truth address and save
-   it separately to `annotation.json`.
+4. Verify saved files, process identity and every pool/selection address. Compare
+   original and captured scalar bytes from disk, with no additional target read.
+5. After capture and verification finish, prompt for one known ground-truth
+   address and save it separately to `annotation.json`, or retain an unlabeled case.
 
 There is no ranking, top-N limit, rescan, or target write. The default alignment
 is one byte, so unaligned float matches are included. The default scan covers
@@ -34,9 +36,13 @@ The default destination is
 `D:\armedforces.io-v2\reports\YYYY-MM-DD\cer-pool-dll\cer_pool_snapshot.dll`.
 The DLL exports `ce_script_abi_version()` returning `3` and
 `ce_script_main(const CeApiV3*)`. It uses C++17, the x64 ABI and the static MSVC
-runtime. `build.json` records source/SDK/CLI/DLL SHA-256 values, CLI version,
+runtime. `build.json` records source/SDK/dependency/CLI/DLL SHA-256 values, CLI version,
 required snapshot version/control operation and compiler path.
 The build uses `/W4 /WX /O2`; compiler warnings fail the build.
+It also produces `cer_pool_snapshot.zip` containing the DLL, build receipt and
+the bundled JSON parser's license. Keep `nlohmann-json-LICENSE.txt` with the DLL
+when redistributing the package. The parser is compiled in; capture still needs
+no compiler, Python installation or separate JSON runtime.
 
 Before asking for configuration, the collector probes the `regions-query`
 operation with an empty range list. This performs no target-memory query. Older
@@ -51,11 +57,11 @@ the collector; the launcher loads the supplied DLL without recompiling it.
 
 ## Capture interactively
 
-For the DLL built on 2026-12-04:
+For the DLL built on 2026-12-05:
 
 ```powershell
 & 'D:\armedforces.io-v2\src\Invoke-CerPoolSnapshot.ps1' `
-    -DllPath 'D:\armedforces.io-v2\reports\2026-12-04\cer-pool-dll\cer_pool_snapshot.dll'
+    -DllPath 'D:\armedforces.io-v2\reports\2026-12-05\cer-pool-dll\cer_pool_snapshot.dll'
 ```
 
 The launcher first asks for the target PID. Alternatively pass
@@ -74,12 +80,14 @@ The collector prompts in this order; Enter accepts each bracketed default:
 | Scan start | `0x0000000000000000`, inclusive |
 | Scan end | `0xFFFFFFFFFFFFFFFF`, exclusive |
 | New output directory | A unique `reports/YYYY-MM-DD/cer-pool-...` directory |
-| Known ground-truth address | Required **after** scan and window publication |
+| Known ground-truth address | Asked **after** capture and verification; Enter/`skip` leaves an unlabeled case |
 
 The default window is `[address - 256, address + 4 + 256)`, 516 bytes in total.
 Sizes can be changed for each run. Start/end and truth addresses are hexadecimal
 with or without `0x`; sizes/alignment are decimal unless prefixed with `0x`.
 Existing output directories are rejected so a new run cannot overwrite a case.
+Malformed parameters, out-of-range values and address arithmetic overflow stop
+the operation with an explicit `FAILED` error; they are not silently retried.
 
 The current distribution executable supports native `dll run`. The launcher
 detects it from `--help` and loads the built DLL directly, without invoking a
@@ -104,7 +112,7 @@ With the current CLI, the equivalent direct command is:
 
 ```powershell
 & 'D:\Projects\cheat-engine-in-rust\target\dist\cer\cer.exe' --pid 1234 `
-    dll run 'D:\armedforces.io-v2\reports\2026-12-04\cer-pool-dll\cer_pool_snapshot.dll' `
+    dll run 'D:\armedforces.io-v2\reports\2026-12-05\cer-pool-dll\cer_pool_snapshot.dll' `
     --mode inproc --timeout-ms 7200000
 ```
 
@@ -112,13 +120,16 @@ With the current CLI, the equivalent direct command is:
 
 | File | Contents |
 | --- | --- |
-| `capture.json` | `cer-initial-pool/v2`: scan/window parameters, counts, status, overall completeness and region-field locations |
-| `scan.json` | Native scan status, candidate count and discovery completeness |
+| `capture.json` | `cer-initial-pool/v3`: parameters, counts, three independent completeness flags, overall completeness, pool-evaluation eligibility and validation/change summaries |
+| `operation.json` | Execution state and phase, including `FAILED` and an explicit error when the operation cannot safely continue |
+| `scan.json` | Native scan status, count, discovery completeness, statistics and original scan provenance |
 | `region-capability.json` | Empty-range native query response proving operation availability; not the sampled region data |
 | `initial-pool.bin` | Every initial address as a little-endian unsigned 64-bit integer; no header or values, exactly `count * 8` bytes |
 | `snapshot-request.json` | Exact request used for the fixed candidate-window capture |
 | `windows.cersnap/` | V3 manifest, process identity, immutable selection, original scan values, window bytes, byte validity, native regions and observation times |
 | `annotation.json` | Independent ground-truth label; never an input to discovery or window selection |
+| `value-observations.jsonl` | One row per candidate: original/captured f32 bytes, captured byte validity, both observation intervals and `changed`/`unchanged`/`unknown` |
+| `snapshot-verification.log` | Output from the same CLI's offline `snapshot verify` command |
 
 `windows.cersnap` is a directory, not a single file. Its manifest identifies the
 published frame directory. In that frame, `selection.bin` preserves every
@@ -163,12 +174,42 @@ readable bytes. Overall `capture.json.complete` requires all three. Queries and
 byte reads happen at different times; neither the collector nor CER freezes the
 target into an atomic snapshot.
 
-Once capture has been published, the collector releases the scan handle and
-creates a pending annotation before prompting. Successful annotation contains:
+## Failure, completeness and annotation policy
+
+The collector uses the following independent states. A nonzero process exit
+means an execution failure; it is not an indicator of whether all requested
+memory bytes were readable or a label was supplied.
+
+| Condition | Recorded state | Handling |
+| --- | --- | --- |
+| Invalid parameters, address overflow, process identity mismatch, file validation failure, inconsistent pool/selection, or unreliable saving | `operation.json.status=FAILED` and an explicit error; `capture.json.status=FAILED` if a validated capture was not yet published | Stop and preserve already-published files |
+| Read gaps in the intended discovery scope could omit candidates | `discovery_complete=false`, `eligible_for_complete_pool_evaluation=false` | Save partial data; do not evaluate it as a complete initial pool |
+| Unreadable bytes in selected windows | `capture_complete=false` | Save addresses, available bytes and validity; assess usability for the analysis's required fields |
+| Region query errors or uncovered selected intervals | `region_metadata_complete=false` | Retain observed attributes and explicit query gaps; do not infer missing attributes |
+| Reserved/free regions with undefined fields | `win32.valid_fields` excludes those fields | Known state, not a query failure |
+| Missing annotation, truth outside the pool, or zero matches | Separate annotation/recall state | No change to any completeness flag |
+| Scalar value changes after discovery | Two persisted observations and `change_status` | No change to completeness because the value changed |
+
+`complete` is a convenient conjunction of the three completeness flags.
+`eligible_for_complete_pool_evaluation` describes candidate-coverage eligibility
+only; it does not certify labels or analysis-specific feature availability.
+Published partial cases, zero hits, skipped labels and recall misses return
+success. The PowerShell launcher throws only for an execution failure.
+
+Before recording `CAPTURED`, the collector invokes the same CER executable's
+offline verifier in a hidden child process with no target attachment or shared
+interactive stdin. It then compares PID, creation time and pointer width to
+the retained scan provenance, and streams every initial-pool, selection and
+discovery record to check addresses, order, value type and window bounds.
+Sidecars and the pool are flushed before atomic publication. The initial pool
+has a SHA-256 receipt and is checked again before using it for annotation.
+
+Once verification succeeds, the collector creates a pending annotation before
+prompting. A successful positive annotation contains:
 
 ```json
 {
-  "schema": "cer-ground-truth/v1",
+  "schema": "cer-ground-truth/v2",
   "snapshot": "windows.cersnap",
   "frame": 0,
   "value_type": "f32",
@@ -178,23 +219,35 @@ creates a pending annotation before prompting. Successful annotation contains:
   "label": "positive",
   "ground_truth_address": "0x0000000012345678",
   "in_initial_pool": true,
+  "recall_status": "in_pool",
   "candidate_key": "address:0000000012345678:08"
 }
 ```
 
-The address above is illustrative. Invalid or overflowing hexadecimal input is
-prompted again. A valid truth address outside the pool is still recorded, with
-`in_initial_pool=false` and `candidate_key=null`; no candidate is inserted and
-no new scan runs. All other candidates remain unlabeled. An EOF leaves the
-published dataset and `status=pending`, `ground_truth_address=null`; the process
-returns a failure instead of inventing a label.
+The address above is illustrative. Invalid or overflowing truth input stops
+annotation with `FAILED`; the validated capture retains its original flags.
+A valid truth address outside the pool records `in_initial_pool=false`,
+`recall_status=not_in_pool` and `candidate_key=null`. No candidate is inserted.
+All other candidates remain unlabeled. Enter or `skip` records `status=unlabeled`,
+`reason=operator_skipped`, `recall_status=unassessed` and a null truth address.
+EOF at this prompt records the same unlabeled state with `reason=input_ended`.
+Both cases finish successfully. EOF during required capture configuration is
+an input failure. A pending label indicates interruption before annotation
+publication, not incomplete scanning.
 
-Incomplete reads or region queries retain the candidate set, validity and explicit
-`complete=false`. The answer can still be saved after that capture; the command
-returns nonzero to distinguish this result from a complete, labeled case. A
-capture failure before publication does not request truth. Previously published
-CER frames survive subsequent errors. Check `capture.json`, `scan.json`,
-`annotation.json` and the CER frame statistics together.
+After an annotation or later save failure, `operation.json` records the failure
+while `capture.json` and the published snapshot retain their validated state.
+If the filesystem also prevents saving the error, the CLI prints it and returns
+failure. Check operation state, capture flags, annotation and frame statistics
+together; do not classify datasets solely by exit code.
+
+`value-observations.jsonl` derives its two observations from `discovery.bin` and
+the captured payload/validity blocks. The join streams ordered candidates and
+holds one block in memory. A scalar is `changed` or `unchanged` only if all four
+captured bytes are valid; otherwise it is `unknown`, even if placeholder bytes
+differ. Discovery times and contributing capture-block times are preserved.
+These are exact raw f32 bytes, not substituted query values. No target reread
+is performed for this comparison or for the truth label.
 
 ## Offline verification and algorithm input
 
@@ -202,7 +255,7 @@ Replace the example case directory with the printed output directory:
 
 ```powershell
 & 'D:\Projects\cheat-engine-in-rust\target\dist\cer\cer.exe' snapshot verify `
-    'D:\armedforces.io-v2\reports\2026-12-04\cer-pool-example\windows.cersnap'
+    'D:\armedforces.io-v2\reports\2026-12-05\cer-pool-example\windows.cersnap'
 ```
 
 The CER Python SDK can read the dataset without a live process:
@@ -214,7 +267,7 @@ import sys
 sys.path.insert(0, r"D:\Projects\cheat-engine-in-rust\target\dist\cer\sdk\python")
 from cer_snapshot import Dataset
 
-case = Path(r"D:\armedforces.io-v2\reports\2026-12-04\cer-pool-example")
+case = Path(r"D:\armedforces.io-v2\reports\2026-12-05\cer-pool-example")
 dataset = Dataset(case / "windows.cersnap")
 dataset.verify()
 assert dataset.frame(0)["version"] == 3
@@ -264,12 +317,19 @@ An additional direct-DLL test accepts all scan/window defaults, scans the whole
 fixture process, and checks that every known fixture candidate survives into
 the saved selection even when some windows have unreadable bytes.
 
+The test-only `cer_pool_fault_driver.cpp` wraps real CER callbacks against the
+owned fixture. It injects discovery/query gaps, a known free-region observation,
+file corruption, identity and pool disagreements, and a save failure after
+capture publication. It also changes one owned f32 between scan and capture,
+restores it afterward, and simulates an unreadable scalar byte. The production
+DLL contains neither these hooks nor target-memory writes.
+
 ```powershell
 $env:CER_POOL_NATIVE_TESTS = '1'
-$env:CER_POOL_DLL = 'D:\armedforces.io-v2\reports\2026-12-04\cer-pool-dll\cer_pool_snapshot.dll'
+$env:CER_POOL_DLL = 'D:\armedforces.io-v2\reports\2026-12-05\cer-pool-dll\cer_pool_snapshot.dll'
 & 'D:\armedforces.io-v2\.venv\Scripts\python.exe' -B -m pytest `
     'D:\armedforces.io-v2\tests\test_cer_pool_snapshot.py' -q `
-    --basetemp 'D:\armedforces.io-v2\reports\2026-12-04\cer-pool-tests-manual-01'
+    --basetemp 'D:\armedforces.io-v2\reports\2026-12-05\cer-pool-tests-manual-01'
 ```
 
 Use a fresh `--basetemp` path for each retained run. Generated DLL/cache/capture

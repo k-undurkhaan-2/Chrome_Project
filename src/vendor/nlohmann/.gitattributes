@@ -1,0 +1,3 @@
+# Preserve the exact licensed upstream bytes, including upstream whitespace.
+json.hpp -text -whitespace
+LICENSE.MIT -text -whitespace

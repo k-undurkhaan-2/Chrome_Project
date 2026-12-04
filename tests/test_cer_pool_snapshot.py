@@ -15,6 +15,7 @@ import struct
 import subprocess
 import sys
 import shutil
+import zipfile
 
 import pytest
 
@@ -148,12 +149,19 @@ def test_entire_unaligned_pool_and_separate_positive_label(target, cache, tmp_pa
     result = capture(target, cache, output, entry=entry)
     assert result.returncode == 0, result.stdout + result.stderr
     summary = read_json(output / "capture.json")
-    assert summary["status"] == "captured"
+    assert summary["status"] == "CAPTURED"
     assert summary["complete"] is True
     assert summary["initial_candidates"] == summary["captured_candidates"] == 9001
     assert summary["scan_request"]["value_type"] == "f32"
     assert summary["scan_request"]["value"] == "100"
-    assert summary["schema"] == "cer-initial-pool/v2"
+    assert summary["schema"] == "cer-initial-pool/v3"
+    assert summary["discovery_complete"] is summary["capture_complete"] is summary["region_metadata_complete"] is True
+    assert summary["eligible_for_complete_pool_evaluation"] is True
+    assert read_json(output / "operation.json")["status"] == "COMPLETED"
+    assert summary["validation"] == {"snapshot_verified": True, "pool_selection_consistent": True, "process_identity_matched": True}
+    assert summary["value_observations"]["unchanged"] == 9001
+    assert summary["value_observations"]["changed"] == summary["value_observations"]["unknown"] == 0
+    assert summary["value_observations"]["sha256"] == hashlib.sha256((output / "value-observations.jsonl").read_bytes()).hexdigest()
     assert summary["required_snapshot_version"] == 3
     assert summary["region_metadata"]["bounds"] == "[base,base+size)"
     assert read_json(output / "region-capability.json")["complete"] is True
@@ -200,40 +208,75 @@ def test_entire_unaligned_pool_and_separate_positive_label(target, cache, tmp_pa
     assert verified.returncode == 0, verified.stdout + verified.stderr
 
 
-def test_truth_outside_pool_and_invalid_hex_reprompt(target, cache, tmp_path, entry):
+def test_truth_outside_pool_does_not_change_completeness(target, cache, tmp_path, entry):
     output = tmp_path / "outside"
     truth = target["base"] + 32
     result = capture(target, cache, output, entry=entry,
-                     answers=["", "-1", "0x10000000000000000", "0x12xyz", f"{truth:X}"])
+                     answers=[f"{truth:X}"])
     assert result.returncode == 0, result.stdout + result.stderr
     annotation = read_json(output / "annotation.json")
     assert annotation["label"] == "positive"
     assert annotation["in_initial_pool"] is False
     assert annotation["candidate_key"] is None
+    assert annotation["recall_status"] == "not_in_pool"
+    assert read_json(output / "capture.json")["complete"] is True
     assert read_json(output / "capture.json")["initial_candidates"] == 9001
-    assert result.stdout.count("Known ground-truth address") == 5
+    assert result.stdout.count("Known ground-truth address") == 1
+
+
+def test_invalid_truth_fails_without_reclassifying_published_capture(target, cache, tmp_path, entry):
+    output = tmp_path / "invalid-truth"
+    result = capture(target, cache, output, entry=entry, answers=["-1", hex(target["truth"])])
+    assert result.returncode != 0
+    assert result.stdout.count("Known ground-truth address") == 1
+    assert "FAILED:" in result.stdout
+    assert read_json(output / "operation.json")["status"] == "FAILED"
+    assert read_json(output / "operation.json")["capture_published"] is True
+    assert read_json(output / "capture.json")["status"] == "CAPTURED"
+    assert read_json(output / "capture.json")["complete"] is True
+    assert read_json(output / "annotation.json")["status"] == "pending"
+    load_dataset(output / "windows.cersnap")
 
 
 def test_eof_retains_dataset_without_inventing_label(target, cache, tmp_path, entry):
     output = tmp_path / "unlabeled"
     result = capture(target, cache, output, entry=entry, answers=[])
-    assert result.returncode != 0
-    assert read_json(output / "capture.json")["status"] == "captured"
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert read_json(output / "capture.json")["status"] == "CAPTURED"
+    assert read_json(output / "capture.json")["complete"] is True
+    assert read_json(output / "operation.json")["status"] == "COMPLETED"
     annotation = read_json(output / "annotation.json")
-    assert annotation["status"] == "pending"
+    assert annotation["status"] == "unlabeled"
+    assert annotation["reason"] == "input_ended"
+    assert annotation["recall_status"] == "unassessed"
     assert annotation["ground_truth_address"] is None
     load_dataset(output / "windows.cersnap")
+
+
+def test_annotation_can_be_explicitly_skipped(target, cache, tmp_path, entry):
+    output = tmp_path / "skipped"
+    result = capture(target, cache, output, entry=entry, answers=[""])
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert read_json(output / "capture.json")["complete"] is True
+    annotation = read_json(output / "annotation.json")
+    assert annotation["status"] == "unlabeled"
+    assert annotation["reason"] == "operator_skipped"
+    assert annotation["recall_status"] == "unassessed"
 
 
 def test_unreadable_window_keeps_candidate_and_reports_incomplete(target, cache, tmp_path, entry):
     output = tmp_path / "partial"
     result = capture(target, cache, output, entry=entry, start=target["base"], end=target["base"] + 8,
                      answers=[hex(target["boundary"])])
-    assert result.returncode != 0
+    assert result.returncode == 0, result.stdout + result.stderr
     summary = read_json(output / "capture.json")
     assert summary["initial_candidates"] == summary["captured_candidates"] == 1
     assert summary["discovery_complete"] is True
     assert summary["complete"] is False
+    assert summary["capture_complete"] is False
+    assert summary["region_metadata_complete"] is True
+    assert summary["eligible_for_complete_pool_evaluation"] is True
+    assert read_json(output / "operation.json")["status"] == "COMPLETED"
     assert read_json(output / "annotation.json")["in_initial_pool"] is True
     dataset = load_dataset(output / "windows.cersnap")
     assert dataset.frame(0)["stats"]["capture_complete"] is False
@@ -249,9 +292,10 @@ def test_window_preserves_cross_region_properties(target, cache, tmp_path, entry
     output = tmp_path / boundary
     result = capture(target, cache, output, entry=entry, start=address, end=address + 4,
                      answers=[hex(address)])
-    assert result.returncode != 0  # Missing bytes must not be hidden by complete metadata.
+    assert result.returncode == 0, result.stdout + result.stderr
     summary = read_json(output / "capture.json")
-    assert summary["status"] == "captured" and summary["complete"] is False
+    assert summary["status"] == "CAPTURED" and summary["complete"] is False
+    assert summary["capture_complete"] is False and summary["region_metadata_complete"] is True
     assert summary["initial_candidates"] == summary["captured_candidates"] == 1
     assert read_json(output / "annotation.json")["in_initial_pool"] is True
     dataset = load_dataset(output / "windows.cersnap")
@@ -282,6 +326,8 @@ def test_zero_results_still_records_independent_truth(target, cache, tmp_path, e
     assert (output / "initial-pool.bin").stat().st_size == 0
     assert read_json(output / "capture.json")["initial_candidates"] == 0
     assert read_json(output / "annotation.json")["in_initial_pool"] is False
+    assert read_json(output / "capture.json")["complete"] is True
+    assert read_json(output / "annotation.json")["recall_status"] == "not_in_pool"
     load_dataset(output / "windows.cersnap")
 
 
@@ -312,15 +358,32 @@ def test_default_windows_and_alignment_include_every_candidate(target, cache, tm
     assert read_json(output / "capture.json")["initial_candidates"] == 9001
 
 
+@pytest.mark.parametrize("before,after,expected", [
+    ("-1", "0", "unsigned number"), ("0", "0x10000000000000000", "overflowing"),
+    (str(2**64 - 5), "0", "ADDRESS_OVERFLOW"),
+])
+def test_invalid_parameters_and_address_overflow_stop(target, cache, tmp_path, entry, before, after, expected):
+    output = tmp_path / "bad-parameters"
+    result = capture(target, cache, output, entry=entry, before=before, after=after)
+    assert result.returncode != 0
+    assert "FAILED:" in result.stdout and expected in result.stdout
+    assert "Known ground-truth address" not in result.stdout
+    if output.exists():
+        assert read_json(output / "operation.json")["status"] == "FAILED"
+        assert read_json(output / "capture.json")["status"] == "FAILED"
+    else:
+        assert not (output / "windows.cersnap").exists()
+
+
 def test_default_process_scan_retains_all_fixture_candidates(target, cache, tmp_path):
     output = tmp_path / "whole-process"
     entry = (["dll", "run", str(Path(os.environ["CER_POOL_DLL"]).resolve())], os.environ.copy())
     result = capture(target, cache, output, entry=entry, before="", after="", alignment="",
                      start="", end="")
     # Default windows cross the fixture's no-access/guard/reserved boundaries.
-    assert result.returncode != 0, result.stdout + result.stderr
+    assert result.returncode == 0, result.stdout + result.stderr
     summary = read_json(output / "capture.json")
-    assert summary["status"] == "captured", result.stdout + result.stderr
+    assert summary["status"] == "CAPTURED", result.stdout + result.stderr
     assert summary["scan_request"]["start"] == "0x0000000000000000"
     assert summary["scan_request"]["end"] == "0xFFFFFFFFFFFFFFFF"
     assert summary["complete"] is False
@@ -354,6 +417,14 @@ def test_dll_exports_and_build_receipt():
         assert manifest["abi_version"] == 3
         assert manifest["required_snapshot_version"] == 3
         assert manifest["required_control_operation"] == "regions-query"
+        assert manifest["collector_schema"] == "cer-initial-pool/v3"
+        with zipfile.ZipFile(dll_path.with_name("cer_pool_snapshot.zip")) as package:
+            assert set(package.namelist()) == {"cer_pool_snapshot.dll", "build.json", "nlohmann-json-LICENSE.txt"}
+            assert package.read("cer_pool_snapshot.dll") == image
+            assert json.loads(package.read("build.json")) == manifest
+            assert package.read(manifest["runtime_license"]) == (ROOT / "src/vendor/nlohmann/LICENSE.MIT").read_bytes()
+        for dependency in manifest["dependencies"]:
+            assert dependency["sha256"].lower() == hashlib.sha256(Path(dependency["path"]).read_bytes()).hexdigest()
         assert manifest["dll_sha256"].lower() == hashlib.sha256(image).hexdigest()
         assert manifest["source_sha256"].lower() == hashlib.sha256((ROOT / "src/cer_pool_snapshot.cpp").read_bytes()).hexdigest()
         assert Path(manifest["cer_executable"]).resolve() == CER.resolve()
@@ -366,6 +437,134 @@ def test_dll_exports_and_build_receipt():
         kernel.FreeLibrary.argtypes = [ctypes.c_void_p]
         kernel.FreeLibrary.restype = ctypes.c_int
         assert kernel.FreeLibrary(library._handle)
+
+
+def test_scalar_observation_crosses_payload_blocks(target, cache, tmp_path):
+    output = tmp_path / "split-scalar"
+    entry = (["dll", "run", str(Path(os.environ["CER_POOL_DLL"]).resolve())], os.environ.copy())
+    address = target["first"]
+    result = capture(target, cache, output, entry=entry, start=address, end=address + 4,
+                     before=1024 * 1024 - 2, after=32, answers=[hex(address)])
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = read_json(output / "capture.json")
+    assert summary["initial_candidates"] == 1
+    assert summary["value_observations"]["unchanged"] == 1
+    row = json.loads((output / "value-observations.jsonl").read_text(encoding="utf-8"))
+    assert row["captured"]["bytes"] == row["discovery"]["bytes"] == struct.pack("<f", 100.0).hex()
+    assert row["captured"]["valid"] == "01010101"
+    assert len(row["captured"]["intervals"]) == 2
+    load_dataset(output / "windows.cersnap")
+
+
+def fault_entry(scenario):
+    environment = os.environ.copy()
+    environment["CER_POOL_TEST_SCENARIO"] = scenario
+    return ["cpp", str(ROOT / "tests/fixtures/cer_pool_fault_driver.cpp"), "--profile", "release"], environment
+
+
+@pytest.mark.parametrize("scenario,field", [("discovery-gap", "discovery_complete"),
+                                           ("metadata-gap", "region_metadata_complete")])
+def test_partial_discovery_and_region_queries_are_not_execution_failures(target, cache, tmp_path, scenario, field):
+    output = tmp_path / scenario
+    result = capture(target, cache, output, entry=fault_entry(scenario))
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = read_json(output / "capture.json")
+    assert summary["status"] == "CAPTURED" and summary["complete"] is False
+    assert summary[field] is False
+    assert summary["capture_complete"] is True
+    assert summary["eligible_for_complete_pool_evaluation"] is (scenario != "discovery-gap")
+    assert summary["initial_candidates"] == summary["captured_candidates"] == 9001
+    assert read_json(output / "operation.json")["status"] == "COMPLETED"
+    frame = load_dataset(output / "windows.cersnap").frame(0)
+    if scenario == "metadata-gap":
+        assert frame["regions"] == []
+        assert frame["region_query"]["errors"][0]["win32_code"] == 299
+        assert summary["discovery_complete"] is True
+    else:
+        assert frame["stats"]["discovery_complete"] is False
+        assert summary["region_metadata_complete"] is True
+
+
+def test_known_free_region_is_not_a_query_failure(target, cache, tmp_path):
+    output = tmp_path / "free-region"
+    result = capture(target, cache, output, entry=fault_entry("known-free-region"))
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = read_json(output / "capture.json")
+    assert summary["complete"] is True
+    frame = load_dataset(output / "windows.cersnap").frame(0)
+    assert frame["region_query"]["errors"] == []
+    assert frame["regions"][0]["win32"]["valid_fields"] == 1
+    assert frame["regions"][0]["win32"]["state"] == 0x10000
+
+
+@pytest.mark.parametrize("scenario,expected", [
+    ("checksum-failure", "FILE_VALIDATION_FAILED"),
+    ("pool-mismatch", "POOL_SELECTION_MISMATCH"),
+    ("identity-mismatch", "PROCESS_IDENTITY_MISMATCH"),
+    ("save-failure", "FAILED"),
+])
+def test_hard_errors_stop_and_retain_published_files(target, cache, tmp_path, scenario, expected):
+    output = tmp_path / scenario
+    result = capture(target, cache, output, entry=fault_entry(scenario))
+    assert result.returncode != 0
+    assert expected in result.stdout + result.stderr
+    assert "Known ground-truth address" not in result.stdout
+    assert (output / "windows.cersnap/manifest.json").is_file()
+    assert (output / "initial-pool.bin").is_file()
+    operation = read_json(output / "operation.json")
+    assert operation["status"] == "FAILED"
+    assert operation["error"]
+    if scenario == "save-failure":
+        assert operation["capture_published"] is True
+        assert read_json(output / "capture.json")["status"] == "CAPTURED"
+        assert read_json(output / "capture.json")["complete"] is True
+        load_dataset(output / "windows.cersnap")
+    else:
+        assert operation["capture_published"] is False
+        assert read_json(output / "capture.json")["status"] == "FAILED"
+
+
+@pytest.mark.parametrize("scenario,expected", [("value-change", "changed"), ("value-unreadable", "unknown")])
+def test_value_observations_keep_change_separate_from_completeness(target, cache, tmp_path, scenario, expected):
+    output = tmp_path / scenario
+    result = capture(target, cache, output, entry=fault_entry(scenario))
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = read_json(output / "capture.json")
+    rows = [json.loads(line) for line in (output / "value-observations.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 9001
+    assert rows[0]["change_status"] == expected
+    assert rows[0]["discovery"]["bytes"] == struct.pack("<f", 100.0).hex()
+    assert summary["value_observations"][expected] == 1
+    assert summary["value_observations"]["unchanged"] == 9000
+    assert summary["value_observations"]["affects_completeness"] is False
+    assert summary["discovery_complete"] is summary["region_metadata_complete"] is True
+    if scenario == "value-change":
+        assert rows[0]["captured"]["bytes"] == struct.pack("<f", 200.0).hex()
+        assert rows[0]["captured"]["valid"] == "01010101"
+        assert summary["complete"] is True
+    else:
+        assert rows[0]["captured"]["valid"] == "00010101"
+        assert summary["capture_complete"] is summary["complete"] is False
+    assert rows[0]["discovery"]["finished_us"] <= rows[0]["captured"]["intervals"][0]["started_us"]
+    load_dataset(output / "windows.cersnap")
+
+
+@pytest.mark.parametrize("unlabeled", [False, True])
+def test_launcher_accepts_partial_capture_and_missing_annotation(target, tmp_path, unlabeled):
+    output = tmp_path / "partial-launcher"
+    entries = ["16", "32", "1", hex(target["base"]), hex(target["base"] + 8), str(output)]
+    if not unlabeled:
+        entries.append(hex(target["boundary"]))
+    powershell = shutil.which("pwsh") or shutil.which("powershell")
+    result = subprocess.run(
+        [powershell, "-NoProfile", "-File", str(ROOT / "src/Invoke-CerPoolSnapshot.ps1"),
+         "-CerPath", str(CER), "-TargetProcessId", str(target["pid"]), "-DllPath", os.environ["CER_POOL_DLL"]],
+        input="\n".join(entries) + "\n", capture_output=True, text=True, encoding="utf-8", errors="replace",
+        timeout=200, cwd=ROOT, creationflags=subprocess.CREATE_NO_WINDOW)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert read_json(output / "capture.json")["capture_complete"] is False
+    assert read_json(output / "operation.json")["status"] == "COMPLETED"
+    assert read_json(output / "annotation.json")["status"] == ("unlabeled" if unlabeled else "labeled")
 
 
 def test_powershell_launcher_uses_built_dll(target, tmp_path):
