@@ -46,6 +46,10 @@ docs/codex_tasks/
 /reports/2026-11-26/g1-alpha-product-closure-local/
 /reports/2026-11-26/g1pc-*/
 
+# Local ID1 regression and disposable CE smoke output.
+/reports/2026-11-28/id1-local-source-regression/
+/reports/2026-11-28/id1-choice-smoke-*/
+
 # CER initial-pool captures, native cache and disposable integration evidence.
 /reports/*/cer-pool-*/
 
