@@ -35,8 +35,7 @@ def driver():
 def oracle():
     reference_directory = os.environ.get('ID1_LUA_REFERENCE_DIR')
     folder = Path(reference_directory) if reference_directory else ROOT / 'src'
-    if not reference_directory and not (folder / 'mvp0_frozen_choice.lua').is_file():
-        pytest.skip('Optional Lua reference is local; set ID1_LUA_REFERENCE_DIR to run parity checks')
+    assert (folder / 'mvp0_frozen_choice.lua').is_file(), 'Required tracked Lua model is missing'
     lua = LuaRuntime(unpack_returned_tuples=True)
     lua.execute('print=function() end')
     baseline = lua.execute((folder / 'mvp0_candidate_report.lua').read_text(encoding='utf-8'))

@@ -3,6 +3,8 @@ src/run_case_config.local.lua.bak
 src/ce_mvp_config.local.lua
 src/ce_mvp_config.local.lua.bak
 /src/ce_mvp.local.CT
+/src/ExceptionAutoSave_*.CT
+/src/ce_mvp_config.local.lua.*
 
 # Python local environments / build and test outputs
 .venv/
@@ -51,3 +53,9 @@ docs/codex_tasks/
 
 # Native ID1 build packages, cached status and disposable integration output.
 /reports/*/cer-id1-*/
+
+# CT ID1 builds, disposable CE checks and release staging.
+/reports/*/ct-id1-*/
+/reports/*/id1-choice-smoke-*/
+/reports/*/id1-local-source-regression/
+/reports/*/id1-release-*/

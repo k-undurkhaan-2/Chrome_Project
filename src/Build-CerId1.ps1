@@ -3,10 +3,13 @@ param(
     [string]$CerPath = 'D:\Projects\cheat-engine-in-rust\target\dist\cer\cer.exe',
     [string]$SdkDirectory,
     [string]$OutputDirectory,
+    [ValidatePattern('^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$')][string]$ReleaseVersion,
+    [ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit,
     [switch]$BuildTests,
     [switch]$ScoringOnly
 )
 $ErrorActionPreference = 'Stop'
+if ([bool]$ReleaseVersion -ne [bool]$SourceCommit) { throw 'Pass both -ReleaseVersion and -SourceCommit for a release build.' }
 $repository = Split-Path -Parent $PSScriptRoot
 $cerExecutable = (Resolve-Path -LiteralPath $CerPath).Path
 if (-not $SdkDirectory) { $SdkDirectory = Join-Path (Split-Path -Parent $cerExecutable) 'sdk' }
@@ -14,6 +17,9 @@ $sdkHeader = (Resolve-Path -LiteralPath (Join-Path $SdkDirectory 'cer.hpp')).Pat
 $version = (& $cerExecutable --version | Out-String).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Cannot read CER version.' }
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repository ('reports/{0}/cer-id1-isolated-build' -f (Get-Date -Format 'yyyy-MM-dd')) }
+if ($ReleaseVersion -and (Test-Path -LiteralPath $OutputDirectory) -and (Get-ChildItem -LiteralPath $OutputDirectory -Force | Select-Object -First 1)) {
+    throw 'Release builds require a new empty output directory; private configuration must not be reused.'
+}
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 $destination = (Resolve-Path -LiteralPath $OutputDirectory).Path
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -72,6 +78,7 @@ $dll = Join-Path $destination 'cer_id1.dll'
 $files = @('id1/runtime.cpp', 'id1/scoring.cpp', 'id1/scoring.hpp', 'vendor/nlohmann/json.hpp')
 $receipt = [ordered]@{
     schema = 'cer-id1-build/v1'; architecture = 'x64'; abi_version = 3
+    version = $ReleaseVersion; source_commit = $SourceCommit
     launcher_mode = 'isolated'; required_host = 'cer-script-host.exe'
     built_at_utc = [DateTime]::UtcNow.ToString('o'); cer_version = $version
     cer_sha256 = (Get-FileHash -LiteralPath $cerExecutable -Algorithm SHA256).Hash
@@ -95,5 +102,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'vendor/nlohmann/LICENSE.MIT') -
 Copy-Item -LiteralPath (Join-Path $repository 'LICENSE') -Destination (Join-Path $destination 'LICENSE') -Force
 Copy-Item -LiteralPath (Join-Path $repository 'docs/cer_id1.md') -Destination (Join-Path $destination 'README.md') -Force
 $packageFiles = @('cer_id1.dll', 'cer_id1.json', 'Invoke-CerId1.ps1', 'build.json', 'LICENSE', 'nlohmann-json-LICENSE.txt', 'README.md') | ForEach-Object { Join-Path $destination $_ }
-Compress-Archive -LiteralPath $packageFiles -DestinationPath (Join-Path $destination 'cer_id1.zip') -Force
-[PSCustomObject]@{ DllPath = $dll; PackagePath = (Join-Path $destination 'cer_id1.zip'); Manifest = $manifest }
+$packageName = if ($ReleaseVersion) { "armedforces-io-v$ReleaseVersion-cpp-id1-win-x64.zip" } else { 'cer_id1.zip' }
+$packagePath = Join-Path $destination $packageName
+Compress-Archive -LiteralPath $packageFiles -DestinationPath $packagePath -Force
+[PSCustomObject]@{ DllPath = $dll; PackagePath = $packagePath; Manifest = $manifest }

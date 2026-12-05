@@ -22,6 +22,12 @@ The default package is `reports/YYYY-MM-DD/cer-id1-isolated-build/cer_id1.zip`.
 The ZIP contains the DLL, configuration, launcher, licenses, build hashes, and
 this guide. Keep the original Lua implementation as the reference.
 
+For a release build, pass both `-ReleaseVersion 2.0.0-alpha.1` and
+`-SourceCommit <full-commit-sha>` with a new empty `-OutputDirectory`.
+The version and source commit are recorded in `build.json`; the ZIP is named
+`armedforces-io-v2.0.0-alpha.1-cpp-id1-win-x64.zip`. Release builds reject a
+nonempty directory so an existing private configuration cannot be reused.
+
 The entry exports `ce_script_abi_version() == 3` and `ce_script_main(CeApiV3*)`.
 Use a Windows x64 CER package that includes `cer-script-host.exe` beside
 `cer.exe` and supports `dll run --mode isolated`. This port is validated against
@@ -123,10 +129,10 @@ The scoring driver is a test-only executable and is not shipped in the ZIP.
 Set `ID1_SCORE_DRIVER` to its absolute path and run
 `python -m pytest tests/test_id1_cpp.py`. Parity also needs `lupa` and the original
 Lua reference files `mvp0_candidate_report.lua` and `mvp0_frozen_choice.lua`.
-The frozen Lua reference remains local and is not a DLL build/runtime dependency.
+The frozen Lua reference is tracked under `src/` and is not a DLL build/runtime dependency.
 Set `ID1_LUA_REFERENCE_DIR` to a directory containing both files, or use the local
-copies under `src/`. Without a local frozen reference the optional parity checks
-are skipped; an explicitly supplied invalid reference path fails the tests.
+copies under `src/`. Missing reference files fail the parity checks once a
+scoring driver is configured; an explicitly supplied invalid path also fails.
 Native tests are opt-in through
 `ID1_NATIVE_TESTS=1` and `ID1_DLL`; they create their own disposable target and
 exercise the real CER isolated entry. They check the external host PID and

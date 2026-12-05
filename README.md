@@ -9,6 +9,8 @@ of existing logs. The default branch is `armedforces.io-v2`.
 
 ## Features
 
+- Standalone CT ID1 for Cheat Engine 7.6 x64 / Lua 5.3: complete-pool screening,
+  frozen-model selection, verified Float32 writes, and value maintenance.
 - Native C++ ID1 attachment, full-pool screening, automatic Float32 writes, and
   Start/Status/Stop through CER isolated mode.
 - C++ initial-pool and candidate-window capture, callable as a CER source script
@@ -32,6 +34,7 @@ that the supplied records represent a complete external environment.
 
 | Task | Entry point | Host and behavior |
 | --- | --- | --- |
+| Run CT ID1 | Prepared `ce_mvp.local.CT` and sibling configuration | Cheat Engine 7.6 x64 / Lua 5.3; ID1 starts/stops, ID2 shows status, ID3 shows the value |
 | Score supplied records offline | `src/mvp0_offline_scoring.lua` or the collector's offline overload | Lua 5.3/5.4; reads supplied tables |
 | Run the existing Lua research batch | `src/execute_module-v5.2.0_batch.lua` | Cheat Engine Lua Engine; uses the selected process and current scan results |
 | Run native ID1 | `src/Build-CerId1.ps1`, then `Invoke-CerId1.ps1` | CER `isolated` companion; selects, writes, and monitors one address |
@@ -82,6 +85,31 @@ record format, runnable example, and result semantics. For existing case and log
 data, start with the [Python tooling guide](docs/python_tooling_operator_guide.md).
 
 ## Lua execution
+
+### CT ID1 release
+
+The `v2.0.0-alpha.1` pre-release contains two runtime packages:
+
+| Asset | Required runtime |
+| --- | --- |
+| `armedforces-io-v2.0.0-alpha.1-ct-id1-ce76-lua53.zip` | Windows x64, Cheat Engine 7.6, Lua 5.3 |
+| `armedforces-io-v2.0.0-alpha.1-cpp-id1-win-x64.zip` | Windows x64, CER v0.6.1/v0.6.2 with `cer-script-host.exe`; no Lua interpreter required by the DLL |
+
+Extract the CT package, set a positive `target_pid` and the desired values in
+`ce_mvp_config.local.lua`, then open the sibling `ce_mvp.local.CT`. Check ID1 to
+scan, select, write, and monitor; uncheck it to stop. ID2 prints cached status,
+and ID3 displays the selected value. Stop does not restore an earlier value.
+The package starts with PID zero so a target must be selected explicitly.
+
+All four Lua modules are embedded in the prepared CT. The small tracked
+`src/ce_mvp.CT` is its source template and must be generated before use.
+See the [CT ID1 guide](docs/ce_mvp_quickstart.md) for configuration and builds.
+CER's dual Lua runtimes do not establish compatibility of this CE-hosted CT;
+CER Lua execution is not validated for this release. Lua 5.4 API-double tests
+are additional regression coverage, not a second supported CT host.
+
+These release assets cover CT ID1 and native C++ ID1. The batch runner, offline
+API, and initial-pool collector remain repository tools outside those packages.
 
 ### Offline Lua API
 
@@ -152,8 +180,7 @@ The runner loads its Lua modules and writes batch reports to `log/auto_output/`.
 It requires CE's process-memory and scan APIs; the live entry cannot run in a
 standalone Lua interpreter. The PowerShell preparation commands do not launch
 CE. See the workflow guide for case/session bookkeeping and guarded write/restore
-steps. The earlier `ce_mvp.lua` experiment and optional frozen Lua reference are
-separate from the tracked batch entry; a fresh checkout does not supply them.
+steps. CT ID1 is a separate entry from this batch runner and is described above.
 
 ## Native ID1 with CER (isolated mode)
 
@@ -321,11 +348,10 @@ $testOutput = Join-Path (Get-Location) ('reports/{0}/cer-id1-tests-{1}' -f (Get-
 python -B -m pytest -q tests/test_id1_runtime.py tests/test_id1_cpp.py --basetemp $testOutput
 ```
 
-The score-parity suite additionally needs `lupa` and a local directory containing
-both `mvp0_candidate_report.lua` and `mvp0_frozen_choice.lua`. Set
-`ID1_LUA_REFERENCE_DIR` to that directory to enable it. The frozen reference is
-not tracked on this branch, so those optional checks skip in a fresh checkout;
-DLL builds and runtime tests do not depend on it. The
+The score-parity suite additionally needs `lupa` and uses the tracked
+`mvp0_candidate_report.lua` and `mvp0_frozen_choice.lua` under `src/`.
+`ID1_LUA_REFERENCE_DIR` can select an explicit alternative reference directory.
+DLL builds and native runtime execution do not depend on Lua. The
 [native ID1 guide](docs/cer_id1.md#status-and-validation) documents opt-in real
 CER tests using disposable targets. Keep each test run's output in a fresh
 dated directory and exclude it from commits.
@@ -335,6 +361,7 @@ dated directory and exclude it from commits.
 | Path | Contents |
 | --- | --- |
 | `src/id1/` | Native CER ID1 scoring, runtime, and example configuration |
+| `src/ce_mvp.CT`, `src/ce_mvp.lua`, `src/prepare_ce_mvp.py` | Standalone CT ID1 template, runtime, and package builder |
 | `src/cer_pool_snapshot*.cpp` | Initial-pool capture and its DLL compatibility entry |
 | `src/mvp0_*.lua` | Ranking, collection, offline evaluation, and retained research support |
 | `src/execute_module-v5.2.0_batch.lua` | Existing CE research batch runner |
@@ -349,6 +376,7 @@ committed. Git history preserves retired implementations and their documentation
 
 ## Documentation
 
+- [Standalone CT ID1 for CE 7.6 / Lua 5.3](docs/ce_mvp_quickstart.md)
 - [Native ID1 with CER isolated mode](docs/cer_id1.md)
 - [C++ initial-pool source script and DLL capture](docs/cer_initial_pool_snapshot.md)
 - [Offline population scoring](docs/algorithm_a_offline_scoring.md)
@@ -364,9 +392,10 @@ not qualified. Historical finite-domain synthetic results do not establish
 external validity. A score, confidence label, recommendation, or value match
 does not establish semantic correctness or permission to act on a target.
 
-The earlier CE-hosted MVP experiment remains on `codex/temp-ce-native-id1-auto`
-and is not a released product. Its [fixed experimental baseline](https://github.com/k-undurkhaan-2/Chrome_Project/tree/c1a96d715f886828200214e1a958141f116a85d9)
-is separate from this research mainline.
+The CT and C++ ID1 packages are experimental previews. Their controlled-target
+and regression checks do not qualify ranking effectiveness in an arbitrary
+application. Historical CE MVP and qualification experiments are separate from
+the standalone CT entry included here.
 
 ## Contributing and authorized use
 
