@@ -48,3 +48,6 @@ docs/codex_tasks/
 
 # CER initial-pool captures, native cache and disposable integration evidence.
 /reports/*/cer-pool-*/
+
+# Native ID1 build packages, cached status and disposable integration output.
+/reports/*/cer-id1-*/

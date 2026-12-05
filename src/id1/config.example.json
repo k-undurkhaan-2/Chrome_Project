@@ -1,0 +1,12 @@
+{
+  "target_pid": 0,
+  "write_enabled": true,
+  "write_value": 1250.0,
+  "monitor_interval_ms": 100,
+  "scan_timeout_ms": 120000,
+  "scan": {
+    "target_value_float": 100.0,
+    "start_address": "0x10000",
+    "stop_address": "0x7FFFFFFFFFFF"
+  }
+}
