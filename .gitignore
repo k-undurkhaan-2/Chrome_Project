@@ -51,3 +51,13 @@ docs/codex_tasks/
 
 # Native ID1 build packages, cached status and disposable integration output.
 /reports/*/cer-id1-*/
+
+# Local native ID1 test outputs
+/reports/*/ce-native-id1-tests-*/
+
+# Local Git worktrees under dated report directories
+/reports/*/*-worktree/
+
+# Local Cheat Engine autosave and config backup
+/src/ExceptionAutoSave_ce_mvp.local.CT
+/src/ce_mvp_config.local.lua.old
