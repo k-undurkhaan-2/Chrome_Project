@@ -76,6 +76,7 @@ committed. Git history preserves retired implementations and their documentation
 - [Python tooling operator guide](docs/python_tooling_operator_guide.md)
 - [Tooling command reference](docs/python_tooling_quick_reference.md)
 - [Report export guide](docs/report_export_operator_guide.md)
+- [Branch lifecycle and migration map](https://github.com/k-undurkhaan-2/Chrome_Project/blob/armedforces.io-v2/README.md#branch-lifecycle)
 
 ## Limitations
 
@@ -84,7 +85,7 @@ not qualified. Historical finite-domain synthetic results do not establish
 external validity. A score, confidence label, recommendation, or value match
 does not establish semantic correctness or permission to act on a target.
 
-The native MVP experiment remains on `codex/temp-ce-native-id1-auto` and is not a
+The native MVP experiment remains on `archive/ce-native-id1-auto` and is not a
 released product. Its [fixed experimental baseline](https://github.com/k-undurkhaan-2/Chrome_Project/tree/c1a96d715f886828200214e1a958141f116a85d9)
 is separate from this research mainline.
 
