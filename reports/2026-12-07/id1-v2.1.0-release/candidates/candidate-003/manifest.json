@@ -1,0 +1,148 @@
+{
+  "schema": "id1-release-candidate/v1",
+  "version": "2.1.0",
+  "candidate": "candidate-003",
+  "status": "validated-for-release",
+  "validated_at_utc": "2026-12-06T18:28:37.606487+00:00",
+  "source_commit": "eddb0a257191da196f9d32ad64fd512ec8f64515",
+  "source_signature": "verified-good",
+  "source_signing_fingerprint": "86D51BCDBC946CF1389969D530479D840D9D562B",
+  "baseline_commit": "0ca3aee554d04343afc37016250cff58e68e7cc9",
+  "evidence_path": "reports/2026-12-07/id1-v2.1.0-release/candidates/candidate-003",
+  "release_notes_sha256": "4cbeac2ff6f20563285334b300400cef013e0ee5bca40046c639adb8a8532e51",
+  "algorithm": {
+    "ranking_model": "frozen_choice_context_v1",
+    "source_branch": "experimental/id1-ranking-20261206",
+    "source_commit": "b96abe351a44b908041d3baa777093684cf02fef",
+    "source_model_path": "reports/2026-12-06/id1-ranking/context-model.json",
+    "source_model_sha256": "53cfff0bc2d2be850555ae0812f304cc1d60df24d28949169ba1cdc713362844",
+    "band": 2.0,
+    "context_bytes": 260,
+    "context_word_count": 65,
+    "model_policy": "Frozen ridge-1 coefficients; no runtime fitting."
+  },
+  "toolchain": {
+    "platform": "Windows x64",
+    "cer": "cer 0.6.2",
+    "cer_sha256": "ad571050e020ad9ac0f576cefbd4830254380405ce0a0033b5550a5767513e3e",
+    "cer_sdk_sha256": "292bbab263aeaf46e3a60d854abb426588dc2fdfaf29d8f8ba86728381dbc1bb",
+    "msvc_toolset": "14.44.35207",
+    "compiler_file_version": "19.44.35228.0",
+    "ce": "7.6",
+    "native_lua": "5.3",
+    "regression_lua": [
+      "5.3",
+      "5.4"
+    ],
+    "powershell": "7.6.9",
+    "python": "3.14.3"
+  },
+  "assets": [
+    {
+      "name": "armedforces-io-v2.1.0-cpp-id1-win-x64.zip",
+      "bytes": 292906,
+      "sha256": "00bb7ca0625cc7ab8573d497b911e72ba0bf6a42c68eb84beac371be1d43da86",
+      "files": [
+        "Invoke-CerId1.ps1",
+        "LICENSE",
+        "README.md",
+        "algorithm.json",
+        "build.json",
+        "cer_id1.dll",
+        "cer_id1.json",
+        "nlohmann-json-LICENSE.txt"
+      ],
+      "build_manifest_sha256": "e3b7b6d6e4a8808af99611ec330a73b325980168c5b8a16ea72ce4026a1bc425"
+    },
+    {
+      "name": "armedforces-io-v2.1.0-ct-id1-ce76-lua53.zip",
+      "bytes": 65472,
+      "sha256": "07157de7465bde0525f07ed1f43a8c6527cc058fc430a44e12a79284a09e12df",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "build.json",
+        "ce_mvp.local.CT",
+        "ce_mvp_config.example.lua",
+        "ce_mvp_config.local.lua"
+      ],
+      "build_manifest_sha256": "ad28572a3a393af5dd55b46af953f4385f81eff9ee77642bd501119d43204165"
+    }
+  ],
+  "public_defaults": {
+    "target_pid": 0,
+    "search_value": 100,
+    "write_value": 1250,
+    "monitor_interval_ms": 100,
+    "scan_timeout_ms": 120000
+  },
+  "validation": {
+    "suites": {
+      "regressions": {
+        "tests": 270,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "native": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "ce_smoke": {
+      "status": "passed",
+      "candidates": 2101,
+      "context_candidates": 2101,
+      "writes": 2,
+      "rewrites": 1,
+      "stop_reason": "VALUE_UNREADABLE",
+      "no_writes_after_stop": true,
+      "table_bytes_unchanged": true,
+      "relocation": "directory containing spaces and Chinese characters"
+    },
+    "dll": {
+      "architecture": "x64",
+      "abi_version": 3,
+      "exports": [
+        "ce_script_abi_version",
+        "ce_script_main"
+      ],
+      "imports": [
+        "KERNEL32.dll"
+      ],
+      "file_version": "2.1.0",
+      "product_version": "2.1.0",
+      "is_prerelease": false
+    },
+    "passed_checks": [
+      "zip_integrity_and_exact_file_lists",
+      "public_configuration_only",
+      "source_and_shipped_file_hashes",
+      "five_embedded_module_identities",
+      "nonempty_output_refusal",
+      "missing_config_and_table_path_failures",
+      "zip_hashes_unchanged_by_tests",
+      "frozen_runtime_and_defaults_unchanged",
+      "private_config_and_local_ct_unchanged",
+      "documentation_links",
+      "candidate_report_gitignore_whitelist",
+      "canonical_release_note_rendering"
+    ]
+  },
+  "manual_acceptance": {
+    "cpp": {
+      "status": "user-reported pass",
+      "reported_on": "2026-12-07",
+      "scope": "Intended-application manual testing; no additional cases or measurements inferred."
+    },
+    "lua": {
+      "status": "pending",
+      "scope": "Intended-application manual acceptance remains outstanding."
+    }
+  },
+  "supersedes": "candidate-002",
+  "release_tag": "v2.1.0",
+  "release_url": "https://github.com/k-undurkhaan-2/Chrome_Project/releases/tag/v2.1.0"
+}
