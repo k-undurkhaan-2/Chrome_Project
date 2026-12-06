@@ -411,29 +411,6 @@ intended use:
   development from a new working branch. This is a maintenance convention, not
   an automatically enforced branch protection rule.
 
-The 2026-12-06 migration renamed these branches while preserving their existing
-commits. The recorded heads identify the migration baseline; maintained branches
-can receive subsequent commits.
-
-| Previous branch | Retained branch | Head at migration |
-| --- | --- | --- |
-| `codex/cer-initial-pool-dll` | `feature/cer-initial-pool-dll` | `ff025be` |
-| `codex/id1-ranking-20261206` | `experimental/id1-ranking-20261206` | `b96abe3` |
-| `codex/id1-alpha-release` | `release/id1-alpha` | `db9016b` |
-| `codex/temp-ce-native-id1-auto` | `archive/ce-native-id1-auto` | `79b28e2` |
-| `codex/temp-offline-discrimination-20261127` | `archive/offline-discrimination-20261127` | `49956c9` |
-| `codex/id1-cpp-dll` | `archive/id1-cpp-dll` | `b801eb7` |
-
-The remote branches `feature/case-collection-flow` (`2601c92`) and
-`codex/experimental-offline-ranking` (`8386e0e`) were retired because both heads
-are ancestors of the default branch. Their commits remain in its history.
-Historical reports may retain the branch names used at the time; the mapping
-above identifies their retained references.
-
-`release/id1-alpha` remains available for patch maintenance. The
-`v2.0.0-alpha.1` tag still identifies the published `db9016b` snapshot, and the
-migration does not change existing tags or release assets.
-
 ## Contributing and authorized use
 
 Follow [AGENTS.md](AGENTS.md): keep source in `src/`, keep generated logs out of
