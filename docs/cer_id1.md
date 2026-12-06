@@ -1,9 +1,9 @@
 # Native ID1 v2.1.0 for CER in isolated mode
 
-**Release preparation: not published yet.** The operator has confirmed manual
-acceptance of the C++ v2.1.0 path. This acceptance does not cover the Lua path,
+The operator has confirmed manual acceptance of the C++ v2.1.0 path.
+This acceptance does not cover the Lua path,
 whose intended-application manual acceptance remains pending. See the
-[release notes](https://github.com/k-undurkhaan-2/Chrome_Project/blob/release/id1-v2.1.0/docs/releases/v2.1.0.md)
+[release notes](https://github.com/k-undurkhaan-2/Chrome_Project/blob/v2.1.0/docs/releases/v2.1.0.md)
 for version-specific validation scope.
 
 The x64 C++ DLL implements the current `ce_mvp.lua` ID1 path: explicit PID
@@ -156,4 +156,4 @@ the selected PID when starting.
   runner startup. Configuration and attachment errors are reported by CER.
 
 For building from source, test drivers and release validation, use the
-[maintainer workflow](https://github.com/k-undurkhaan-2/Chrome_Project/blob/release/id1-v2.1.0/docs/release-process.md).
+[maintainer workflow](https://github.com/k-undurkhaan-2/Chrome_Project/blob/v2.1.0/docs/release-process.md).

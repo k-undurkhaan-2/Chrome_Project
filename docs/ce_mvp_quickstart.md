@@ -1,10 +1,10 @@
 # Native CE 7.6 / Lua 5.3: ID1 v2.1.0
 
-**Release preparation: not published yet.** The C++ path has operator-reported
-manual acceptance. Intended-application manual acceptance of this Lua path is
+The C++ path has operator-reported manual acceptance.
+Intended-application manual acceptance of this Lua path is
 pending; parity and disposable-target smoke results are separate evidence.
 
-The prepared table runs in Cheat Engine 7.6 x64 / Lua 5.3 on Windows. It embeds
+The standalone table runs in Cheat Engine 7.6 x64 / Lua 5.3 on Windows. It embeds
 `ce_mvp.lua`, `mvp0_candidate_report.lua`, `mvp0_foundlist_collector.lua`,
 `mvp0_frozen_choice.lua` and `mvp0_context_choice.lua`. It ports the C++ v2.1.0
 `frozen_choice_context_v1` selection algorithm into native CE Lua. The original
@@ -160,6 +160,6 @@ completion timing; a completed ambiguous result may have timing but cannot write
 Intended-application manual acceptance of this Lua path remains pending.
 Controlled-target smoke tests and static parity do not establish accuracy in
 an arbitrary application. Version-specific changes and validation scope are in
-[the release notes](https://github.com/k-undurkhaan-2/Chrome_Project/blob/release/id1-v2.1.0/docs/releases/v2.1.0.md).
+[the release notes](https://github.com/k-undurkhaan-2/Chrome_Project/blob/v2.1.0/docs/releases/v2.1.0.md).
 For source generation, developer compatibility and test commands, see the
-[maintainer workflow](https://github.com/k-undurkhaan-2/Chrome_Project/blob/release/id1-v2.1.0/docs/release-process.md).
+[maintainer workflow](https://github.com/k-undurkhaan-2/Chrome_Project/blob/v2.1.0/docs/release-process.md).
