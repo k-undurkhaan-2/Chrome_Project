@@ -364,9 +364,45 @@ not qualified. Historical finite-domain synthetic results do not establish
 external validity. A score, confidence label, recommendation, or value match
 does not establish semantic correctness or permission to act on a target.
 
-The earlier CE-hosted MVP experiment remains on `codex/temp-ce-native-id1-auto`
+The earlier CE-hosted MVP experiment remains on `archive/ce-native-id1-auto`
 and is not a released product. Its [fixed experimental baseline](https://github.com/k-undurkhaan-2/Chrome_Project/tree/c1a96d715f886828200214e1a958141f116a85d9)
 is separate from this research mainline.
+
+## Branch lifecycle
+
+`armedforces.io-v2` remains the default branch. Branch prefixes describe their
+intended use:
+
+- `feature/`: active implementation intended for integration into the mainline.
+- `experimental/`: candidates that still need further evaluation before promotion.
+- `release/`: ongoing maintenance of a published release line; tags identify
+  fixed release snapshots.
+- `archive/`: retained historical implementations and research evidence. Resume
+  development from a new working branch. This is a maintenance convention, not
+  an automatically enforced branch protection rule.
+
+The 2026-12-06 migration renamed these branches while preserving their existing
+commits. The recorded heads identify the migration baseline; maintained branches
+can receive subsequent commits.
+
+| Previous branch | Retained branch | Head at migration |
+| --- | --- | --- |
+| `codex/cer-initial-pool-dll` | `feature/cer-initial-pool-dll` | `ff025be` |
+| `codex/id1-ranking-20261206` | `experimental/id1-ranking-20261206` | `b96abe3` |
+| `codex/id1-alpha-release` | `release/id1-alpha` | `db9016b` |
+| `codex/temp-ce-native-id1-auto` | `archive/ce-native-id1-auto` | `79b28e2` |
+| `codex/temp-offline-discrimination-20261127` | `archive/offline-discrimination-20261127` | `49956c9` |
+| `codex/id1-cpp-dll` | `archive/id1-cpp-dll` | `b801eb7` |
+
+The remote branches `feature/case-collection-flow` (`2601c92`) and
+`codex/experimental-offline-ranking` (`8386e0e`) were retired because both heads
+are ancestors of the default branch. Their commits remain in its history.
+Historical reports may retain the branch names used at the time; the mapping
+above identifies their retained references.
+
+`release/id1-alpha` remains available for patch maintenance. The
+`v2.0.0-alpha.1` tag still identifies the published `db9016b` snapshot, and the
+migration does not change existing tags or release assets.
 
 ## Contributing and authorized use
 
