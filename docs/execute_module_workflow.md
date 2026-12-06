@@ -8,6 +8,59 @@ D:\armedforces.io-v2
 
 All Cheat Engine runtime execution is manual. The PowerShell tools prepare local config, inspect logs, classify batches, and report safety status; they do not start CE.
 
+## Future Detect-Only Provenance Gate (Design Only)
+
+This section describes a proposed check-only gate. Its contract, checker and
+tests are not included in the tracked repository, so a clean checkout does not
+provide a supported command for this gate. The evidence-binding writer is also
+future work; the existing preparation tools do not produce the proposed binding.
+
+The proposed sole success status is `RECORD_CONSISTENCY_PASS_ONLY`, with
+`authority_independently_verified=false` and `authorized_to_run=false`. The gate
+would create no binding, consume no attempt, and grant no CE, registry or
+baseline permission.
+
+The intended sequence, once the contract, checker and binding writer are
+delivered, is:
+
+1. Obtain separate preparation authorization naming the exact target, case,
+   session, intake, attempt, profile and output area.
+2. Use the existing guarded preparation only under that authorization. Keep
+   `quick` or `full`, `basic`, `execution_mode=disabled`, and `write_enabled=false`;
+   no populated write/confirmation/arm fields are acceptable to this gate.
+3. Independently observe the prepared target/address/value and process incarnation.
+   A separately authorized evidence-binding writer must record the exact file
+   digests, fresh observation, IDs, context and distinct references to preparation
+   and prospective runtime decisions. The delivered contract must define the
+   validity windows for preparation and observation.
+4. Check the exact config, session, intake journal and binding files, together
+   with the exact attempt and intake IDs. The delivered contract must specify
+   the checker invocation and freshness rules. A record-consistency pass would
+   still leave human verification of the actual owner decisions outstanding.
+5. Only after independently verifying separate runtime authorization and current
+   target/context may the operator perform the exact approved manual CE/Lua run.
+   Any intervening change requires stopping and obtaining fresh evidence.
+6. Review that exact returned batch. Classification requires its own applicable
+   authorization; `post-full` is write-capable and is not an offline read-only check.
+7. Decide registry admission and baseline acceptance independently. Historical
+   batch `20261114-231541` remains `TECHNICAL_PASS / PROVENANCE_INCOMPLETE / REGISTRATION_HOLD`.
+
+Future Chinese operator notice template (**design only; not executable until
+the required components are delivered and separate authorization is verified**):
+
+> 测试通知：仅在本次独立运行授权已核实后执行。模式为【quick 或 full，明确选定一个】；
+> diagnostic_level=basic；detect-only；execution_mode=disabled；write_enabled=false；
+> 确认、写入请求及 arm 字段均为空。目标名称/用途【填写】，PID【填写】，进程启动时间【填写】，
+> 机器/场景【填写】，真实地址【0x…】，观察值【例如 100.0】，类型 Float32，位模式【例如 0x42C80000】。
+> 明确 case/session/intake/attempt/binding ID、独立观察人和时间、授权引用及允许输出目录。
+> 步骤：①核对准备授权并完成受保护准备；②独立观察并由另行授权的记录工具保存绑定；
+> ③用精确路径和 ID 运行只读 preflight；④人工核验独立运行授权及当前进程/场景；
+> ⑤仅执行该授权指定的一次手动 CE/Lua 测试；⑥返回该精确 batch 的完整原始日志及 ZIP，
+> 保留原文件名并提供 ZIP SHA-256；随后等待独立的分类、registry 和 baseline 决策。
+> 停止条件：任一检查失败或缺失、记录过期、PID/启动时间/场景变化、地址或值变化、
+> 配置/摘要变化、出现写入/arm 字段、日志不完整或授权范围不一致。停止后不得自动重跑、
+> post-full、safe-reset、写 registry 或保存 baseline。
+
 ## Overview
 
 The execute module workflow supports:
@@ -412,6 +465,94 @@ End the manual session when CE/process/scene changes or sampling ends:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File "D:\armedforces.io-v2\src\test_session_tool.ps1" session-end -Reason "detect-only collection complete"
 ```
+
+## Guarded Execution Validation and Manual Test Boundaries
+
+This section describes the current guarded executor. Documentation and mocked
+tests grant no CE execution, process access, runtime-config change, registry
+admission or baseline update. The historical commands and example values in
+the following workflow sections are not a current test plan.
+
+The Full screening path is `main()` -> Full A/W/B and stable screening ->
+`build_execution_rank_guard()` -> `evaluate_value_execution()` ->
+`MVP0ValueExecutor.evaluate()`. A separately prepared Full execution run can
+preview or write; Single screening never loads or calls the executor. Single
+requires `execution_mode="disabled"` and `write_enabled=false`, even when old
+write fields remain. A Single-result-to-write handoff is **not implemented**.
+Never relabel its result as Full or supply invented A/W/B ranks.
+
+The executor supports dry-run, one Float32 write, readback, captured original
+values and a separate restore-only path. It fails closed for invalid
+addresses/values, missing expected patterns, inconsistent case/session/profile
+or Full rank evidence, failed reads, invalid
+UTC arm windows, non-true write API returns and missing/mismatched readback.
+Float32 proposals are rounded before writing; a supplied pattern must agree.
+The arm is checked again after prewrite reads, and is expired at its deadline.
+
+Use the following independent stages only after separate manual authorization:
+
+1. **Preview:** prepare a fresh Full `dry_run` with `write_enabled=false`, the
+   current verified address/old pattern and requested Float32 value. Keep all
+   three `require_*` guards true. Inspect `execution_addr`, `old_value_*`,
+   `requested_write_value_*`, `execution_identity_ok`, `rank_guard_ok`, and
+   `execution_failure_class`. A valid unarmed preview has
+   `execution_preconditions_ok=true`, `write_ready=false`,
+   `write_readiness_failure_class=write_disabled`, `write_attempted=false` and
+   `execution_success=false`. Dry-run does not require a write arm and always
+   makes **zero** target writes. A preview pass is not authorization to write.
+2. **Write:** separately confirm the current process, case/session, address,
+   values and one-write limit, then prepare the existing guarded Full write
+   configuration with a fresh request/arm and the exact confirmation text.
+   Revalidate the real Full gates. One evaluator call makes at most **one**
+   `writeFloat` call. `write_api_ok=true` records an explicit API success;
+   `write_ok=true` and `execution_success=true` additionally require successful
+   integer-pattern and Float32 readback. `run_valid` still describes screening;
+   `execution_preconditions_ok` alone is not transaction success.
+3. **Restore preview, then separate restore:** use the successful write batch's
+   captured `rollback_value_float/pattern` and verified `readback_float/pattern`
+   through restore preparation. The restore-only path skips collection and
+   ranking. It rereads the source batch's summary and execution log, requires
+   matching evidence of a successful write, and checks the recorded address and
+   values against the restore config. It also validates a fresh operator
+   attestation linking the source write, restore request, case and session,
+   with matching source/current PID, process start time, executable and scene.
+   These are checks of operator-supplied records; the executor does not
+   independently measure process identity (`restore_process_measured=false`).
+   Both preview and restore require source evidence, the attestation and an
+   unused restore request ID distinct from the source write request. Require
+   the current value to match the written state and preview with zero writes.
+   Before writing, obtain separate authorization and a fresh restore arm of
+   at most 10 minutes for at most **one** restore write. The executor reserves
+   the request before writing; it remains consumed if a later check or write
+   fails. Check `restore_source_evidence_ok`,
+   `restore_identity_basis=operator_reconfirmed`, `restore_request_reserved`,
+   `restore_attempted`, `restore_write_ok` (API result), `restore_readback_ok`,
+   and `execution_success`. Successful restoration means the captured original
+   pattern and Float32 have both been read back.
+
+`rollback_available=true` only records an original value for a possible later
+restore. It is never evidence that restoration happened. No failure performs
+an automatic rollback or retry. An API failure can leave memory uncertain;
+stop and inspect it before requesting a new operation. The restore-only path
+uses the original write evidence and current-value checks without rerunning
+collection or constructing new A/W/B ranks. UTC arm freshness and
+matching labels do not prove that a process incarnation is unchanged.
+
+Chinese manual-test notice template (**requires separate authorization**):
+
+> 本次人工测试须另行批准。先仅申请 Full dry-run/preview，写入上限 0 次。
+> 测试时人工确认：进程名称/用途【填写】、PID【填写】、启动时间/当前场景【填写】、
+> session【填写】、case【填写】、目标地址【0x…】、当前原始 Float32【填写】及 pattern【0x…】、
+> 请求 Float32【填写】及 pattern【0x…】；不得沿用历史 PID、地址或假定原值仍为 100.0。
+> 后续受控写入须独立授权，最多 1 次 writeFloat；恢复须再独立确认，最多 1 次 writeFloat；
+> 完整成功写入/恢复周期上限合计 2 次，dry-run 和恢复 preview 均为 0 次，不自动重试。
+> 恢复前核对来源 summary 与执行日志一致，并提供新鲜的人工进程身份确认记录；
+> 恢复请求 ID 必须与来源写入请求不同且未使用；一旦标记为已使用，即使后续失败也不得复用。
+> 写后同时核对整数位模式和 Float32；恢复前核对当前值仍是已写入值，恢复后核对保存的原值。
+> 留存本次各 batch 的完整 summary、对应执行日志和 diagnostic diff，记录请求 ID、arm 时间、
+> 所有执行/恢复状态字段和人工核对结果。沿用获批日志目录，后续报告放入 reports/YYYY-MM-DD/。
+> 任一身份、地址、值/pattern、Full guard、授权或有效期不符，读写 API 失败、读回缺失/不符、
+> 进程重启/场景改变或日志不完整，立即停止；不得强制恢复、自动重跑或更新 Registry/Baseline。
 
 ## Guarded Write Workflow
 
