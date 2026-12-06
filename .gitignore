@@ -31,9 +31,17 @@ log/
 *.log
 *.jsonl
 
-# Untracked local reports, history, and tests
-# Existing tracked files in these directories remain versioned.
-/reports/
+# Release evidence only; raw runs, binaries, logs and private data stay ignored.
+/reports/**
+!/reports/20??-??-??/
+!/reports/20??-??-??/id1-v*-release/
+!/reports/20??-??-??/id1-v*-release/candidates/
+!/reports/20??-??-??/id1-v*-release/candidates/candidate-[0-9][0-9][0-9]/
+!/reports/20??-??-??/id1-v*-release/candidates/candidate-[0-9][0-9][0-9]/VALIDATION.md
+!/reports/20??-??-??/id1-v*-release/candidates/candidate-[0-9][0-9][0-9]/manifest.json
+!/reports/20??-??-??/id1-v*-release/candidates/candidate-[0-9][0-9][0-9]/SHA256SUMS.txt
+
+# Untracked local history and tests; existing tracked files remain versioned.
 /history/
 /tests/*
 !/tests/test_ce_mvp_native.py

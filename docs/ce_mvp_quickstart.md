@@ -15,7 +15,8 @@ required to run the prepared CT.
 
 ## Run the delivered table
 
-1. Keep `ce_mvp.local.CT` and the existing `ce_mvp_config.local.lua` in one folder.
+1. Keep `ce_mvp.local.CT` and `ce_mvp_config.local.lua` in one writable folder.
+   Set `target_pid` in the config to the intended process; new packages use PID 0.
 2. Open the CT in CE. Loading the table does not attach, scan or write.
 3. Check **ID1**. It rereads the config, attaches its numeric PID, performs the
    exact scan, passes the entire initial pool through baseline scoring and the
@@ -35,26 +36,15 @@ There is no process-name or PID allowlist and no fixed test-input requirement.
 The release CT uses only the config beside the currently opened table. It embeds
 no build-machine config path. If the opened filename or SaveDialog property is
 unavailable, Start reports `CT_PATH_UNAVAILABLE` before attaching; open the saved
-CT in CE before starting. Local table-only builds retain an absolute fallback
-beside their generated output CT for hosts that do not expose the opened filename.
-The release table reads config through CE's UTF-8-capable file stream, so moved
-folders can contain spaces or Unicode characters. This reader is local to the
-embedded runtime's environment; it does not replace CE's global `loadfile`.
+CT in CE before starting.
+The release table supports moved folders containing spaces or Unicode
+characters.
 When the table filename is known, a missing sibling config is an error; the
 runner does not silently use a config from another installation.
 
-An already loaded legacy **H3-A7 Start** table can still call the saved
-`ce_mvp.lua` with `start()` and no arguments. That compatibility entry now loads
-the native baseline/model files beside the saved Lua file, reads the current
-table's sibling config, and replaces an inactive cached Alpha API. Legacy Stop
-and Status use the same native runtime. Active or failed-cleanup runtimes must
-be stopped or resolved first. This compatibility call requires the source files;
-the rebuilt standalone CT remains the preferred entry and embeds those files.
-
 ## Configuration
 
-The existing local config is retained byte for byte. `ce_mvp_config.example.lua`
-is a template for a new installation; do not overwrite an existing private
+`ce_mvp_config.example.lua` is the public template for a new installation; do not overwrite an existing private
 config with it. Its defaults match C++ v2.1.0: search 100, write 1250, monitor
 every 100 ms, and a 120000 ms scan/ranking deadline. Set a current numeric PID
 before Start. Upgrading the CT does not change values in an existing config.
@@ -136,8 +126,7 @@ before a rewrite, so a recovered value is not overwritten. Every write has
 immediate readback verification.
 
 The first failed/nonfinite read stops the timer and clears ID1. CE 7.6 displays
-an unreadable Float as `??`; this is the question-mark state described as `???`
-in the request. The runner does not wait for `invalid_confirmations`, retry,
+an unreadable Float as `??`. The runner does not wait for `invalid_confirmations`, retry,
 automatically reattach or rescan. Target switches, write failures and readback
 mismatches also stop. Stop never restores the old value. If resource cleanup
 fails, the table requires a fresh CE session before another Start.
@@ -158,70 +147,19 @@ from native scan setup to the same completion. Both include cooperative timer
 waits; neither is isolated CPU time. Incomplete prediction does not publish
 completion timing; a completed ambiguous result may have timing but cannot write.
 
-## Rebuild and verify
+## Troubleshooting and further information
 
-Only developers changing source need Python:
+- For `CT_PATH_UNAVAILABLE`, open the saved CT through CE and keep its config
+  beside it. A missing sibling config is an error; the table does not use a
+  config from another installation.
+- If attachment fails, check the numeric PID and CE access to that process.
+- After an unreadable value or write failure, inspect ID2's stop reason before
+  a deliberate restart. There is no automatic retry or replacement selection.
+- If cleanup fails, close the affected CE session and open a fresh one.
 
-```powershell
-& .venv/Scripts/python.exe src/prepare_ce_mvp.py
-& .venv/Scripts/python.exe -B -m pytest tests/test_ce_mvp_native.py tests/test_id1_lua_context.py -q
-```
-
-The no-argument generator keeps its existing local output and does not modify
-private configuration. For release packaging, use a clean source export and:
-
-```powershell
-python src/prepare_ce_mvp.py --package-dir <empty-output-directory> --release-version 2.1.0 --source-commit <full-source-commit>
-```
-
-Replace the angle-bracket placeholders with actual values. The builder rejects
-nonempty output directories and mismatched product metadata. It creates
-`armedforces-io-v2.1.0-ct-id1-ce76-lua53.zip` from public inputs only. `build.json`
-records the source commit, frozen algorithm, all five module hashes and shipped
-file hashes. The release CT is portable; the local table-only fallback is omitted.
-
-For C++ parity, build the current reference driver, set its path and run the
-same Lua pipeline plus the existing first-stage parity tests:
-
-```powershell
-./src/Build-CerId1.ps1 -ScoringOnly -OutputDirectory reports/2026-12-07/lua-v2.1.0-cpp-reference
-$env:ID1_SCORE_DRIVER = (Resolve-Path reports/2026-12-07/lua-v2.1.0-cpp-reference/id1_score_driver.exe).Path
-& .venv/Scripts/python.exe -B -m pytest tests/test_ce_mvp_native.py tests/test_id1_lua_context.py tests/test_id1_cpp.py -q
-```
-
-The driver-dependent tests skip when `ID1_SCORE_DRIVER` is unset. The frozen
-coefficient checks, band boundaries, faults, full 2101-member context band and
-CT lifecycle tests run without a compiler. Tests use both Lua 5.3 and 5.4; the
-product target and native smoke are CE 7.6 x64 / Lua 5.3.
-
-For a manual real-CE smoke on Windows with CE installed at its default location:
-
-```powershell
-& .venv/Scripts/python.exe tests/ce_mvp_native_smoke.py 2101
-```
-
-To check a delivered CT, extract its ZIP, then add
-`--package-dir <extracted-package> --output-dir <new-smoke-directory>` to that
-command. This copies the delivered CT unchanged into the smoke directory and
-uses only its public config; it does not regenerate the CT. The driver modifies
-an isolated configuration copy, instruments a separate trainer, and verifies
-that the copied CT's SHA-256 is unchanged. Use a moved directory, including
-spaces or Unicode characters, when checking release portability.
-
-The driver launches its own disposable target and CE session, binds its PID and
-allocated memory bounds in an isolated config copy, and exercises the generated
-table's actual ID1 script. If there is no local config, it uses the example.
-With at least two candidates, every first-stage score ties and only the final
-candidate's +32 word distinguishes it. The entire band must receive context
-refinement. It checks native attach, version/model identity, full-pool prediction,
-configured write value and interval, write, decrease/rewrite,
-unreadable display, automatic ID1 disable and continued absence of writes.
-Neither this test driver nor its controlled input is shipped or referenced by
-the product. The product's only runtime files are the CT and local config.
-
-Static C++/Lua parity compares identical supplied observations. Separate live
-scans can observe different changing memory. CE's attachment, scan completion
-and timer APIs also differ from CER's process-creation identity and scan metadata;
-Lua checks the currently opened PID and complete FoundList consumption. Neither
-static parity nor a disposable-target smoke establishes application-specific
-accuracy. A verified application run remains the final acceptance check.
+Intended-application manual acceptance of this Lua path remains pending.
+Controlled-target smoke tests and static parity do not establish accuracy in
+an arbitrary application. Version-specific changes and validation scope are in
+[the release notes](https://github.com/k-undurkhaan-2/Chrome_Project/blob/release/id1-v2.1.0/docs/releases/v2.1.0.md).
+For source generation, developer compatibility and test commands, see the
+[maintainer workflow](https://github.com/k-undurkhaan-2/Chrome_Project/blob/release/id1-v2.1.0/docs/release-process.md).
