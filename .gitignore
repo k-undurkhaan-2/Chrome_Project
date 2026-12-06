@@ -46,8 +46,22 @@ docs/codex_tasks/
 /reports/2026-11-26/g1-alpha-product-closure-local/
 /reports/2026-11-26/g1pc-*/
 
+# Local ID1 regression and disposable CE smoke output.
+/reports/2026-11-28/id1-local-source-regression/
+/reports/2026-11-28/id1-choice-smoke-*/
+
 # CER initial-pool captures, native cache and disposable integration evidence.
 /reports/*/cer-pool-*/
 
 # Native ID1 build packages, cached status and disposable integration output.
 /reports/*/cer-id1-*/
+
+# Local native ID1 test outputs
+/reports/*/ce-native-id1-tests-*/
+
+# Local Git worktrees under dated report directories
+/reports/*/*-worktree/
+
+# Local Cheat Engine autosave and config backup
+/src/ExceptionAutoSave_ce_mvp.local.CT
+/src/ce_mvp_config.local.lua.old
