@@ -19,6 +19,63 @@ Restricted address ranges or larger alignment values deliberately narrow that
 scope. Unreadable discovery regions and window bytes are reported as incomplete;
 the collector does not claim those bytes were observed.
 
+## Quick capture: supply the PID, then only the truth address
+
+The dedicated quick package fixes all scan/window parameters at build time. For
+the package built on 2026-12-06, replace `44712` with the current target PID:
+
+```powershell
+& 'D:\armedforces.io-v2\reports\2026-12-06\cer-pool-quick\Invoke-CerPoolQuick.ps1' -Action Start -TargetProcessId 44712
+```
+
+No setup questions are asked. This launcher uses the designated distribution
+CLI at `D:\Projects\cheat-engine-in-rust\target\dist\cer\cer.exe` and starts
+collecting immediately with these fixed settings:
+
+| Setting | Quick preset |
+| --- | --- |
+| Initial scan | Exact `f32 = 100`, epsilon `0` |
+| Window before / after | `256` / `256` bytes; 516 bytes including the f32 |
+| Alignment | `1` byte, including unaligned matches |
+| Start / end | `0x0000000000000000` inclusive / `0xFFFFFFFFFFFFFFFF` exclusive |
+| Candidate selection | Every address in the retained initial pool |
+| Output directory | Automatically claim a new `reports/YYYY-MM-DD/cer-pool-HHMMSS-PID-TICK` directory |
+| Only interactive prompt | `true_addr`, after capture and file verification |
+
+`PID` in the output directory is the collector process ID. The output root is
+the repository working directory recorded in the package's `build.json`, so
+launching from another directory or on another date still uses that root and a
+new timestamped case directory. The absolute output path is printed at startup
+and completion. The full address request is passed to CER; inaccessible ranges
+and the target's actual address space still follow CER's scan contract.
+
+Enter the known true address in hexadecimal, with or without `0x`. Enter or
+`skip` retains an unlabeled result. An invalid truth address stops the operation
+while keeping the already published capture. The normal completeness, region
+metadata, byte-validity and annotation/recall rules below apply unchanged;
+`capture.json` also records `collector_mode: "quick"`.
+
+The PID must be supplied in the startup command. A missing, zero or negative PID
+fails before starting CER, without asking for input. The launcher checks that
+the DLL matches the quick build receipt. It runs in the foreground with
+`--mode inproc` to keep stdin available for the final truth address.
+
+Rebuild the quick package with:
+
+```powershell
+& 'D:\armedforces.io-v2\src\Build-CerPoolSnapshot.ps1' -Quick
+```
+
+The dated `cer-pool-quick` directory contains `cer_pool_snapshot_quick.dll`,
+`Invoke-CerPoolQuick.ps1`, `build.json`, the parser license and
+`cer_pool_snapshot_quick.zip`. The ZIP contains the four runtime files, including
+the launcher. Keep them together when copying the package. Its build receipt
+records the fixed preset, compiler define, launcher hash and output root in
+addition to the normal DLL/SDK/CLI/source hashes. Use the packaged launcher for
+builds from an earlier date; the source launcher resolves the current date's
+default quick build. The regular build and configurable launcher remain
+available as described below.
+
 ## Build the DLL
 
 Requirements: Windows x64, CER **v0.6.1 or later**, Visual Studio C++ x64 Build

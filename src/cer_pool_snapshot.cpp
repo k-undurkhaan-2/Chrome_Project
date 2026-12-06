@@ -22,6 +22,11 @@ namespace pool_snapshot {
 namespace fs = std::filesystem;
 constexpr std::uint64_t max_address = (std::numeric_limits<std::uint64_t>::max)();
 constexpr std::uint64_t page_size = 8192;
+#ifdef CER_POOL_SNAPSHOT_QUICK
+constexpr bool quick_mode = true;
+#else
+constexpr bool quick_mode = false;
+#endif
 using Json = nlohmann::json;
 struct InputEnded : std::runtime_error { InputEnded() : std::runtime_error("Input ended") {} };
 
@@ -191,13 +196,18 @@ struct Config {
 Config configure(const CeApiV1& api) {
     Config config;
     print("Exact scan: f32 = 100 (epsilon = 0).\n");
-    config.before = ask_number(api, "Window bytes before", 256, false, 0, max_address - config.type.width);
-    config.after = ask_number(api, "Window bytes after", 256, false, 0, max_address - config.before - config.type.width);
+    if constexpr (quick_mode) {
+        print("Quick preset: before=256; after=256; alignment=1; "
+              "start=0x0000000000000000; end=0xFFFFFFFFFFFFFFFF (exclusive).\n");
+    } else {
+        config.before = ask_number(api, "Window bytes before", 256, false, 0, max_address - config.type.width);
+        config.after = ask_number(api, "Window bytes after", 256, false, 0, max_address - config.before - config.type.width);
+        config.alignment = static_cast<std::uint32_t>(ask_number(api, "Scan alignment (1 includes unaligned matches)", 1, false, 1, UINT32_MAX));
+        config.start = ask_number(api, "Scan start, hexadecimal, inclusive", 0, true, 0, max_address - 1);
+        config.end = ask_number(api, "Scan end, hexadecimal, exclusive", max_address, true, config.start + 1);
+    }
     if (config.before > max_address - config.type.width || config.after > max_address - config.before - config.type.width)
         throw std::runtime_error("Window size overflows address space");
-    config.alignment = static_cast<std::uint32_t>(ask_number(api, "Scan alignment (1 includes unaligned matches)", 1, false, 1, UINT32_MAX));
-    config.start = ask_number(api, "Scan start, hexadecimal, inclusive", 0, true, 0, max_address - 1);
-    config.end = ask_number(api, "Scan end, hexadecimal, exclusive", max_address, true, config.start + 1);
     SYSTEMTIME local{};
     GetLocalTime(&local);
     std::ostringstream date, name;
@@ -205,7 +215,9 @@ Config configure(const CeApiV1& api) {
     name << "cer-pool-" << std::setfill('0') << std::setw(2) << local.wHour << std::setw(2) << local.wMinute
          << std::setw(2) << local.wSecond << '-' << GetCurrentProcessId() << '-' << GetTickCount64();
     const auto fallback = fs::path("reports") / date.str() / name.str();
-    const auto path = input(api, "New output directory [" + fallback.generic_u8string() + "]: ");
+    std::string path;
+    if constexpr (!quick_mode)
+        path = input(api, "New output directory [" + fallback.generic_u8string() + "]: ");
     config.output = fs::absolute(path.empty() ? fallback : fs::u8path(path)).lexically_normal();
     fs::create_directories(config.output.parent_path());
     if (!fs::create_directory(config.output)) throw std::runtime_error("Output directory already exists; choose a new directory");
@@ -553,7 +565,7 @@ int collect(const CeApiV3& api) {
     const auto config = configure(base);
     const auto output = config.output.generic_u8string();
     print("Output: " + output + "\n");
-    Json capture = {{"schema", "cer-initial-pool/v3"},
+    Json capture = {{"schema", "cer-initial-pool/v3"}, {"collector_mode", quick_mode ? "quick" : "interactive"},
         {"scan_request", {{"value_type", config.type.name}, {"value", config.value}, {"mode", "exact"},
             {"epsilon", 0}, {"alignment", config.alignment}, {"start", hex(config.start)}, {"end", hex(config.end)},
             {"before", config.before}, {"after", config.after}}},
@@ -651,7 +663,9 @@ int collect(const CeApiV3& api) {
         print("Value observations: " + capture.at("value_observations").dump() + "\n");
         std::string answer, reason = "operator_skipped";
         try {
-            answer = input(base, "Known ground-truth address (hexadecimal; Enter or skip leaves unlabeled): ");
+            answer = input(base, quick_mode ?
+                "true_addr (hexadecimal; Enter or skip leaves unlabeled): " :
+                "Known ground-truth address (hexadecimal; Enter or skip leaves unlabeled): ");
         } catch (const InputEnded&) {
             reason = "input_ended";
         }
