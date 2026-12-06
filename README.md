@@ -11,6 +11,8 @@ of existing logs. The default branch is `armedforces.io-v2`.
 
 - Native C++ ID1 attachment, full-pool screening, automatic Float32 writes, and
   Start/Status/Stop through CER isolated mode.
+- Native CE 7.6 / Lua 5.3 ID1 v2.1.0, with the same frozen two-stage ranking
+  algorithm and an embedded Start/Status/Stop Cheat Table.
 - C++ initial-pool and candidate-window capture, callable as a CER source script
   or a precompiled DLL, with independent capture and annotation status.
 - Candidate scoring, ranking, confidence, and recommendations through the
@@ -35,6 +37,7 @@ that the supplied records represent a complete external environment.
 | Score supplied records offline | `src/mvp0_offline_scoring.lua` or the collector's offline overload | Lua 5.3/5.4; reads supplied tables |
 | Run the existing Lua research batch | `src/execute_module-v5.2.0_batch.lua` | Cheat Engine Lua Engine; uses the selected process and current scan results |
 | Run native ID1 | `src/Build-CerId1.ps1`, then `Invoke-CerId1.ps1` | CER `isolated` companion; selects, writes, and monitors one address |
+| Run Lua ID1 v2.1.0 | `src/prepare_ce_mvp.py`, then `src/ce_mvp.local.CT` | Native CE 7.6 / Lua 5.3; full-pool frozen prediction, context refinement, write and monitor |
 | Capture a complete initial pool | `src/cer_pool_snapshot.cpp` or `cer_pool_snapshot.dll` | CER foreground `inproc` execution; reads target memory and prompts for capture settings |
 
 Lua source runs in its Lua host without a DLL build. CER's `cpp` command
@@ -152,8 +155,30 @@ The runner loads its Lua modules and writes batch reports to `log/auto_output/`.
 It requires CE's process-memory and scan APIs; the live entry cannot run in a
 standalone Lua interpreter. The PowerShell preparation commands do not launch
 CE. See the workflow guide for case/session bookkeeping and guarded write/restore
-steps. The earlier `ce_mvp.lua` experiment and optional frozen Lua reference are
-separate from the tracked batch entry; a fresh checkout does not supply them.
+steps. The native `ce_mvp.lua` ID1 entry and its frozen model modules are supplied
+separately from the research batch entry; see the v2.1.0 instructions below.
+
+## Native CE 7.6 / Lua 5.3 ID1 v2.1.0
+
+The native Lua path ports the current C++ `frozen_choice_context_v1` algorithm.
+It preserves full-pool baseline/frozen scoring and refines every candidate within
+2.0 points of the first-stage leader using the frozen 260-byte context model.
+Failed context reads, changed values, timeout or unresolved final ties stop
+before writing. Status reports version, both stage scores and the context count.
+
+```powershell
+& .venv/Scripts/python.exe src/prepare_ce_mvp.py
+```
+
+Open the generated `src/ce_mvp.local.CT` in CE 7.6 x64. Keep
+`ce_mvp_config.local.lua` beside the CT; for a new installation, copy
+`src/ce_mvp_config.example.lua` to that name and set `target_pid`. Check ID1 to
+start, use ID2 for status, and uncheck ID1 to stop. ID3 displays the chosen Float.
+Existing local settings are preserved. The generated CT embeds all Lua modules
+and both models, so running it requires neither Python nor CER.
+
+The [native Lua guide](docs/ce_mvp_quickstart.md) describes configuration,
+legacy script loading, C++ parity tests and the disposable-target CE smoke.
 
 ## Native ID1 with CER (isolated mode)
 
@@ -369,9 +394,9 @@ not qualified. Historical finite-domain synthetic results do not establish
 external validity. A score, confidence label, recommendation, or value match
 does not establish semantic correctness or permission to act on a target.
 
-The earlier CE-hosted MVP experiment remains on `archive/ce-native-id1-auto`
-and is not a released product. Its [fixed experimental baseline](https://github.com/k-undurkhaan-2/Chrome_Project/tree/c1a96d715f886828200214e1a958141f116a85d9)
-is separate from this research mainline.
+The earlier CE-hosted MVP experiment remains on `archive/ce-native-id1-auto`.
+Its [fixed experimental baseline](https://github.com/k-undurkhaan-2/Chrome_Project/tree/c1a96d715f886828200214e1a958141f116a85d9)
+is historical; the current native Lua entry is the v2.1.0 port described above.
 
 ## Branch lifecycle
 

@@ -35,7 +35,14 @@ log/
 # Existing tracked files in these directories remain versioned.
 /reports/
 /history/
-/tests/
+/tests/*
+!/tests/test_ce_mvp_native.py
+!/tests/test_id1_lua_context.py
+!/tests/ce_mvp_native_smoke.py
+!/tests/fixtures/
+/tests/fixtures/*
+!/tests/fixtures/ce_mvp_product_mock.lua
+!/tests/fixtures/id1_context_model.json
 
 # Temporary Codex task files
 docs/codex_tasks/
@@ -53,11 +60,8 @@ docs/codex_tasks/
 /src/armedforces_tool/h3_ce_attachment_correlator.py
 /src/armedforces_tool/h3_windows_durable_store.py
 /src/armedforces_tool/h3_windows_process_identity.py
-/src/ce_mvp.CT
-/src/ce_mvp.lua
 /src/ce_mvp_adapter.lua
 /src/ce_mvp_alpha_config.example.lua
-/src/ce_mvp_config.example.lua
 /src/ce_mvp_core.lua
 /src/ce_mvp_readonly.lua
 /src/ce_qualification/__init__.py
@@ -94,12 +98,10 @@ docs/codex_tasks/
 /src/ce_qualification/verifier.py
 /src/examples/g1_alpha_population.example.json
 /src/examples/g1_alpha_population.example.lua
-/src/mvp0_frozen_choice.lua
 /src/mvp0_h3_ce_attachment_witness.lua
 /src/mvp0_handoff_restore_protocol.lua
 /src/mvp0_handoff_write_admission.lua
 /src/mvp0_handoff_write_protocol.lua
-/src/prepare_ce_mvp.py
 /src/qualification/n0_local_probe.CT
 /src/qualification/n0_manual_probe.CT
 /src/qualification/n0_manual_probe.lua
@@ -117,7 +119,6 @@ docs/codex_tasks/
 /docs/architecture/handoff_write_admission_contract.md
 /docs/architecture/handoff_write_restore_protocol_contract.md
 /docs/ce_mvp_q1_r1_plan.md
-/docs/ce_mvp_quickstart.md
 /docs/qualification/g1_infra_r1_runbook.md
 /docs/qualification/h3_a7_q1_n0_heartbeat_contract.md
 /docs/qualification/h3_a7_q1_n0_manual_ct_runbook.md
