@@ -26,41 +26,19 @@ CMakeCache.txt
 *.lib
 *.pdb
 
-# Local runtime logs / generated reports
+# Local runtime logs
 log/
 *.log
 *.jsonl
-# Versioned JSONL fixtures for deterministic manifest tests
-!tests/fixtures/python_report_manifest/valid.jsonl
-!tests/fixtures/python_report_manifest/invalid.jsonl
-!tests/fixtures/python_report_manifest/duplicate.jsonl
+
+# Untracked local reports, history, and tests
+# Existing tracked files in these directories remain versioned.
+/reports/
+/history/
+/tests/
 
 # Temporary Codex task files
 docs/codex_tasks/
-
-# F01 local candidates, safe local config copies and verification/test evidence.
-# Published handoff Markdown/JSON files in the dated reports directory stay visible.
-/reports/2026-11-26/g1-alpha-f01-*/
-
-# Product closure: isolated checkout, generated candidate and private receipts.
-/reports/2026-11-26/g1-alpha-product-closure-local/
-/reports/2026-11-26/g1pc-*/
-
-# Local ID1 regression and disposable CE smoke output.
-/reports/2026-11-28/id1-local-source-regression/
-/reports/2026-11-28/id1-choice-smoke-*/
-
-# CER initial-pool captures, native cache and disposable integration evidence.
-/reports/*/cer-pool-*/
-
-# Native ID1 build packages, cached status and disposable integration output.
-/reports/*/cer-id1-*/
-
-# Local native ID1 test outputs
-/reports/*/ce-native-id1-tests-*/
-
-# Local Git worktrees under dated report directories
-/reports/*/*-worktree/
 
 # Local Cheat Engine autosave and config backup
 /src/ExceptionAutoSave_ce_mvp.local.CT
