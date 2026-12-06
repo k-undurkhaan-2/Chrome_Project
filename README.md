@@ -1,16 +1,33 @@
 # armedforces.io-v2
 
-ID1 selects a Float32 address using full-pool baseline scoring, frozen choice
-prediction and typed-context refinement, then writes and monitors the selected
-value. Two runtime packages implement the same frozen
-`frozen_choice_context_v1` ranking model.
+An experimental candidate-ranking and evaluation project for algorithm research
+with explicitly authorized, operator-owned datasets and environments. Lua
+modules evaluate candidate structure, rank candidates, and produce reports.
+Python and PowerShell tools support case recording, builds, and analysis of
+existing logs. ID1 is one module within this project, with native CE Lua and
+C++/CER implementations for selecting and maintaining a Float32 value.
 
-**v2.1.0 is being prepared for release.** See the
-[release notes](docs/releases/v2.1.0.md) for changes, upgrade guidance and
-acceptance status. Published downloads are on the
-[Releases page](https://github.com/k-undurkhaan-2/Chrome_Project/releases).
+## Features
 
-## Choose a runtime
+- [Native C++ ID1](docs/cer_id1.md): attachment, full-pool screening, Float32
+  writes, and Start/Status/Stop through CER isolated mode.
+- [Native CE Lua ID1](docs/ce_mvp_quickstart.md): the same frozen ranking
+  algorithm in a standalone Cheat Table with embedded runtime modules.
+- [Initial-pool and candidate-window capture](docs/cer_initial_pool_snapshot.md)
+  through a CER source script or precompiled DLL, with optional annotation.
+- Candidate scoring, ranking, confidence, and recommendations through the
+  [collector](src/mvp0_foundlist_collector.lua) and
+  [report modules](src/mvp0_candidate_report.lua).
+- [Offline population evaluation](docs/algorithm_a_offline_scoring.md) with
+  bounded and full-population modes, coverage counts, and deterministic ordering.
+- [Case and session tooling](docs/execute_module_workflow.md) for intake,
+  case-library summaries, and baseline comparisons.
+- [Log analysis](docs/python_tooling_operator_guide.md), transaction-history
+  inspection, and [report, manifest, and bundle exports](docs/report_export_operator_guide.md).
+- [Regression suites](tests/) for scoring, collection, case/log tooling, and
+  the existing research workflow's safety boundaries.
+
+## ID1 runtime options
 
 | Runtime | Requirements | Entry point | Guide |
 | --- | --- | --- | --- |
@@ -22,7 +39,7 @@ models; no Python, external Lua files or CER are needed to run it. The prebuilt
 C++ DLL needs no compiler or Lua interpreter. CER runs it in an external
 companion process.
 
-## Quick start
+## ID1 quick start
 
 Extract the chosen package into a writable folder and review its public
 configuration before selecting the intended PID. Keep an existing configuration
