@@ -1,8 +1,9 @@
-# Native ID1 for CER in isolated mode
+# Native ID1 v2.1.0 for CER in isolated mode
 
 The x64 C++ DLL implements the current `ce_mvp.lua` ID1 path: explicit PID
 attachment through CER, exact aligned writable-memory discovery, full-pool
-Single baseline scoring, frozen choice prediction, first write with Float32
+Single baseline scoring, frozen choice prediction, typed-context refinement,
+first write with Float32
 readback, and periodic maintenance of the selected address. It contains no Lua
 interpreter, Python runtime, model training, candidate cap, or automatic rescan.
 
@@ -18,9 +19,18 @@ apply.
 Run `src/Build-CerId1.ps1 -BuildTests` with a v0.6.1 or v0.6.2 distribution and
 its matching SDK installed. Pass `-CerPath` to select a particular installation.
 MSVC x64 is required to build, and not required to run the DLL.
-The default package is `reports/YYYY-MM-DD/cer-id1-isolated-build/cer_id1.zip`.
-The ZIP contains the DLL, configuration, launcher, licenses, build hashes, and
-this guide. Keep the original Lua implementation as the reference.
+The default package is `reports/YYYY-MM-DD/cer-id1-v2.1.0-build/armedforces-io-v2.1.0-cpp-id1-win-x64.zip`.
+The ZIP contains the DLL, configuration, launcher, licenses, build hashes,
+algorithm provenance, and this guide. `version.hpp` defines product version
+2.1.0; the DLL's Windows version resource, runtime status, and `build.json`
+report that version. This is a test package, with a prerelease resource flag.
+Use a fresh output directory for a distributable package so its PID stays zero.
+The builder preserves an existing sibling configuration when rebuilding.
+
+The algorithm is frozen from `experimental/id1-ranking-20261206`, commit
+`b96abe351a44b908041d3baa777093684cf02fef`. `algorithm.json` identifies the model
+and its source hash. The original Lua implementation remains the first-stage
+reference; the native context stage performs no fitting at runtime.
 
 The entry exports `ce_script_abi_version() == 3` and `ce_script_main(CeApiV3*)`.
 Use a Windows x64 CER package that includes `cer-script-host.exe` beside
@@ -90,6 +100,21 @@ full-cohort family penalties, baseline ordering and 86-dimensional frozen model.
 Missing neighboring words remain missing. The native implementation includes
 the two extra baseline penalties outside the model's 13 component columns.
 
+v2.1.0 adds the experimental `frozen_choice_context_v1` second stage. Every
+candidate within 2.0 first-stage score points of the leader, including boundary
+ties, enters the refinement band. A single band member requires no extra read.
+Otherwise each member gets one complete 260-byte read from -128 through +128
+bytes. Seven typed indicators at each of the 64 neighboring word offsets feed
+the frozen ridge-1 model; the searched value is excluded from those features
+and must still match the sampled value. Only the band is reordered.
+
+A short or failed context read, changed searched value, cancellation or timeout
+ends selection before any write. There is no context fallback or candidate cap.
+`context_candidate_count` reports the number of refined candidates;
+`context_score` is present when refinement was applied. `model_score` still
+reports the original frozen first-stage score. `algorithm_compute_ms` now also
+includes the context reads and refinement, so it is not pure CPU time.
+
 A unique model leader within the original `1e-10` tie rule must pass its original
 target-bit hard filter. Empty pools, ambiguous leaders, incomplete scans,
 timeouts, identity failures and ranking errors never produce a write. Baseline
@@ -106,16 +131,16 @@ rescans or chooses a different address.
 ## Status and validation
 
 `cer_id1.<PID>.status.json` is an atomically replaced cached status. Status does
-not read target memory. `host_pid` is the external companion PID and differs
+not read target memory. `version` is `2.1.0` and `ranking_model` is
+`frozen_choice_context_v1`. `host_pid` is the external companion PID and differs
 from `target_pid`. It includes target creation time, counts,
 chosen address, model/baseline scores, write/rewrite counts and stop reason.
 The launcher checks the session mutex and marks an orphaned running receipt
 INTERRUPTED. Status is refreshed on phase changes, writes and approximately once
 per second while monitoring. A current-value display can therefore be stale.
 `write_attempts` counts dispatched writes; `write_count` and `rewrite_count`
-count writes whose readback was verified. `algorithm_compute_ms` measures native
-scoring/model time after feature reads; it is not directly comparable to the Lua
-timer's collection-plus-scoring duration. `scan_and_rank_ms` covers the full path
+count writes whose readback was verified. `algorithm_compute_ms` includes
+first-stage scoring and the context read/refine phase; it is not directly comparable to the Lua collection-plus-scoring timer. `scan_and_rank_ms` covers the full path
 up to ranking completion. Failed configuration/attachment before runner startup
 is reported by CER; a status file from an earlier run is not a new error receipt.
 
@@ -140,20 +165,36 @@ This driver uses a fake memory map and tests short reads/writes, incomplete
 discovery, page truncation, cancellation, hard-filter rejection, scan cleanup,
 readback mismatch and a value recovering between monitor and rewrite reads.
 
-The 2026-12-05 isolated validation passed all 14 integration tests on CER v0.6.1
-and all 14 on v0.6.2 using the same DLL. The package was built with the installed
-v0.6.2 SDK; its `cer.hpp` hash is identical to the retained v0.6.1 distribution.
-The unchanged C++ algorithm/runtime previously passed 14 Lua/C++ parity tests
-and 10 native ABI fault tests. The isolated tests include 9001
-candidates across multiple scan pages, a model winner different from the
-baseline winner, Unicode package paths, packaged Start/Status/Stop, CLI stop,
-restart, duplicate start rejection, target exit and monitoring faults. The DLL
-was built with warnings as errors and inspected through CER: x64, both required
-ABI exports, and only `KERNEL32.dll` in its import table. This DLL dependency
-check does not describe the separate CER executables' runtime dependencies.
+The v2.1.0 validation passed 14 first-stage Lua/C++ parity tests, 23 frozen
+context/model tests, and 15 native ABI tests. CER v0.6.1 passed all 15 isolated
+integration tests; the same DLL and launcher extracted from the ZIP passed all
+15 on v0.6.2. These cases include 2101 ambiguous context-band members, 9001
+scanned candidates, a context-selected winner, cancellation, duplicate starts,
+monitoring faults, and packaged Start/Status/Stop with version checks.
+
+The build uses MSVC C++17 with warnings as errors. CER inspection confirms x64,
+both ABI entry exports, and only KERNEL32.dll imports. The DLL's file and product
+versions are 2.1.0 with a prerelease flag, and the package manifest identifies the
+same version and frozen algorithm. These checks do not describe CER's separate
+runtime dependencies or establish live accuracy on the intended application.
 
 Parity checks compare static observations. Isolated loading keeps the ID1 DLL
 in the companion, but target memory can still change during collection. Offline
 score parity does not assert identical candidate pools between separate live Lua
 and isolated runs. Validate the intended application separately before treating
 the port as a release checkpoint.
+
+## v2.1.0 test acceptance
+
+Run the packaged Start/Status/Stop workflow on the selected test PID. Confirm
+`version: 2.1.0`, `ranking_model: frozen_choice_context_v1`, and
+`state: MONITORING`, then check the selected address and verified write count.
+A close-candidate case should report at least two `context_candidate_count`;
+a sole candidate reports zero. Lowering the value should cause a verified
+rewrite; Stop should leave the target alive and prevent further maintenance.
+
+Native tests include first-stage Lua parity, frozen context coefficient parity,
+full-band refinement, context read/value/cancellation faults, and real CER
+isolated execution on owned disposable processes. The experimental evaluation
+used five process groups; its accuracy and computation measurements are not
+acceptance results for a new live target. Four-byte alignment is unchanged.

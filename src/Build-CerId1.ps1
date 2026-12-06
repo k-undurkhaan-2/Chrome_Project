@@ -8,12 +8,18 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path -Parent $PSScriptRoot
+$versionHeader = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'id1/version.hpp') -Raw
+$productVersion = [regex]::Match($versionHeader, '#define ID1_VERSION_STRING "([0-9]+\.[0-9]+\.[0-9]+)"').Groups[1].Value
+if (-not $productVersion) { throw 'Missing native ID1 product version.' }
+$algorithm = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'id1/algorithm.json') -Raw | ConvertFrom-Json
+$rankingModel = [regex]::Match($versionHeader, '#define ID1_RANKING_MODEL "([^"\r\n]+)"').Groups[1].Value
+if ($algorithm.ranking_model -ne $rankingModel) { throw 'Algorithm metadata does not match the DLL.' }
 $cerExecutable = (Resolve-Path -LiteralPath $CerPath).Path
 if (-not $SdkDirectory) { $SdkDirectory = Join-Path (Split-Path -Parent $cerExecutable) 'sdk' }
 $sdkHeader = (Resolve-Path -LiteralPath (Join-Path $SdkDirectory 'cer.hpp')).Path
 $version = (& $cerExecutable --version | Out-String).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Cannot read CER version.' }
-if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repository ('reports/{0}/cer-id1-isolated-build' -f (Get-Date -Format 'yyyy-MM-dd')) }
+if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repository ('reports/{0}/cer-id1-v{1}-build' -f (Get-Date -Format 'yyyy-MM-dd'), $productVersion) }
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 $destination = (Resolve-Path -LiteralPath $OutputDirectory).Path
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -52,7 +58,9 @@ try {
     Push-Location -LiteralPath $destination
     try {
         if (-not $ScoringOnly) {
-            & $compiler @flags /LD (Join-Path $PSScriptRoot 'id1/runtime.cpp') $scoring /Fecer_id1.dll /link /INCREMENTAL:NO /MACHINE:X64 | Out-Host
+            & rc.exe /nologo ('/I{0}' -f (Join-Path $PSScriptRoot 'id1')) /focer_id1.res (Join-Path $PSScriptRoot 'id1/version.rc') | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw 'ID1 version resource build failed.' }
+            & $compiler @flags /LD (Join-Path $PSScriptRoot 'id1/runtime.cpp') $scoring cer_id1.res /Fecer_id1.dll /link /INCREMENTAL:NO /MACHINE:X64 | Out-Host
             if ($LASTEXITCODE -ne 0) { throw 'ID1 DLL build failed.' }
         }
         if ($BuildTests -or $ScoringOnly) {
@@ -69,9 +77,11 @@ try {
 }
 if ($ScoringOnly) { return }
 $dll = Join-Path $destination 'cer_id1.dll'
-$files = @('id1/runtime.cpp', 'id1/scoring.cpp', 'id1/scoring.hpp', 'vendor/nlohmann/json.hpp')
+if ((Get-Item -LiteralPath $dll).VersionInfo.ProductVersion -ne $productVersion) { throw 'DLL product version mismatch.' }
+$files = @('id1/runtime.cpp', 'id1/scoring.cpp', 'id1/scoring.hpp', 'id1/context_model.hpp', 'id1/version.hpp', 'id1/version.rc', 'id1/algorithm.json', 'id1/config.example.json', 'Build-CerId1.ps1', 'Invoke-CerId1.ps1', 'vendor/nlohmann/json.hpp')
 $receipt = [ordered]@{
     schema = 'cer-id1-build/v1'; architecture = 'x64'; abi_version = 3
+    version = $productVersion; package_kind = 'test'; algorithm = $algorithm
     launcher_mode = 'isolated'; required_host = 'cer-script-host.exe'
     built_at_utc = [DateTime]::UtcNow.ToString('o'); cer_version = $version
     cer_sha256 = (Get-FileHash -LiteralPath $cerExecutable -Algorithm SHA256).Hash
@@ -90,10 +100,12 @@ $manifest = Join-Path $destination 'build.json'
 [IO.File]::WriteAllText($manifest, ($receipt | ConvertTo-Json -Depth 6) + "`n", [Text.UTF8Encoding]::new($false))
 $config = Join-Path $destination 'cer_id1.json'
 if (-not (Test-Path -LiteralPath $config)) { Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'id1/config.example.json') -Destination $config }
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'id1/algorithm.json') -Destination $destination -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Invoke-CerId1.ps1') -Destination $destination -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'vendor/nlohmann/LICENSE.MIT') -Destination (Join-Path $destination 'nlohmann-json-LICENSE.txt') -Force
 Copy-Item -LiteralPath (Join-Path $repository 'LICENSE') -Destination (Join-Path $destination 'LICENSE') -Force
 Copy-Item -LiteralPath (Join-Path $repository 'docs/cer_id1.md') -Destination (Join-Path $destination 'README.md') -Force
-$packageFiles = @('cer_id1.dll', 'cer_id1.json', 'Invoke-CerId1.ps1', 'build.json', 'LICENSE', 'nlohmann-json-LICENSE.txt', 'README.md') | ForEach-Object { Join-Path $destination $_ }
-Compress-Archive -LiteralPath $packageFiles -DestinationPath (Join-Path $destination 'cer_id1.zip') -Force
-[PSCustomObject]@{ DllPath = $dll; PackagePath = (Join-Path $destination 'cer_id1.zip'); Manifest = $manifest }
+$packageFiles = @('cer_id1.dll', 'cer_id1.json', 'Invoke-CerId1.ps1', 'build.json', 'algorithm.json', 'LICENSE', 'nlohmann-json-LICENSE.txt', 'README.md') | ForEach-Object { Join-Path $destination $_ }
+$packagePath = Join-Path $destination ('armedforces-io-v{0}-cpp-id1-win-x64.zip' -f $productVersion)
+Compress-Archive -LiteralPath $packageFiles -DestinationPath $packagePath -Force
+[PSCustomObject]@{ Version = $productVersion; DllPath = $dll; PackagePath = $packagePath; Manifest = $manifest }

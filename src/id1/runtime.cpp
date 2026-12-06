@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "cer.hpp"
 #include "scoring.hpp"
+#include "version.hpp"
 #include "vendor/nlohmann/json.hpp"
 #include <chrono>
 #include <filesystem>
@@ -146,6 +147,18 @@ class Runner {
         check(); if (status.code || status.transferred != 4) return {};
         return v;
     }
+    Context read_context(std::uint64_t address) {
+        check();
+        if (address < 128 || address > UINT64_MAX - 132) throw std::runtime_error("CONTEXT_RANGE");
+        std::array<std::uint32_t, 65> words{};
+        const auto status = base.read(base.context, address - 128,
+            reinterpret_cast<std::uint8_t*>(words.data()), sizeof(words));
+        check();
+        if (status.code || status.transferred != sizeof(words)) throw std::runtime_error("CONTEXT_READ_FAILED");
+        Context context;
+        for (std::size_t i = 0; i < words.size(); ++i) context[i] = words[i];
+        return context;
+    }
     float current(std::uint64_t address) {
         const auto w = read(address);
         if (!w || !std::isfinite(floating(*w))) throw std::runtime_error("VALUE_UNREADABLE_OR_NONFINITE");
@@ -212,16 +225,20 @@ class Runner {
             candidates.push_back(c);
         }
         const auto ranking_started = Clock::now();
-        const auto ranked = rank(candidates, bits(config.search), [&] { check(); }); check();
+        auto ranked = rank(candidates, bits(config.search), [&] { check(); }); check();
+        refine(ranked, [&](auto address) { return read_context(address); }, [&] { check(); }); check();
         state["algorithm_compute_ms"] = elapsed(ranking_started); state["scan_and_rank_ms"] = elapsed(started);
         state["scored_count"] = ranked.rows.size(); state["model_scored_count"] = ranked.rows.size();
         state["leader_count"] = ranked.leaders.size(); state["baseline_recommendation"] = ranked.baseline_recommendation;
+        state["ranking_model"] = ID1_RANKING_MODEL;
+        state["context_candidate_count"] = ranked.context_candidates;
         scan.close(); check();
         if (ranked.rows.empty()) throw std::runtime_error("NO_CANDIDATE");
         if (ranked.leaders.size() != 1) throw std::runtime_error("AMBIGUOUS_MODEL_RANKING");
         const auto& best = ranked.rows.front();
         if (!best.hard_pass) throw std::runtime_error("MODEL_LEADER_HARD_FILTER_FAILED");
         state["address"] = best.candidate.address; state["model_score"] = best.model_score;
+        if (ranked.context_candidates) state["context_score"] = best.context_score;
         state["baseline_score"] = best.baseline_score; state["baseline_rank"] = best.baseline_rank;
         screening = false;
         write(best.candidate.address, true); state["state"] = "MONITORING"; save();
@@ -240,7 +257,8 @@ public:
         process.value = OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, c.pid);
         if (!process.value) throw std::runtime_error("ATTACHED_PROCESS_UNAVAILABLE");
         identity = creation_time(process.value);
-        state = {{"schema", "cer-id1-status/v1"}, {"state", "SCANNING"}, {"running", true},
+        state = {{"schema", "cer-id1-status/v1"}, {"version", ID1_VERSION_STRING},
+            {"ranking_model", ID1_RANKING_MODEL}, {"state", "SCANNING"}, {"running", true},
             {"target_pid", c.pid}, {"creation_time", identity}, {"host_pid", GetCurrentProcessId()},
             {"model", "conditional_choice_linear_ridge_0.1"}, {"search", c.search}, {"search_bits", bits(c.search)},
             {"write_value", c.value}, {"monitor_interval_ms", c.interval}, {"scan_timeout_ms", c.timeout},

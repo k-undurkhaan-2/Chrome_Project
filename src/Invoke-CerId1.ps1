@@ -11,7 +11,10 @@ $ErrorActionPreference = 'Stop'
 if (-not $DllPath) {
     $DllPath = Join-Path $PSScriptRoot 'cer_id1.dll'
     if (-not (Test-Path -LiteralPath $DllPath)) {
-        $DllPath = Join-Path (Split-Path -Parent $PSScriptRoot) ('reports/{0}/cer-id1-isolated-build/cer_id1.dll' -f (Get-Date -Format 'yyyy-MM-dd'))
+        $versionHeader = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'id1/version.hpp') -Raw
+        $productVersion = [regex]::Match($versionHeader, '#define ID1_VERSION_STRING "([0-9]+\.[0-9]+\.[0-9]+)"').Groups[1].Value
+        if (-not $productVersion) { throw 'Missing native ID1 product version.' }
+        $DllPath = Join-Path (Split-Path -Parent $PSScriptRoot) ('reports/{0}/cer-id1-v{1}-build/cer_id1.dll' -f (Get-Date -Format 'yyyy-MM-dd'), $productVersion)
     }
 }
 $dll = (Resolve-Path -LiteralPath $DllPath).Path
@@ -76,7 +79,8 @@ $packageLock = [IO.File]::Open((Join-Path $folder 'cer_id1.session.lock'), [IO.F
 try {
     $config.target_pid = $TargetProcessId
     [IO.File]::WriteAllText($configPath, ($config | ConvertTo-Json -Depth 12) + "`n", [Text.UTF8Encoding]::new($false))
-    Write-Host "Starting ID1 for PID $TargetProcessId using CER isolated mode (external cer-script-host.exe)."
+    $productVersion = (Get-Item -LiteralPath $dll).VersionInfo.ProductVersion
+    Write-Host "Starting ID1 v$productVersion for PID $TargetProcessId using CER isolated mode (external cer-script-host.exe)."
     Write-Host "Status file: $statusPath"
     Write-Host "Stop: Ctrl+C here, or run this launcher with -Action Stop -TargetProcessId $TargetProcessId in another terminal."
     & $cer --pid $TargetProcessId dll run $dll --mode isolated --timeout-ms ([long]$TimeoutMinutes * 60000)

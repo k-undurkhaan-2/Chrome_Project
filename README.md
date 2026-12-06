@@ -157,8 +157,11 @@ separate from the tracked batch entry; a fresh checkout does not supply them.
 
 ## Native ID1 with CER (isolated mode)
 
-The C++ ID1 port is available on the default branch. CER attaches to an
-explicitly selected PID and loads `cer_id1.dll` in the external
+This branch prepares the **v2.1.0 test package**. It incorporates the frozen
+`frozen_choice_context_v1` C++ ranker from `experimental/id1-ranking-20261206`
+(`b96abe3`): complete-pool first-stage scoring followed by typed-context
+refinement for candidates within 2.0 score points of the leader. Context failures
+stop selection before writing. CER attaches to an explicitly selected PID and loads `cer_id1.dll` in the external
 `cer-script-host.exe` companion.
 The launcher explicitly selects `--mode isolated`; the DLL is not loaded into
 the target process. The same DLL passed integration tests with CER v0.6.1 and
@@ -175,7 +178,7 @@ and build a package:
 
 ```powershell
 $cer = 'C:\Tools\cer\cer.exe'
-$package = Join-Path (Get-Location) ('reports/{0}/cer-id1-isolated-build' -f (Get-Date -Format 'yyyy-MM-dd'))
+$package = Join-Path (Get-Location) ('reports/{0}/cer-id1-v2.1.0-build' -f (Get-Date -Format 'yyyy-MM-dd'))
 .\src\Build-CerId1.ps1 -CerPath $cer -OutputDirectory $package
 ```
 
@@ -186,7 +189,8 @@ no persistent execution policy change is needed. The script compiles `runtime.cp
 together as C++17 x64 with `/W4 /WX /O2 /MT /fp:strict`. `runtime.cpp` is not a
 standalone single-file `cer cpp` entry.
 
-The output directory contains `cer_id1.zip` and its unpacked files. Edit
+The output directory contains `armedforces-io-v2.1.0-cpp-id1-win-x64.zip` and its
+unpacked files. Edit
 `cer_id1.json` beside the DLL before starting if you need different values:
 
 | Configuration | Default |
@@ -219,14 +223,15 @@ Keep this foreground terminal open. Start defaults to a 24-hour invocation
 limit, configurable with `-TimeoutMinutes`.
 
 In a second PowerShell window, change to that package directory (or an extracted
-copy of `cer_id1.zip`) and use the same PID:
+copy of `armedforces-io-v2.1.0-cpp-id1-win-x64.zip`) and use the same PID:
 
 ```powershell
 .\Invoke-CerId1.ps1 -Action Status -TargetProcessId 1234
 .\Invoke-CerId1.ps1 -Action Stop -TargetProcessId 1234
 ```
 
-`MONITORING`, `running: true`, and `session_active: true` indicate active
+`version: 2.1.0` and `ranking_model: frozen_choice_context_v1` identify this
+test package. `MONITORING`, `running: true`, and `session_active: true` indicate active
 maintenance. Stop waits for the writer to finish and does not restore the old
 value. Ctrl+C, CLI cancellation, or timeout can terminate the external host
 before its final receipt; Status then reports an orphaned running receipt as

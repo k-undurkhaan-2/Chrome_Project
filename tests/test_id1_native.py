@@ -95,12 +95,12 @@ class Fixture:
 
 
 @contextmanager
-def fixture(tmp_path, count=1, duplicate=False, choice=False):
+def fixture(tmp_path, count=1, duplicate=False, choice=False, context=False):
     dll = Path(os.environ['ID1_DLL'])
     tmp_path.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(dll, tmp_path / 'cer_id1.dll')
     p = subprocess.Popen([sys.executable, str(ROOT / 'tests/fixtures/id1_native_target.py'),
-                          str(count), 'duplicate' if duplicate else 'choice' if choice else 'unique'],
+                          str(count), 'duplicate' if duplicate else 'choice' if choice else 'context' if context else 'unique'],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                          text=True, encoding='utf-8', creationflags=subprocess.CREATE_NO_WINDOW)
     f = None
@@ -183,6 +183,19 @@ def test_ambiguous_and_empty_do_not_write(tmp_path):
             assert state['stop_reason'] == ('NO_CANDIDATE' if count == 0 else 'AMBIGUOUS_MODEL_RANKING')
 
 
+def test_context_refinement_uses_full_block_reads(tmp_path):
+    with fixture(tmp_path, count=2, context=True) as f:
+        p = f.start()
+        state = f.monitoring()
+        assert state['address'] == f.info['address']
+        assert state['context_candidate_count'] == 2
+        assert state['ranking_model'] == 'frozen_choice_context_v1'
+        assert state['version'] == '2.1.0'
+        assert state['readback_verified'] is True
+        signal_stop(f.info['pid'])
+        f.finish(p)
+
+
 def test_full_pool_and_duplicate_start(tmp_path):
     with fixture(tmp_path, count=9001, choice=True) as f:
         p = f.start()
@@ -234,6 +247,8 @@ def test_packaged_launcher_start_status_stop(tmp_path):
         assert result.returncode == 0, result.stderr
         status = json.loads(result.stdout)
         assert status['session_active'] and status['running']
+        assert status['version'] == '2.1.0'
+        assert status['ranking_model'] == 'frozen_choice_context_v1'
         assert f.command('status')['modules'] == {'cer_id1.dll': False, 'cer_injected_host.dll': False}
         result = subprocess.run([*args, '-Action', 'Stop'], capture_output=True, text=True,
                                 encoding='utf-8', errors='replace', timeout=40)
