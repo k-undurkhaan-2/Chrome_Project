@@ -59,3 +59,6 @@ docs/codex_tasks/
 /reports/*/id1-choice-smoke-*/
 /reports/*/id1-local-source-regression/
 /reports/*/id1-release-*/
+
+# Private offline ranking inputs, feature caches and benchmark intermediates.
+/reports/*/id1-ranking-local/

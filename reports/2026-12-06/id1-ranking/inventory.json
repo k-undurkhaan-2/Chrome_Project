@@ -1,0 +1,2538 @@
+{
+  "schema": "id1-offline-pools/v1",
+  "sdk_sha256": "a42f2e3a8b6f4b2b6a8806cbae370488231c96debe4ac427012be3fe43fca134",
+  "driver_sha256": "c519e67dc421089f423908bc178a07b9e85e32e14ab8607dcf4bf56fecb2a016",
+  "datasets": [
+    {
+      "id": "P01",
+      "dataset": "cer-pool-125235-25544-687308109",
+      "day": "2026-12-02",
+      "group": "G01",
+      "initial_count": 12071,
+      "scored_count": 0,
+      "exclusions": {
+        "range_or_alignment": 771,
+        "unknown_region": 11300,
+        "not_writable": 0,
+        "missing_value": 0,
+        "changed_value": 0
+      },
+      "discovery_complete": true,
+      "capture_complete": true,
+      "replay_status": "UNCOMPUTABLE_REGION_METADATA",
+      "truth_survives_filter": null,
+      "baseline_unique_top1": null,
+      "baseline_rank": null,
+      "baseline_leader_count": 0,
+      "initial_pool_sha256": "1f5fbc9c4ab00a6844acc9941daa2f0b34fa5a1910d2cef2d901eeeb9f274e5f",
+      "snapshot_sha256": "911ed00197b13b8c1dd291194b81c26ced9eca872d376ed6e5d632115c7de499",
+      "input_fingerprints": {
+        "annotation.json": [
+          "6b700e01e2ce46aa6a0289a1062c366a76daeb49508cca355bcbfbfe87adc3c2",
+          1796187174622521100
+        ],
+        "capture.json": [
+          "b5fd9d2cfe99dda7eaa8c7caaca331b5ec467c0ddeb90f92b28a4d3adfd5e2d7",
+          1796187165095813200
+        ],
+        "initial-pool.bin": [
+          "1f5fbc9c4ab00a6844acc9941daa2f0b34fa5a1910d2cef2d901eeeb9f274e5f",
+          1796187164315227300
+        ],
+        "scan.json": [
+          "89f84372de4d7d2c459b89a0755e79b756235afbe120073e5233e5993dd54d62",
+          1796187164255157400
+        ],
+        "snapshot-request.json": [
+          "bbc5cc291b591f0c235e71836f960b8b66c0bd06fbc659442459adb4745ab3ee",
+          1796187164409555800
+        ],
+        "windows.cersnap\\manifest.json": [
+          "911ed00197b13b8c1dd291194b81c26ced9eca872d376ed6e5d632115c7de499",
+          1796187165064883600
+        ],
+        "windows.cersnap\\frame-00000000-pending-7A6MIi\\blocks.jsonl": [
+          "8a9993ac09659b1859ee7d181e2bc21f51933deba44e9eab1312e8b2ddbf3e97",
+          1796187164688785700
+        ],
+        "windows.cersnap\\frame-00000000-pending-7A6MIi\\data.bin": [
+          "fdabf82116229d96920e2713c66bf842aad7f6e334225c1d80a1155b84659e37",
+          1796187164688785700
+        ],
+        "windows.cersnap\\frame-00000000-pending-7A6MIi\\discovery.bin": [
+          "e4138caa6e2769e406f0c6a816957674a2052c2ec753f1957a2f0f6a46146ca7",
+          1796187164557206200
+        ],
+        "windows.cersnap\\frame-00000000-pending-7A6MIi\\frame.json": [
+          "bacc0d12237d8da130d4ce8a28b375616e472ff2834d25eaf7e288a65a08f71e",
+          1796187165008658400
+        ],
+        "windows.cersnap\\frame-00000000-pending-7A6MIi\\scan-blocks.jsonl": [
+          "8163b025ccdae60deb34cb15818166bd90dd715c324385a94a224a7477e4767e",
+          1796187164536681500
+        ],
+        "windows.cersnap\\frame-00000000-pending-7A6MIi\\selection.bin": [
+          "f66f52825a8a6efe1d453cf0b2a59c920ae23a681b26d289a0ebc979b182dbfc",
+          1796187164569289000
+        ],
+        "windows.cersnap\\frame-00000000-pending-7A6MIi\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796187164524161300
+        ],
+        "windows.cersnap\\frame-00000000-pending-7A6MIi\\valid.bin": [
+          "8779046e265203ca881893948a3f73dc6f46e1d82a5f02ec682a56f6f32cea2a",
+          1796187164688785700
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "dataset": "cer-pool-002944-61884-901929218",
+      "day": "2026-12-05",
+      "group": "G02",
+      "initial_count": 23581,
+      "scored_count": 22538,
+      "exclusions": {
+        "range_or_alignment": 858,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 94
+      },
+      "discovery_complete": true,
+      "capture_complete": true,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "a64c20aa133a970d5b18418647dace629b1daa9e375f21d5612a75a959ab439c",
+      "snapshot_sha256": "18bdc31c449e0ca36ced87c38b0cbb3aa8fc81323baf69aa6a43b2a42294e454",
+      "input_fingerprints": {
+        "annotation.json": [
+          "652aa20c682a1659dda1f1708440aa986de634c9db5fcb1b6fad091a82fdffc6",
+          1796401845383828400
+        ],
+        "capture.json": [
+          "ff5aebd656756b701c0b998a18b963ae5a013bd2071963fd8ff8a8353ad3e75e",
+          1796401794466055700
+        ],
+        "initial-pool.bin": [
+          "a64c20aa133a970d5b18418647dace629b1daa9e375f21d5612a75a959ab439c",
+          1796401792733230100
+        ],
+        "region-capability.json": [
+          "2b1c38faa41701b73224271f71e3e77dd7fb9a5bb8fba8a8bb58439d2a6d781d",
+          1796401789416938000
+        ],
+        "scan.json": [
+          "e3a562fedec16663dc81fed7e767b6654df445303b0d4a91748fcf1da8d7f741",
+          1796401792600205200
+        ],
+        "snapshot-request.json": [
+          "dff02f90d0ba1ba8a15c2b60aadcbbeda7afec3549668a9cbd2d77842b30a587",
+          1796401792795398200
+        ],
+        "windows.cersnap\\manifest.json": [
+          "18bdc31c449e0ca36ced87c38b0cbb3aa8fc81323baf69aa6a43b2a42294e454",
+          1796401794411492000
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjBBf8\\blocks.jsonl": [
+          "ae0f41362130742bde143a15a83f7180fb7239c62131f9d6b693bab13d512dff",
+          1796401793539075800
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjBBf8\\data.bin": [
+          "639c5777863442735c02fb964577e985cf982a3a1e73b50aabff98db50d218df",
+          1796401793539075800
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjBBf8\\discovery.bin": [
+          "285ddba3715dd6562a322ee000ed01ce01858ed486e555481741c900c14dfcdc",
+          1796401793226514700
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjBBf8\\frame.json": [
+          "4a8a4011ae3c2fdff9c9b933fd830626cc698cd97d790b0e23bcf4b54cf3f78d",
+          1796401794319081000
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjBBf8\\scan-blocks.jsonl": [
+          "04e17fdc3aba660e36fb85d62fbe2bf9aab29099163836fcdf48b03ef0bb661c",
+          1796401793013007600
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjBBf8\\selection.bin": [
+          "9c6bd37894b20e931f0f459d240ed895923a97de55b23e5a8ba1f115458f12e4",
+          1796401793242431100
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjBBf8\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796401792886453400
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjBBf8\\valid.bin": [
+          "9e246ca431321cf5331cb1393ec3d651169fe5abf75b95e11a544317f21ed65c",
+          1796401793539075800
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "dataset": "cer-pool-005818-46556-903643375",
+      "day": "2026-12-05",
+      "group": "G03",
+      "initial_count": 12297,
+      "scored_count": 10534,
+      "exclusions": {
+        "range_or_alignment": 799,
+        "unknown_region": 0,
+        "not_writable": 95,
+        "missing_value": 0,
+        "changed_value": 869
+      },
+      "discovery_complete": false,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "ed77c36ef5e2756c357b4eb7dec1d1cb64e499403ce11c549dd5e6d879232aac",
+      "snapshot_sha256": "fa0c411e2374408a4e2fde3afc00a50cdaa3f2e2c06676bde8ef7637923d81c9",
+      "input_fingerprints": {
+        "annotation.json": [
+          "a3c6e1dc808509c25c016210b903000b93293d718007343b3a5278a310029919",
+          1796403514028664500
+        ],
+        "capture.json": [
+          "53dbfa605c61de3332f111383018c55e17d18e031f2093d765962a5a66c51fc4",
+          1796403506635099000
+        ],
+        "initial-pool.bin": [
+          "ed77c36ef5e2756c357b4eb7dec1d1cb64e499403ce11c549dd5e6d879232aac",
+          1796403504623144500
+        ],
+        "region-capability.json": [
+          "537ed93f823f410bbe10a6fe5d9a5370946b70672d64b09a656e85d37636122e",
+          1796403501046206800
+        ],
+        "scan.json": [
+          "dec8d7f79fb9f2e57c5cc8ef32dc286438a7ecc337984567000397b4d195df9e",
+          1796403504179115200
+        ],
+        "snapshot-request.json": [
+          "f65f5588ca1868c459b241de8666db56ede7c2cdb044b472db45debb7043bcb8",
+          1796403504726845100
+        ],
+        "windows.cersnap\\manifest.json": [
+          "fa0c411e2374408a4e2fde3afc00a50cdaa3f2e2c06676bde8ef7637923d81c9",
+          1796403506548530800
+        ],
+        "windows.cersnap\\frame-00000000-pending-kKzNRs\\blocks.jsonl": [
+          "26e55b51a80123a9585283d03fa9d4623172faae64a5de715f74ffcc9831ea96",
+          1796403505498246700
+        ],
+        "windows.cersnap\\frame-00000000-pending-kKzNRs\\data.bin": [
+          "1c18a80561f2a1f87909861451aa5cd194a55a265151e2da0a0a52b9118f0cd3",
+          1796403505498246700
+        ],
+        "windows.cersnap\\frame-00000000-pending-kKzNRs\\discovery.bin": [
+          "b58c4dac7a2c427816fdc85f735f7e5c0ee584d840217258413f6d24804f2cbc",
+          1796403505120416200
+        ],
+        "windows.cersnap\\frame-00000000-pending-kKzNRs\\frame.json": [
+          "eaaf33eff6e8e12846f7faf871180d05137f4c79f45951d0b64cd8a1a4c912ec",
+          1796403506409770000
+        ],
+        "windows.cersnap\\frame-00000000-pending-kKzNRs\\scan-blocks.jsonl": [
+          "512f1decdcd289b3295ba5352addd19bcfc1dbee2f9fb400fc2b1dcf05515783",
+          1796403505013559100
+        ],
+        "windows.cersnap\\frame-00000000-pending-kKzNRs\\selection.bin": [
+          "e3827b42cd0056bbea4871e3ed94ee7b72f69903c211f87e1b477d947c1654ee",
+          1796403505163501800
+        ],
+        "windows.cersnap\\frame-00000000-pending-kKzNRs\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796403504921931500
+        ],
+        "windows.cersnap\\frame-00000000-pending-kKzNRs\\valid.bin": [
+          "1774d9fb090031f260a00bf8ef5f47ae78657dcb3a3e3f42bc388ed1a8b4d0ac",
+          1796403505498246700
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "dataset": "cer-pool-161522-67340-1045064765",
+      "day": "2026-12-06",
+      "group": "G04",
+      "initial_count": 27032,
+      "scored_count": 4,
+      "exclusions": {
+        "range_or_alignment": 27027,
+        "unknown_region": 0,
+        "not_writable": 1,
+        "missing_value": 0,
+        "changed_value": 0
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": false,
+      "baseline_unique_top1": false,
+      "baseline_rank": null,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "e89ec7823edc01b160bc85edb414bfb5717308157e492e03caeed1fd96d00744",
+      "snapshot_sha256": "a0ad5755bb6a43d8b4c6402314d8ced16c4bafde44d4219a4363d3debfba6fb4",
+      "input_fingerprints": {
+        "annotation.json": [
+          "cc3650f41692a60ab7a8b3e0a6a405e1e245b6392087338b486691b7d27b576e",
+          1796544924546248100
+        ],
+        "capture.json": [
+          "b76d089fded859bf62e8b5038c1be2130591bbf7ade8d6aa63d8826434a12d0b",
+          1796544924385224000
+        ],
+        "initial-pool.bin": [
+          "e89ec7823edc01b160bc85edb414bfb5717308157e492e03caeed1fd96d00744",
+          1796544922933300800
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796544924593063700
+        ],
+        "region-capability.json": [
+          "741b604c96f84c23643d0df3fe2b22aac7e933e6578d4318e5303c5ef8e67ec7",
+          1796544922633050000
+        ],
+        "scan.json": [
+          "576e3e4bee2546a539a21e587851b58093e4ba796009951656bbfb6c5904fbfb",
+          1796544922887725000
+        ],
+        "snapshot-request.json": [
+          "d4054d249ddcf1baf0375298bae474a25c2e1983eb0743fc04cf106de88d5030",
+          1796544923148298500
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796544923832043400
+        ],
+        "value-observations.jsonl": [
+          "d5def1eeecd3a9d90bcdf8360d1eb82d56fabfaf5f3f4229560e1bdd791c8ea9",
+          1796544924165137900
+        ],
+        "windows.cersnap\\manifest.json": [
+          "a0ad5755bb6a43d8b4c6402314d8ced16c4bafde44d4219a4363d3debfba6fb4",
+          1796544923644296000
+        ],
+        "windows.cersnap\\frame-00000000-pending-YYC7PC\\blocks.jsonl": [
+          "8334ab10c865cfd545e8a30fb4d5f789608e788f1b71cad6e1a9b4712c3e926d",
+          1796544923294876800
+        ],
+        "windows.cersnap\\frame-00000000-pending-YYC7PC\\data.bin": [
+          "149053ef9f952666393aed09e5a2f6724d402055f4c250b195be2491599997e7",
+          1796544923294395300
+        ],
+        "windows.cersnap\\frame-00000000-pending-YYC7PC\\discovery.bin": [
+          "43a8838277fef7dfab88933079a7b96edcffcb717746d02d3c6b8fa4246ee35c",
+          1796544923245188100
+        ],
+        "windows.cersnap\\frame-00000000-pending-YYC7PC\\frame.json": [
+          "78efe83271225e0d606038285881192c71befdf7f431a29b677f2a1369586a2a",
+          1796544923551721500
+        ],
+        "windows.cersnap\\frame-00000000-pending-YYC7PC\\scan-blocks.jsonl": [
+          "df174a6c5692a8bd64cf6cc69ece2382e8d869d667c74735d5c79a879c66c9d1",
+          1796544923242175600
+        ],
+        "windows.cersnap\\frame-00000000-pending-YYC7PC\\selection.bin": [
+          "25c3c4b0eba9f72ae23ce0dc94a4daabe598eda073db08c9091d6a71f33186a7",
+          1796544923276178300
+        ],
+        "windows.cersnap\\frame-00000000-pending-YYC7PC\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796544923240669000
+        ],
+        "windows.cersnap\\frame-00000000-pending-YYC7PC\\valid.bin": [
+          "a0ba50e206febec7a7075e8cf935bc25b9d235fdad46976cd6d8bb31679fc345",
+          1796544923294395300
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "dataset": "cer-pool-161525-71552-1045068218",
+      "day": "2026-12-06",
+      "group": "G04",
+      "initial_count": 27032,
+      "scored_count": 4,
+      "exclusions": {
+        "range_or_alignment": 27027,
+        "unknown_region": 0,
+        "not_writable": 1,
+        "missing_value": 0,
+        "changed_value": 0
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": false,
+      "baseline_unique_top1": false,
+      "baseline_rank": null,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "e89ec7823edc01b160bc85edb414bfb5717308157e492e03caeed1fd96d00744",
+      "snapshot_sha256": "1b85641d5fcfc7c3deb2c4ce3fecf47c95f7a8134230ae19131aa32da5d6a528",
+      "input_fingerprints": {
+        "annotation.json": [
+          "cc3650f41692a60ab7a8b3e0a6a405e1e245b6392087338b486691b7d27b576e",
+          1796544927509453800
+        ],
+        "capture.json": [
+          "c88ff6febb08fd830461eeab1bdea778de81a3f7688cf826b8e6e97a60e86e59",
+          1796544927339301900
+        ],
+        "initial-pool.bin": [
+          "e89ec7823edc01b160bc85edb414bfb5717308157e492e03caeed1fd96d00744",
+          1796544925999440100
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796544927559762900
+        ],
+        "region-capability.json": [
+          "98e70d8da38bfe8665f5e7517a0e9251f8f6d8cb2af241833394f3510b54cdce",
+          1796544925793460200
+        ],
+        "scan.json": [
+          "246e70eaf005f5f52686e8af843ff702f9b5e5d640888bd10b44f9a0955314b1",
+          1796544925957708500
+        ],
+        "snapshot-request.json": [
+          "25db22966bcdb374c2b4fbf5855fcebc15a189cc50906a1684ccaa2b604da708",
+          1796544926167608100
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796544926830796800
+        ],
+        "value-observations.jsonl": [
+          "b33886fd26d9aea1f7e6a7d53dd30aab3ff354470435c8ab4bb15219a73c8be8",
+          1796544927154873800
+        ],
+        "windows.cersnap\\manifest.json": [
+          "1b85641d5fcfc7c3deb2c4ce3fecf47c95f7a8134230ae19131aa32da5d6a528",
+          1796544926639345100
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjaeOn\\blocks.jsonl": [
+          "73150abdfb35743179d4898d698fe8a2c9351a59dc41a700acc750d62cef3f23",
+          1796544926268376900
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjaeOn\\data.bin": [
+          "149053ef9f952666393aed09e5a2f6724d402055f4c250b195be2491599997e7",
+          1796544926268376900
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjaeOn\\discovery.bin": [
+          "43a8838277fef7dfab88933079a7b96edcffcb717746d02d3c6b8fa4246ee35c",
+          1796544926231069000
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjaeOn\\frame.json": [
+          "50a27dc28282dc332e80302fa04970f1ef2612d9c4f0bd7462fc0c228de2c646",
+          1796544926579140700
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjaeOn\\scan-blocks.jsonl": [
+          "3cb967cd01167253d6d80927eb668c10dc1b25f240219ec030ba16b0e7efa769",
+          1796544926229079500
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjaeOn\\selection.bin": [
+          "25c3c4b0eba9f72ae23ce0dc94a4daabe598eda073db08c9091d6a71f33186a7",
+          1796544926240815700
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjaeOn\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796544926227077900
+        ],
+        "windows.cersnap\\frame-00000000-pending-AjaeOn\\valid.bin": [
+          "a0ba50e206febec7a7075e8cf935bc25b9d235fdad46976cd6d8bb31679fc345",
+          1796544926268376900
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "dataset": "cer-pool-170032-70248-1047775328",
+      "day": "2026-12-06",
+      "group": "G03",
+      "initial_count": 12653,
+      "scored_count": 10635,
+      "exclusions": {
+        "range_or_alignment": 861,
+        "unknown_region": 0,
+        "not_writable": 99,
+        "missing_value": 0,
+        "changed_value": 1058
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "a720c7bf5bf4478941b06941da003d309036db07ab6612994a678da62f1f85d1",
+      "snapshot_sha256": "2600200249566f85d424163219859c3b5ef311ab724b8d37d661f8d3d466e8c5",
+      "input_fingerprints": {
+        "annotation.json": [
+          "960fbd1f79f321e43afdeaf9864cd90ea366605fa383a9e431e0895edb21c672",
+          1796547705460344200
+        ],
+        "capture.json": [
+          "ed3038c5aa2b4c9fc0030ba514fc9913f4544d57ca95e4d6d6c45bbc72727749",
+          1796547640124646600
+        ],
+        "initial-pool.bin": [
+          "a720c7bf5bf4478941b06941da003d309036db07ab6612994a678da62f1f85d1",
+          1796547637086217400
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796547705504411900
+        ],
+        "region-capability.json": [
+          "62ca717717880ba21a1ba1368b88a6425d62df1eb93605221dda989ab9b3f771",
+          1796547632927446600
+        ],
+        "scan.json": [
+          "d6e5a21eef79faa56e48047ca285b3b4f7a9d87c0cdab1ce1e02d755014f6058",
+          1796547636968487600
+        ],
+        "snapshot-request.json": [
+          "deefd07a301fbdf21dc363f22da9238bfa6395044567cb041af0aead842979d1",
+          1796547637294699400
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796547639463651400
+        ],
+        "value-observations.jsonl": [
+          "ebc6d99e90da77981bbc7f35e93841eb74e83b4b62961de9f0d5d3c8fc7fbdeb",
+          1796547639888629500
+        ],
+        "windows.cersnap\\manifest.json": [
+          "2600200249566f85d424163219859c3b5ef311ab724b8d37d661f8d3d466e8c5",
+          1796547638962989200
+        ],
+        "windows.cersnap\\frame-00000000-pending-wAQxyC\\blocks.jsonl": [
+          "0c64278f21cdba159c59bb5902fa27f3d89fe20f2cb0f610aedec5d75b942e56",
+          1796547637951396500
+        ],
+        "windows.cersnap\\frame-00000000-pending-wAQxyC\\data.bin": [
+          "6b3895b1a1618bee35af5edfb4e5bd196591e701eea90f0ed2ac17802979f05b",
+          1796547637951396500
+        ],
+        "windows.cersnap\\frame-00000000-pending-wAQxyC\\discovery.bin": [
+          "7c8e71233b50799d56aae5e2c64527baa2944c521612f1c7acf34e60c0028d38",
+          1796547637636937700
+        ],
+        "windows.cersnap\\frame-00000000-pending-wAQxyC\\frame.json": [
+          "b792afaf47659cd8debb5e4f9e90c71d60a82c53866d83bd45340305b03d15e8",
+          1796547638834060300
+        ],
+        "windows.cersnap\\frame-00000000-pending-wAQxyC\\scan-blocks.jsonl": [
+          "e152574e91a32100585d8f9fdbb26d2d24c3691015e3659fc1be5042ae10fc75",
+          1796547637544475000
+        ],
+        "windows.cersnap\\frame-00000000-pending-wAQxyC\\selection.bin": [
+          "4f606b51b8711087741291af5d3604b188b94fd0853a69a9ae72920eeccb545e",
+          1796547637670219300
+        ],
+        "windows.cersnap\\frame-00000000-pending-wAQxyC\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796547637478211000
+        ],
+        "windows.cersnap\\frame-00000000-pending-wAQxyC\\valid.bin": [
+          "edb9a53ea80dfef9e00f0b5f0362abb1ce503cfa02dea1b603e8aad07dd70414",
+          1796547637951396500
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "dataset": "cer-pool-170555-71872-1048098187",
+      "day": "2026-12-06",
+      "group": "G03",
+      "initial_count": 9319,
+      "scored_count": 7818,
+      "exclusions": {
+        "range_or_alignment": 819,
+        "unknown_region": 0,
+        "not_writable": 99,
+        "missing_value": 0,
+        "changed_value": 583
+      },
+      "discovery_complete": false,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "d4a4d7e7d4cd2410aa92e13e5d1a1b02c9e3c6b58f3589f11e7d58e8adbd2985",
+      "snapshot_sha256": "cd504a4f462831a7e97a55109188d80685ecd84309bc9aa6963e6d71ba07fa25",
+      "input_fingerprints": {
+        "annotation.json": [
+          "226942d1cfdbf5496f5685147a46857190e90e8e9a3d9c27b04295926e599e83",
+          1796547991173789500
+        ],
+        "capture.json": [
+          "abe072eee19b4ea3562e86b3ef26a08438c8e9f30409dd5edb18968a31e4302b",
+          1796547961471376700
+        ],
+        "initial-pool.bin": [
+          "d4a4d7e7d4cd2410aa92e13e5d1a1b02c9e3c6b58f3589f11e7d58e8adbd2985",
+          1796547959575385100
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796547991219803700
+        ],
+        "region-capability.json": [
+          "9274aa7ae88e8fc0eebca460cd16923b7f185661b704e367e0e8dab35d6fe89c",
+          1796547955798840700
+        ],
+        "scan.json": [
+          "299d9dcbb578b5c2beabc84ba7ed8f3ded9afa507501c5986dc45770cc1d35b9",
+          1796547959499896600
+        ],
+        "snapshot-request.json": [
+          "e6b62c0a730cc5f72d182e1804da9b6100495223267a61bc926f4f0471288446",
+          1796547959755912600
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796547961184877800
+        ],
+        "value-observations.jsonl": [
+          "ae4ae7f7a8a94341a1ec7bd6fe14696a36bc7bcf19e5930be1c6c90af22f7a9a",
+          1796547961359786900
+        ],
+        "windows.cersnap\\manifest.json": [
+          "cd504a4f462831a7e97a55109188d80685ecd84309bc9aa6963e6d71ba07fa25",
+          1796547960763501000
+        ],
+        "windows.cersnap\\frame-00000000-pending-RqSleo\\blocks.jsonl": [
+          "16bb55f02f6c39d845022f426434d0ecc860604ec0a973fcbb45fa121630f5a2",
+          1796547960080210400
+        ],
+        "windows.cersnap\\frame-00000000-pending-RqSleo\\data.bin": [
+          "9a07736722c27a971f3e3c661065468fa7c8bd604f042288d49527c29cdc6d01",
+          1796547960080210400
+        ],
+        "windows.cersnap\\frame-00000000-pending-RqSleo\\discovery.bin": [
+          "7128244728412845b575468d66fd2b342b82e43fa901f3117cfc6af986f68716",
+          1796547959908033600
+        ],
+        "windows.cersnap\\frame-00000000-pending-RqSleo\\frame.json": [
+          "bd4d500aa0e871ce72c228d5be404d9dc0b0c5540a5079dd128d1ee4a53dc594",
+          1796547960656232100
+        ],
+        "windows.cersnap\\frame-00000000-pending-RqSleo\\scan-blocks.jsonl": [
+          "c2d7ff672276712c4eed29608d1d85f39c628644e2f6675a50574e39c75e64ea",
+          1796547959888590300
+        ],
+        "windows.cersnap\\frame-00000000-pending-RqSleo\\selection.bin": [
+          "120db18fa02c5a07b43b90bb4bd823179c39769cfeca8a41e94007f57edf6d93",
+          1796547959927107100
+        ],
+        "windows.cersnap\\frame-00000000-pending-RqSleo\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796547959841860300
+        ],
+        "windows.cersnap\\frame-00000000-pending-RqSleo\\valid.bin": [
+          "7cf8e3b127fdc096117bc7933368f2996f3324dd25397ea5aa0f81cb3e021828",
+          1796547960080210400
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "dataset": "cer-pool-170821-26092-1048244125",
+      "day": "2026-12-06",
+      "group": "G03",
+      "initial_count": 11166,
+      "scored_count": 8575,
+      "exclusions": {
+        "range_or_alignment": 825,
+        "unknown_region": 0,
+        "not_writable": 95,
+        "missing_value": 0,
+        "changed_value": 1671
+      },
+      "discovery_complete": false,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "0f5fcabcf9be50b533533f5fe29ab3e7815c674ce39aeea3bb961e815e194996",
+      "snapshot_sha256": "d21444ed147cd9c0014ae991438a3017605d43c5f7d66351c9bf24540245cc02",
+      "input_fingerprints": {
+        "annotation.json": [
+          "232d83eecc92eba9427c945dc372241bdd70cd31194b6c26955e96c4f593dd55",
+          1796548146307492100
+        ],
+        "capture.json": [
+          "b4b68f0e8cb552b487b12a10677b4c5d2aea7964b8a9f464328f4fac245515f2",
+          1796548109366918700
+        ],
+        "initial-pool.bin": [
+          "0f5fcabcf9be50b533533f5fe29ab3e7815c674ce39aeea3bb961e815e194996",
+          1796548105624404600
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796548146352989700
+        ],
+        "region-capability.json": [
+          "0a30d06348fb5a57bf26730c4ec59f3ebad1cc0e56092852ac49f60e2ebab91b",
+          1796548101728217600
+        ],
+        "scan.json": [
+          "77a80dcebfee06d4f47c47d2d1cf51320b293fbecf2268ce85633a0b1f63feb6",
+          1796548105431301100
+        ],
+        "snapshot-request.json": [
+          "5f33cc5a781dc7870e44f25a8e56abc753f2e1a94213e34e2912eb53bc3937ef",
+          1796548105968570200
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796548108734270100
+        ],
+        "value-observations.jsonl": [
+          "5f75dbd201f0680e5b2df0f3ffdd75e8bf33117772e754e899461ad50ea3dca0",
+          1796548109049081500
+        ],
+        "windows.cersnap\\manifest.json": [
+          "d21444ed147cd9c0014ae991438a3017605d43c5f7d66351c9bf24540245cc02",
+          1796548107653986700
+        ],
+        "windows.cersnap\\frame-00000000-pending-OqdIUv\\blocks.jsonl": [
+          "04964865f819da30ab8c9a9f3377ef8f232eebfbf60d540d674e1be57bbc2328",
+          1796548106612315800
+        ],
+        "windows.cersnap\\frame-00000000-pending-OqdIUv\\data.bin": [
+          "d0733abf0e195760a46ddaa0b05bbe5cfec4f9c0f58edc87e7f5fc66ae148708",
+          1796548106612315800
+        ],
+        "windows.cersnap\\frame-00000000-pending-OqdIUv\\discovery.bin": [
+          "8b3820ee3f4ea3ca29f119eab6a836eddce4a1aacbbeafb6842a2b613698fee1",
+          1796548106308063100
+        ],
+        "windows.cersnap\\frame-00000000-pending-OqdIUv\\frame.json": [
+          "766994882f218dd2e9e7a373def25697234c7d58edd089aa873cd8006b8c65d5",
+          1796548107411641500
+        ],
+        "windows.cersnap\\frame-00000000-pending-OqdIUv\\scan-blocks.jsonl": [
+          "39c9f9571bff0197f823d65aa97a7339eb13d8eeeb63c23d1c0005ba24e0baa4",
+          1796548106270647000
+        ],
+        "windows.cersnap\\frame-00000000-pending-OqdIUv\\selection.bin": [
+          "358080fcb4428cca20f113e4a0e572c3f33424372cdb26dfd57d96b89956f977",
+          1796548106357029100
+        ],
+        "windows.cersnap\\frame-00000000-pending-OqdIUv\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796548106211679700
+        ],
+        "windows.cersnap\\frame-00000000-pending-OqdIUv\\valid.bin": [
+          "0e9d232d273336984c680898fd7bdb9f72d4aa1edb4cac12fa0d6b1c6349c3f6",
+          1796548106612315800
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "dataset": "cer-pool-171052-69572-1048394843",
+      "day": "2026-12-06",
+      "group": "G05",
+      "initial_count": 9226,
+      "scored_count": 7661,
+      "exclusions": {
+        "range_or_alignment": 824,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 650
+      },
+      "discovery_complete": false,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "d5c101c7aa838f41a82ab62ba852756e32e3db7449c1cd76b24b812788025896",
+      "snapshot_sha256": "cb3d03d49c0fa464793be5fcf981b4bdd417a011867c2eda27d9a102c5e14bc6",
+      "input_fingerprints": {
+        "annotation.json": [
+          "9030b44e74bc66f60e224991f933ff388e6ff3983d23d8c4b27da38897247e79",
+          1796548286296289400
+        ],
+        "capture.json": [
+          "9acc0e70f586a4b9666b76238e2675943fe10fa4cf5b5f7e05bbabf924a848b3",
+          1796548259404767200
+        ],
+        "initial-pool.bin": [
+          "d5c101c7aa838f41a82ab62ba852756e32e3db7449c1cd76b24b812788025896",
+          1796548257144007300
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796548286344447700
+        ],
+        "region-capability.json": [
+          "25d26970899997477615f6f1a84b37e8a0f89d83721186e5da4cdd50b5d200a4",
+          1796548252486990400
+        ],
+        "scan.json": [
+          "2ab43a76c40e51d6321cdfbd74ad89b993516a000778c6de8f305354b9a2f3e8",
+          1796548257060569000
+        ],
+        "snapshot-request.json": [
+          "66a6bfbf26ef840fd40cefa0a7e89aa9e7563275633e632f56fb0a9a2fc5e9de",
+          1796548257339618200
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796548259047776500
+        ],
+        "value-observations.jsonl": [
+          "858125e93d03eb17db9996cdec7f8483f4d8312cc7c85709053209faa49b02b1",
+          1796548259277056400
+        ],
+        "windows.cersnap\\manifest.json": [
+          "cb3d03d49c0fa464793be5fcf981b4bdd417a011867c2eda27d9a102c5e14bc6",
+          1796548258619512300
+        ],
+        "windows.cersnap\\frame-00000000-pending-NdhLpV\\blocks.jsonl": [
+          "93c6128d6d583424d01ae750e2d676243bb96de1c9450a1c92be04efe81a11be",
+          1796548257901394100
+        ],
+        "windows.cersnap\\frame-00000000-pending-NdhLpV\\data.bin": [
+          "b132707d490b0cc54355109dc99f6b19c9b9ff76a555544525018a2695b4e99b",
+          1796548257901394100
+        ],
+        "windows.cersnap\\frame-00000000-pending-NdhLpV\\discovery.bin": [
+          "ccc1c9ddf8b5be7c65117252c1d05131c7a19d20243f312904fadbcede2e4e12",
+          1796548257666628500
+        ],
+        "windows.cersnap\\frame-00000000-pending-NdhLpV\\frame.json": [
+          "41ac8cb50e8fc48fbb10d837db3dd4384d1e91e6b886ba328cf5dfebb9ddca29",
+          1796548258511264100
+        ],
+        "windows.cersnap\\frame-00000000-pending-NdhLpV\\scan-blocks.jsonl": [
+          "7216c6eba4b6fdce210059ee11ac5b317d972b9030dc7fd82fe9d36493553f1f",
+          1796548257643992100
+        ],
+        "windows.cersnap\\frame-00000000-pending-NdhLpV\\selection.bin": [
+          "656230ed339d36d2b5722e290c635615991ecf2830c661c561ac31b6257c48cf",
+          1796548257715091500
+        ],
+        "windows.cersnap\\frame-00000000-pending-NdhLpV\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796548257566291500
+        ],
+        "windows.cersnap\\frame-00000000-pending-NdhLpV\\valid.bin": [
+          "2c5170710ba4fd8388d848944527a20b3327d7c80db3aa61b2e1cfba550abbd5",
+          1796548257901394100
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "dataset": "cer-pool-193811-74704-1057233750",
+      "day": "2026-12-06",
+      "group": "G05",
+      "initial_count": 13231,
+      "scored_count": 12211,
+      "exclusions": {
+        "range_or_alignment": 828,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 101
+      },
+      "discovery_complete": false,
+      "capture_complete": true,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "865a18d52715c5cacf71de70921f3e3cc16edd99d39ccae44ee89a8ab180d89f",
+      "snapshot_sha256": "91c27dd1e81996bc40d1901168656db3cedcabab445d32a915501bb8d25f1f72",
+      "input_fingerprints": {
+        "annotation.json": [
+          "1eaabcf48c058b0ae919d899ef510fa436786736ed49b67331f54cb4ee51509a",
+          1796557162632796800
+        ],
+        "capture.json": [
+          "f373aa502fe61427cbe14931a493ca2bca3814b66c3153220e4ae819d0131b84",
+          1796557095943425400
+        ],
+        "initial-pool.bin": [
+          "865a18d52715c5cacf71de70921f3e3cc16edd99d39ccae44ee89a8ab180d89f",
+          1796557094430007000
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557162674216300
+        ],
+        "region-capability.json": [
+          "b858ddba1178f5d7e295e1302885590456de19f51132574082f41dadb517de31",
+          1796557091321784000
+        ],
+        "scan.json": [
+          "ae8db817e24e0abfe77ef4fe06d4e67dcb68366d9a52dad19416c4f8fd72438a",
+          1796557094371199000
+        ],
+        "snapshot-request.json": [
+          "495100be2131b14934cbfd9d81e7a48e24eca61b3783fb0212246e628a760162",
+          1796557094596190200
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557095608626000
+        ],
+        "value-observations.jsonl": [
+          "3ddb8eebba7a16e6958d6a36db845c8c87ea071a7f692c280b3119b3e4bdb2f4",
+          1796557095810452800
+        ],
+        "windows.cersnap\\manifest.json": [
+          "91c27dd1e81996bc40d1901168656db3cedcabab445d32a915501bb8d25f1f72",
+          1796557095285990300
+        ],
+        "windows.cersnap\\frame-00000000-pending-pH73pt\\blocks.jsonl": [
+          "a4989526e9823a069b926ba34b6ecffe114344fddc9c1997305e5a83fafd58bd",
+          1796557094852821200
+        ],
+        "windows.cersnap\\frame-00000000-pending-pH73pt\\data.bin": [
+          "fddbed43e3df383945520a8e4b827a1ee0c5776984478c8b9ceab353060030dc",
+          1796557094852821200
+        ],
+        "windows.cersnap\\frame-00000000-pending-pH73pt\\discovery.bin": [
+          "0f512222ffc5a3cf1427081ed5980bdf9fda833eabd311f6f56a6cca9e31b757",
+          1796557094717510200
+        ],
+        "windows.cersnap\\frame-00000000-pending-pH73pt\\frame.json": [
+          "141a5c5ef113e37d7ed9d5e7f3aa5766187b1cfa2d9437878aec047aae55a048",
+          1796557095204034000
+        ],
+        "windows.cersnap\\frame-00000000-pending-pH73pt\\scan-blocks.jsonl": [
+          "416f26b127bde9398ca74a550b5525f9ac1ffaaf5adc35b296edf330aea5cb2b",
+          1796557094700430000
+        ],
+        "windows.cersnap\\frame-00000000-pending-pH73pt\\selection.bin": [
+          "8dd41a9e4939eb30003b5172dcb058bf751ca3cc06d9c79ae9517819225e22ad",
+          1796557094732257500
+        ],
+        "windows.cersnap\\frame-00000000-pending-pH73pt\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557094668912500
+        ],
+        "windows.cersnap\\frame-00000000-pending-pH73pt\\valid.bin": [
+          "1aca2c1785e6c8bd9916aac891e665c841ba8f8a0b5f0f098ff636854236a52a",
+          1796557094852821200
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "dataset": "cer-pool-193959-27540-1057341671",
+      "day": "2026-12-06",
+      "group": "G05",
+      "initial_count": 13974,
+      "scored_count": 12829,
+      "exclusions": {
+        "range_or_alignment": 828,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 226
+      },
+      "discovery_complete": false,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "52c8b510f199ccbf6b9ff1bbe2cc6481808b15a21c9f779f6e2e721d782713ec",
+      "snapshot_sha256": "e3da796b9d7c0edd587adf1e55188d8a2de8000120c69b35068173003c6a98be",
+      "input_fingerprints": {
+        "annotation.json": [
+          "6bbd97d2b882d739dc72eb33996b8e5e99abaf28ba5a7907bffe47929ae71e6e",
+          1796557245752403000
+        ],
+        "capture.json": [
+          "70c80a4c35c32b02c45ca30874f79abb02fb89c6123a8a2c29d8561f402a7183",
+          1796557203662379100
+        ],
+        "initial-pool.bin": [
+          "52c8b510f199ccbf6b9ff1bbe2cc6481808b15a21c9f779f6e2e721d782713ec",
+          1796557202035177100
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557245794585800
+        ],
+        "region-capability.json": [
+          "eea43532d55338437fe3667443650a349eb03e4b6473e1b4fb34c0be17523bec",
+          1796557199239633000
+        ],
+        "scan.json": [
+          "12465c33e02d87bd13d222ad8af8a07fb3fb97f6356dedcf3681d6ef9446f0b6",
+          1796557201957090100
+        ],
+        "snapshot-request.json": [
+          "0ef3efa306cb8829910462364d941f38eb03b04095da891f959949555562d3a7",
+          1796557202165078800
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557203308712700
+        ],
+        "value-observations.jsonl": [
+          "110bbf2f70e7d9b886b8d5a625ba068de6d2c033f2b0958ae5bb6b6bf9a071bb",
+          1796557203517321800
+        ],
+        "windows.cersnap\\manifest.json": [
+          "e3da796b9d7c0edd587adf1e55188d8a2de8000120c69b35068173003c6a98be",
+          1796557202904575100
+        ],
+        "windows.cersnap\\frame-00000000-pending-RiaVfW\\blocks.jsonl": [
+          "b3f7b1958cf24cad97d181bb67889f828c0889b91178221106b14906d7d65ca2",
+          1796557202339150700
+        ],
+        "windows.cersnap\\frame-00000000-pending-RiaVfW\\data.bin": [
+          "9d73510aba79da8bf35f84fae10c63d5f78052a26ed4368c56d80ad1c0c03fd7",
+          1796557202339150700
+        ],
+        "windows.cersnap\\frame-00000000-pending-RiaVfW\\discovery.bin": [
+          "966fff028d47c89acecfdd26ed5979078876a32a50fac23dbe96ae8211909a14",
+          1796557202243049700
+        ],
+        "windows.cersnap\\frame-00000000-pending-RiaVfW\\frame.json": [
+          "1dd276548b5d7d891f326548b5e2a870c244af6e70f0b076087921a31c4e884f",
+          1796557202828048000
+        ],
+        "windows.cersnap\\frame-00000000-pending-RiaVfW\\scan-blocks.jsonl": [
+          "13019b699190ce0e2489d581254d449edd40b483e4c90cb44dec9ade1be90ae9",
+          1796557202226440500
+        ],
+        "windows.cersnap\\frame-00000000-pending-RiaVfW\\selection.bin": [
+          "7d7b5e1af210e6383f7e5547375dcd1e71ecee4f7a4f2ec1fc6474714992d344",
+          1796557202258916000
+        ],
+        "windows.cersnap\\frame-00000000-pending-RiaVfW\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557202221476000
+        ],
+        "windows.cersnap\\frame-00000000-pending-RiaVfW\\valid.bin": [
+          "c06a2abdbb8c732dfd0016800884e49c8b815516445862e18b5a579bc0ab747b",
+          1796557202339150700
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "dataset": "cer-pool-194114-65324-1057416515",
+      "day": "2026-12-06",
+      "group": "G05",
+      "initial_count": 14612,
+      "scored_count": 13567,
+      "exclusions": {
+        "range_or_alignment": 835,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 119
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "9f23444662aafe349c2bb51739755784c74b9cc066fd7c8ef15b88ea08c84d70",
+      "snapshot_sha256": "f3535a5dfce04ad8663cc903afa4fd070c5f4db55802980d4934db2c5e5ab74d",
+      "input_fingerprints": {
+        "annotation.json": [
+          "b1c032f02d229c553aeb1568bfb9718cb3113fa5258c0135b802bd5c84200037",
+          1796557304519290200
+        ],
+        "capture.json": [
+          "19103e1d04a3e8329d74a2aafd9337d15cfc9e3ef39fb528ce7134a17cdeb3e8",
+          1796557278593254900
+        ],
+        "initial-pool.bin": [
+          "9f23444662aafe349c2bb51739755784c74b9cc066fd7c8ef15b88ea08c84d70",
+          1796557276821095900
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557304568341900
+        ],
+        "region-capability.json": [
+          "88e51c92a4f35a01cd7eb3ebf7b76ec397918bc7c8eaac5cc6da9f3b144718d9",
+          1796557274111652900
+        ],
+        "scan.json": [
+          "bb13cd2ca521720847d1aaf4e9ab689d86bce44eaea235ec17520998bacd64bb",
+          1796557276758912600
+        ],
+        "snapshot-request.json": [
+          "d78224267b9e12744b0144512ef463c38703c6aba0dd44ed147d8be8137d28ba",
+          1796557276985273400
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557278139101200
+        ],
+        "value-observations.jsonl": [
+          "0566f6b17879fe4b9cb909bd207427904816ce0840ca39076bef811c0139d503",
+          1796557278416576700
+        ],
+        "windows.cersnap\\manifest.json": [
+          "f3535a5dfce04ad8663cc903afa4fd070c5f4db55802980d4934db2c5e5ab74d",
+          1796557277807319200
+        ],
+        "windows.cersnap\\frame-00000000-pending-Ktt7Px\\blocks.jsonl": [
+          "27e90b0785cadd41029adcab2d6e1e40b8da4ffdbc3238abc5cacb30381e15b0",
+          1796557277237299000
+        ],
+        "windows.cersnap\\frame-00000000-pending-Ktt7Px\\data.bin": [
+          "778c7f90e955201b7e9dda1fc7d8a9401f135800a535540cabac50e550fe3479",
+          1796557277237299000
+        ],
+        "windows.cersnap\\frame-00000000-pending-Ktt7Px\\discovery.bin": [
+          "5b2b200938b5f88d07d235db1de125f5606d60d6f0d9b3fe43b193878d261460",
+          1796557277077239400
+        ],
+        "windows.cersnap\\frame-00000000-pending-Ktt7Px\\frame.json": [
+          "368900da3aa8550566efa9a914aab325cb19ea6b489341e6520aba8cbe42b32f",
+          1796557277720781700
+        ],
+        "windows.cersnap\\frame-00000000-pending-Ktt7Px\\scan-blocks.jsonl": [
+          "3f1d78d1fe5e7d9614f7cf0c974629cbfe05481f616c6f40706b4aa1d0a49457",
+          1796557277060051500
+        ],
+        "windows.cersnap\\frame-00000000-pending-Ktt7Px\\selection.bin": [
+          "846502b90ac63acdbdcef02a21ee8252459ca8ebe73f09939806363fad3c6c9f",
+          1796557277102747000
+        ],
+        "windows.cersnap\\frame-00000000-pending-Ktt7Px\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557277057006700
+        ],
+        "windows.cersnap\\frame-00000000-pending-Ktt7Px\\valid.bin": [
+          "6202cbc53a600f0a39f090a6141a0b9e2bd06d1397b4fa3c89e3fcf44f870070",
+          1796557277237299000
+        ]
+      }
+    },
+    {
+      "id": "P13",
+      "dataset": "cer-pool-194209-37492-1057472203",
+      "day": "2026-12-06",
+      "group": "G05",
+      "initial_count": 14109,
+      "scored_count": 13058,
+      "exclusions": {
+        "range_or_alignment": 851,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 109
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "3edc3d2e1358b184b94cd508d2a480f7e22727b110d6351506c33ee190475108",
+      "snapshot_sha256": "ab732405565ec0921435e0149777b451958610a7d121da2b63f63a1b3c7fa7ee",
+      "input_fingerprints": {
+        "annotation.json": [
+          "de37089a8adea6cadaf5abf3928359f63f0910a617396ea2d2846d044197f5fa",
+          1796557371498910200
+        ],
+        "capture.json": [
+          "4aa655c09899b61c3b6ecef07142ceeaa876c7fd67ee0ab67c341501d98e4548",
+          1796557335322328600
+        ],
+        "initial-pool.bin": [
+          "3edc3d2e1358b184b94cd508d2a480f7e22727b110d6351506c33ee190475108",
+          1796557333237122800
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557371545918000
+        ],
+        "region-capability.json": [
+          "aaa9a66e6c5c673059524d57045a6988810958db55788000137218fcf012f435",
+          1796557329773199300
+        ],
+        "scan.json": [
+          "45c802c330fbb8d0e512a01d8641f4f4dd616596ebf845be705da8e36455938a",
+          1796557332957352200
+        ],
+        "snapshot-request.json": [
+          "166b030f64e515c50389faa157a6f128b70734a243b8d0ffdb111ec8fcd92010",
+          1796557333531166500
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557334881129000
+        ],
+        "value-observations.jsonl": [
+          "9bbdcc5b2d9c08b35971971e08ec4b939889912bf727dcc404a1a311475abd2f",
+          1796557335183508000
+        ],
+        "windows.cersnap\\manifest.json": [
+          "ab732405565ec0921435e0149777b451958610a7d121da2b63f63a1b3c7fa7ee",
+          1796557334474833100
+        ],
+        "windows.cersnap\\frame-00000000-pending-dNV4n4\\blocks.jsonl": [
+          "98e8d1eb42ec4d417216e284a3d79dd22ce61624f3bc41c229db021d10139f3f",
+          1796557333902895500
+        ],
+        "windows.cersnap\\frame-00000000-pending-dNV4n4\\data.bin": [
+          "b41507621cbf75774226645f057873a7b9337e007b2006edee18ba002d9b2b99",
+          1796557333902895500
+        ],
+        "windows.cersnap\\frame-00000000-pending-dNV4n4\\discovery.bin": [
+          "058db25361eec46bf447ea041b588b0b2a79e3436753824eb2df6f9cfaff2f83",
+          1796557333734099100
+        ],
+        "windows.cersnap\\frame-00000000-pending-dNV4n4\\frame.json": [
+          "61b9f8d7fb3f4f8f46de5df3323ee3a497213c4cc14b806c993555ae8c501872",
+          1796557334367530700
+        ],
+        "windows.cersnap\\frame-00000000-pending-dNV4n4\\scan-blocks.jsonl": [
+          "71ae9e83f7a5659e5421b5de9cdc3bfeafb5c088f07fca175a53be7f51fa9da6",
+          1796557333705455100
+        ],
+        "windows.cersnap\\frame-00000000-pending-dNV4n4\\selection.bin": [
+          "a68beccb4ec79d382ff65263e314b088382813feaede3b95550851796c53f2df",
+          1796557333771246400
+        ],
+        "windows.cersnap\\frame-00000000-pending-dNV4n4\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557333671835400
+        ],
+        "windows.cersnap\\frame-00000000-pending-dNV4n4\\valid.bin": [
+          "33836af7d6c47d61c6adaf335abe312e26c4f169600f77dd0dbd66d5ce70a000",
+          1796557333902895500
+        ]
+      }
+    },
+    {
+      "id": "P14",
+      "dataset": "cer-pool-194427-74700-1057609765",
+      "day": "2026-12-06",
+      "group": "G06",
+      "initial_count": 8670,
+      "scored_count": 6913,
+      "exclusions": {
+        "range_or_alignment": 825,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 841
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "cecbb7ed2f15e7e81ac4ce7633034d59f01e1f8c8890959c6888500b16b14644",
+      "snapshot_sha256": "f5365d135d556e9321c1e0cb664b9147bee2773b794e0c7c9e14ce71a3cf7129",
+      "input_fingerprints": {
+        "annotation.json": [
+          "3a0c6b9b4825ea21a18aa8ce4c8271abcf3179aedb1ed127929c5b33034a3b2d",
+          1796557495372299800
+        ],
+        "capture.json": [
+          "70d025133d4df902876fa811f2579b852c9402f611aa1c9c98ace09d615f32cd",
+          1796557472713172800
+        ],
+        "initial-pool.bin": [
+          "cecbb7ed2f15e7e81ac4ce7633034d59f01e1f8c8890959c6888500b16b14644",
+          1796557470901808700
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557495414196200
+        ],
+        "region-capability.json": [
+          "d0b22951bf9879163e1357a17ad5e53edca89e738b8d4c0809d3cd90cc2cd193",
+          1796557467341068700
+        ],
+        "scan.json": [
+          "44a92cfa211441fbd027d3b8ea984400ba95e88c4e2b9af5187a6e7f6a578445",
+          1796557470722683500
+        ],
+        "snapshot-request.json": [
+          "03f646730ba4c29cae5cd8f23f39965ab04f6188f9b197ef3485d63de89a30a0",
+          1796557471141892700
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557472373561500
+        ],
+        "value-observations.jsonl": [
+          "4f9d378354357a321eab6283d0aa2ef183355af4ba7227c8d68e1d635581b295",
+          1796557472543499500
+        ],
+        "windows.cersnap\\manifest.json": [
+          "f5365d135d556e9321c1e0cb664b9147bee2773b794e0c7c9e14ce71a3cf7129",
+          1796557472002575300
+        ],
+        "windows.cersnap\\frame-00000000-pending-FUF6gS\\blocks.jsonl": [
+          "9c505f4c2ec620685ebe973f1edd858982827c27f177529f4d007be46eeea5e5",
+          1796557471437111200
+        ],
+        "windows.cersnap\\frame-00000000-pending-FUF6gS\\data.bin": [
+          "c55b0efa62a7d37aba62d4a1c657892292ec0156cf6fdb251bd4bf40b24fa04f",
+          1796557471437111200
+        ],
+        "windows.cersnap\\frame-00000000-pending-FUF6gS\\discovery.bin": [
+          "1225a2d092254d8ef5ff33e492c8b2f55ffbc50839b8725009eb86d3793f7253",
+          1796557471251499100
+        ],
+        "windows.cersnap\\frame-00000000-pending-FUF6gS\\frame.json": [
+          "39ee473efa7772591b0bd4c2d8f72256a6e33f50d9855ef5dd9a5f4b89bdb031",
+          1796557471910017900
+        ],
+        "windows.cersnap\\frame-00000000-pending-FUF6gS\\scan-blocks.jsonl": [
+          "4b4ab884acf55f7f96b230e6df52e9c5cceff2d174a8b019eeb853dba0e37d7c",
+          1796557471236867400
+        ],
+        "windows.cersnap\\frame-00000000-pending-FUF6gS\\selection.bin": [
+          "ce490fdf7f58a1245f5c70e2235ad2d4b1502e2bc0a88fed10c011aa7ffe6f78",
+          1796557471325767900
+        ],
+        "windows.cersnap\\frame-00000000-pending-FUF6gS\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557471224745300
+        ],
+        "windows.cersnap\\frame-00000000-pending-FUF6gS\\valid.bin": [
+          "32722b4a5f4df203287f468ffce5643b6a2a9d48477ed0e87c06d543438706bf",
+          1796557471437111200
+        ]
+      }
+    },
+    {
+      "id": "P15",
+      "dataset": "cer-pool-194516-18508-1057659140",
+      "day": "2026-12-06",
+      "group": "G06",
+      "initial_count": 9769,
+      "scored_count": 7617,
+      "exclusions": {
+        "range_or_alignment": 854,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 4,
+        "changed_value": 1203
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "7dc2780ae174f0e2ed1ae9f3382c4f00a6a984c11c28c933834725a6641f51fd",
+      "snapshot_sha256": "70edce2441ac9d5cde669d9048d769950c3930763509b6f403adb1847ecdcbf4",
+      "input_fingerprints": {
+        "annotation.json": [
+          "fd72adc8f7bb435567398171e33d87485aed34617953d10e23a78b2956d2af77",
+          1796557542799046900
+        ],
+        "capture.json": [
+          "0e054abac132e99cad80ae8ff7632e2eac93ac175bec7b083a2455c26a0e1125",
+          1796557522055790700
+        ],
+        "initial-pool.bin": [
+          "7dc2780ae174f0e2ed1ae9f3382c4f00a6a984c11c28c933834725a6641f51fd",
+          1796557520141721500
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557542843510400
+        ],
+        "region-capability.json": [
+          "44292113162b580c4fcb27c18d91c45d9bba0f318e33889f4933345e65dce4d3",
+          1796557516729950900
+        ],
+        "scan.json": [
+          "b48331068dfd406fa319830c5d1217ca0d696366bf6837e88a1f3867a3a28749",
+          1796557519979000900
+        ],
+        "snapshot-request.json": [
+          "93d72bf2e1d1366f08d0ca31e333b0437d79344bf6698ec044efceb2be7d5323",
+          1796557520404226300
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557521766327800
+        ],
+        "value-observations.jsonl": [
+          "90128bc8710b2960468bae616208be46855346d28dcf7a268d652e262073353f",
+          1796557521958170200
+        ],
+        "windows.cersnap\\manifest.json": [
+          "70edce2441ac9d5cde669d9048d769950c3930763509b6f403adb1847ecdcbf4",
+          1796557521450969400
+        ],
+        "windows.cersnap\\frame-00000000-pending-FxKJdS\\blocks.jsonl": [
+          "1335da098e967279e90312556251499305799218f52a6eee81e32596faf2a1fc",
+          1796557520887829500
+        ],
+        "windows.cersnap\\frame-00000000-pending-FxKJdS\\data.bin": [
+          "d1ae6467c1434a2597c388c6735ffd86c8577dc41fc3dc1c422d443a20eda6e4",
+          1796557520887829500
+        ],
+        "windows.cersnap\\frame-00000000-pending-FxKJdS\\discovery.bin": [
+          "3dd88fbca3362382ba5032487e4bfd83f424339e0b3582f6b6dce27717e570b7",
+          1796557520748623000
+        ],
+        "windows.cersnap\\frame-00000000-pending-FxKJdS\\frame.json": [
+          "adad5e6829345990b226424a8bcfa9786e347aa2b69f7ce20b9bb4ed091bd1a0",
+          1796557521362511900
+        ],
+        "windows.cersnap\\frame-00000000-pending-FxKJdS\\scan-blocks.jsonl": [
+          "a108c9870a7f74091672c09f88631ef0395386cc85bf11d22d2dc50b4bc6dd94",
+          1796557520717523900
+        ],
+        "windows.cersnap\\frame-00000000-pending-FxKJdS\\selection.bin": [
+          "7c8d16dcaae965e522c10aac89ad5d8dca5502b623d61906b90f62af24c8fb9b",
+          1796557520774259200
+        ],
+        "windows.cersnap\\frame-00000000-pending-FxKJdS\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557520691913600
+        ],
+        "windows.cersnap\\frame-00000000-pending-FxKJdS\\valid.bin": [
+          "a856a78896d8668b9e461e5211d74397549d16577187edbb82c9b13900fe4b2a",
+          1796557520887829500
+        ]
+      }
+    },
+    {
+      "id": "P16",
+      "dataset": "cer-pool-194606-69788-1057708625",
+      "day": "2026-12-06",
+      "group": "G06",
+      "initial_count": 9238,
+      "scored_count": 8050,
+      "exclusions": {
+        "range_or_alignment": 846,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 251
+      },
+      "discovery_complete": false,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "2e89998218c186dd2c137f7225cd0a8d7d783bd977d45636400d73d86bd3c0f4",
+      "snapshot_sha256": "2318da31247b01f2bdb02763bf99b3168ebcc1c48a1f661c8832d953bf815451",
+      "input_fingerprints": {
+        "annotation.json": [
+          "faf8721d906b24c83887f225415a6c02d36a863bfd9e98218a06685450667a25",
+          1796557621540624900
+        ],
+        "capture.json": [
+          "08981673e90746ce9eccc4a111fd5b56b33763beb4be6202becb15ae5af99bcd",
+          1796557571358114900
+        ],
+        "initial-pool.bin": [
+          "2e89998218c186dd2c137f7225cd0a8d7d783bd977d45636400d73d86bd3c0f4",
+          1796557569750559600
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557621587597900
+        ],
+        "region-capability.json": [
+          "a12a37bd8b6c5ea46089d6decd84d58182b78ba84ce3d04ce8c1888479efa163",
+          1796557566184541900
+        ],
+        "scan.json": [
+          "5901620bfd41fd40d7c84bc82b10a4346996743207252b19f7cca819b4a7acee",
+          1796557569675580400
+        ],
+        "snapshot-request.json": [
+          "ee70b572eabb1d2bc1df6c80250621b4426d18efc3d26d3831c73fc075177b85",
+          1796557569884937000
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557570976430500
+        ],
+        "value-observations.jsonl": [
+          "6b078c1aa18234801c663756a6285fc197a9feb1e28a3f002c9ae5c4e94b9a1f",
+          1796557571239044300
+        ],
+        "windows.cersnap\\manifest.json": [
+          "2318da31247b01f2bdb02763bf99b3168ebcc1c48a1f661c8832d953bf815451",
+          1796557570586767000
+        ],
+        "windows.cersnap\\frame-00000000-pending-dEVpmb\\blocks.jsonl": [
+          "d5875b220628944f1ddd587ab406ebeee41d78963ed6402c262b07a1a8c14e9b",
+          1796557570094059600
+        ],
+        "windows.cersnap\\frame-00000000-pending-dEVpmb\\data.bin": [
+          "1ed9173cc457de3ae457688048e071d4a531a216b1a340f3e8b95cd19fff0745",
+          1796557570094059600
+        ],
+        "windows.cersnap\\frame-00000000-pending-dEVpmb\\discovery.bin": [
+          "5717cbc839a4f1454e637f56c2f64f68093248d6683ee75718927d9c3156d0cc",
+          1796557570000972500
+        ],
+        "windows.cersnap\\frame-00000000-pending-dEVpmb\\frame.json": [
+          "84b71287591804e345ec80aad5c168dce758e5edebda9c0e35286f17ba2dfa00",
+          1796557570512654300
+        ],
+        "windows.cersnap\\frame-00000000-pending-dEVpmb\\scan-blocks.jsonl": [
+          "505e88a183e203b5233fee5d09e619c8bc53af7601d9a3e8aba4a9a4b8bcbdcd",
+          1796557569983339000
+        ],
+        "windows.cersnap\\frame-00000000-pending-dEVpmb\\selection.bin": [
+          "b0694af8c3c1c242a0d11f1d8865cceb32c2a8f1356bc9dd69f7880f63eb002a",
+          1796557570011697200
+        ],
+        "windows.cersnap\\frame-00000000-pending-dEVpmb\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557569975525000
+        ],
+        "windows.cersnap\\frame-00000000-pending-dEVpmb\\valid.bin": [
+          "878e2c9a3f1fbe2c32be206b398830ddba132cea9732114f0c6dec2702ce7d29",
+          1796557570094059600
+        ]
+      }
+    },
+    {
+      "id": "P17",
+      "dataset": "cer-pool-194830-71892-1057853125",
+      "day": "2026-12-06",
+      "group": "G06",
+      "initial_count": 11103,
+      "scored_count": 9862,
+      "exclusions": {
+        "range_or_alignment": 847,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 303
+      },
+      "discovery_complete": false,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "416fb7f3712a9e4d6d16082915f6409d3a1f8af8ce41213a2e1def7f8f4d5288",
+      "snapshot_sha256": "31002cb55b38a86f573a6b23eb83b186273062b4b05b26826b94785f6538a604",
+      "input_fingerprints": {
+        "annotation.json": [
+          "fffb51a6a38ad202a5ea1b564dffb65a6f08801601b41dd8db5ea392be480fd2",
+          1796557746517604600
+        ],
+        "capture.json": [
+          "9e1d045b95a048b65b1f14742226da4e8c1a522ff3442d85b79b1d2bd69665f6",
+          1796557717114248500
+        ],
+        "initial-pool.bin": [
+          "416fb7f3712a9e4d6d16082915f6409d3a1f8af8ce41213a2e1def7f8f4d5288",
+          1796557714695705900
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557746566803600
+        ],
+        "region-capability.json": [
+          "4c8263cc20cd653382f761b33338b682fb95982fd470fae644befca6be9e26c4",
+          1796557710701654700
+        ],
+        "scan.json": [
+          "6f8671dc39b61775c673b6de548e8b8eaedc427404f66f655faba6d4bf41b2e4",
+          1796557714155065600
+        ],
+        "snapshot-request.json": [
+          "b151203738e07e4ba528411bf716ba3de424d43a9c972d1c847ee237e08acea3",
+          1796557715020365400
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557716705167600
+        ],
+        "value-observations.jsonl": [
+          "3adbd76429c1144ed1ebef4c054c46eda11b95b7ccb5580b9a2bf37937865d0a",
+          1796557716981240200
+        ],
+        "windows.cersnap\\manifest.json": [
+          "31002cb55b38a86f573a6b23eb83b186273062b4b05b26826b94785f6538a604",
+          1796557716247489100
+        ],
+        "windows.cersnap\\frame-00000000-pending-QWS7EM\\blocks.jsonl": [
+          "059d2a5ebeee0c534d24025d8c594ea6da2f111806f1ec854041f57e2855fd19",
+          1796557715478299900
+        ],
+        "windows.cersnap\\frame-00000000-pending-QWS7EM\\data.bin": [
+          "44e4a00fbf0955150ab6e7defd7ee4d7fdbb65c7b8fe34381ae941d1998c694a",
+          1796557715478299900
+        ],
+        "windows.cersnap\\frame-00000000-pending-QWS7EM\\discovery.bin": [
+          "503defb5680befd320b7da49069e2dc17cc99197b5df694761ea6bcdca1a3e7d",
+          1796557715241041200
+        ],
+        "windows.cersnap\\frame-00000000-pending-QWS7EM\\frame.json": [
+          "4651014ec2b7d390b03f5021e8eb170493da0963aa81a692f2699ee38f5ca09d",
+          1796557716151316400
+        ],
+        "windows.cersnap\\frame-00000000-pending-QWS7EM\\scan-blocks.jsonl": [
+          "918edac433510bdf5971f2fde7f33f242ad2a7e3385a8aaa489205cfa70fd78b",
+          1796557715208000300
+        ],
+        "windows.cersnap\\frame-00000000-pending-QWS7EM\\selection.bin": [
+          "b0f35f9f702f05d3929655c482f7e98c2c8531c7b554637b6893d322304d15d3",
+          1796557715318118700
+        ],
+        "windows.cersnap\\frame-00000000-pending-QWS7EM\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557715193981000
+        ],
+        "windows.cersnap\\frame-00000000-pending-QWS7EM\\valid.bin": [
+          "f59608dbe24803a4cf6e79ac028aedf1702ceaf3bfb9406387c7555fd832d9df",
+          1796557715478299900
+        ]
+      }
+    },
+    {
+      "id": "P18",
+      "dataset": "cer-pool-194927-19284-1057910468",
+      "day": "2026-12-06",
+      "group": "G06",
+      "initial_count": 11989,
+      "scored_count": 10793,
+      "exclusions": {
+        "range_or_alignment": 865,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 240
+      },
+      "discovery_complete": false,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "cbb3580667f512f0632168fcc6440d404fd57bac6ec85dfdd289dc763125ce8c",
+      "snapshot_sha256": "513969c031f8a0e3c8b844b9b57b69945ea5fdbfee88c6ac4a4f678f82324f91",
+      "input_fingerprints": {
+        "annotation.json": [
+          "fadd2f7215757cc665842db79dfce6264419cc03cedef3c292d7d1d08c1a983f",
+          1796557793839314900
+        ],
+        "capture.json": [
+          "3b94fcb19d4a4b12945447a808d6e83b27e56f197f7f7959ad217fbc506a2876",
+          1796557772643013200
+        ],
+        "initial-pool.bin": [
+          "cbb3580667f512f0632168fcc6440d404fd57bac6ec85dfdd289dc763125ce8c",
+          1796557771078643100
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557793886773900
+        ],
+        "region-capability.json": [
+          "56b6cd6bcfebe72bf05ff3f2ae0a6d7ced9f1510663460479e33159fd0d76fec",
+          1796557768046735300
+        ],
+        "scan.json": [
+          "99b8b7aefbb25933bf29d388a18c088cbca4b7b0457dd21cc94e2546621ae152",
+          1796557771023639800
+        ],
+        "snapshot-request.json": [
+          "5ad43248c623a35019c1f05515b4b966cb619137f1b1f2928d8a87c7d21f4d7d",
+          1796557771204275000
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557772277583800
+        ],
+        "value-observations.jsonl": [
+          "c9fa7df4d2d84bd9e86a730d149321df2e7ee72983c0236ffe0bc52728f76084",
+          1796557772493420700
+        ],
+        "windows.cersnap\\manifest.json": [
+          "513969c031f8a0e3c8b844b9b57b69945ea5fdbfee88c6ac4a4f678f82324f91",
+          1796557771835111400
+        ],
+        "windows.cersnap\\frame-00000000-pending-uGtgnv\\blocks.jsonl": [
+          "87b1e408a0c39f7299db14a562e0522bf04acab88f00be87e76e27f18b52f18a",
+          1796557771453974100
+        ],
+        "windows.cersnap\\frame-00000000-pending-uGtgnv\\data.bin": [
+          "3d0900cffec46e1645ca355a496d6d78355fc0e8a9f3952d033858b2830896ab",
+          1796557771453974100
+        ],
+        "windows.cersnap\\frame-00000000-pending-uGtgnv\\discovery.bin": [
+          "45d16d39ab5322d44cfad298de6e3f85e9094393d3bf45f57e26b45f23041241",
+          1796557771300030400
+        ],
+        "windows.cersnap\\frame-00000000-pending-uGtgnv\\frame.json": [
+          "af6d5f402965ac3be895c6766621e9cc8f010f49d4dbd44c8c575809febcd7fa",
+          1796557771751304100
+        ],
+        "windows.cersnap\\frame-00000000-pending-uGtgnv\\scan-blocks.jsonl": [
+          "37890599132cba55c9ec5e9565bfc0822fe385812f96a2432e467c424733adae",
+          1796557771284308400
+        ],
+        "windows.cersnap\\frame-00000000-pending-uGtgnv\\selection.bin": [
+          "98c4b02795afac348c3cb6680e5433cdc71c188636f6f31b2b1e153277a777e5",
+          1796557771319977900
+        ],
+        "windows.cersnap\\frame-00000000-pending-uGtgnv\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557771260241800
+        ],
+        "windows.cersnap\\frame-00000000-pending-uGtgnv\\valid.bin": [
+          "0d74b6ef2771b693d6208b76c02571229c2425174359b4416b554ecc446bb36d",
+          1796557771453974100
+        ]
+      }
+    },
+    {
+      "id": "P19",
+      "dataset": "cer-pool-195025-42500-1057968468",
+      "day": "2026-12-06",
+      "group": "G06",
+      "initial_count": 16196,
+      "scored_count": 15081,
+      "exclusions": {
+        "range_or_alignment": 854,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 170
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "1f0134c0f9960daa239cc0d3a051d2707bb77558fd15e91aa88d59fa29773e48",
+      "snapshot_sha256": "6922c1497bb6cccbc0958d5adf978a0dc3748e143d18fbc7c75e48e5b9581936",
+      "input_fingerprints": {
+        "annotation.json": [
+          "d6ac004da2f4b4e01bc6a9d9d3fcd758dbce2497f291799ce9e925fd57acdd2a",
+          1796557863361117500
+        ],
+        "capture.json": [
+          "51cba9d71b91d87bea52caa977d603c68738252514798fe47d53455d330ee0e8",
+          1796557830493388700
+        ],
+        "initial-pool.bin": [
+          "1f0134c0f9960daa239cc0d3a051d2707bb77558fd15e91aa88d59fa29773e48",
+          1796557828957551300
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557863407605300
+        ],
+        "region-capability.json": [
+          "e46cb49a0e03a5702707935b3ab19e1f6e12af37991a43b5a9c20c66cdb9295e",
+          1796557826034383300
+        ],
+        "scan.json": [
+          "4defd3888fbc0247d79ef084e81305d696b1967b952cb4d976d78d9c9cd04d4c",
+          1796557828867684200
+        ],
+        "snapshot-request.json": [
+          "a565de61009ed8f1715aa892f88388d5207cdbf86898f2bb6ef53303e0a3dea2",
+          1796557829076168900
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557830077816900
+        ],
+        "value-observations.jsonl": [
+          "af8e9347543719ccc92ae85313f6b573b4f9903c99cecc2bdb3b9514ca0a4514",
+          1796557830404496100
+        ],
+        "windows.cersnap\\manifest.json": [
+          "6922c1497bb6cccbc0958d5adf978a0dc3748e143d18fbc7c75e48e5b9581936",
+          1796557829742087500
+        ],
+        "windows.cersnap\\frame-00000000-pending-iO9BKu\\blocks.jsonl": [
+          "89e3a15389646ad04391e2a579b4938082234fdb3ffcd6e9a863902baf4adb26",
+          1796557829310129700
+        ],
+        "windows.cersnap\\frame-00000000-pending-iO9BKu\\data.bin": [
+          "b8d70896e346861170a74a9c62fbb99857419f43b8c00534cf644b1fb9cded5e",
+          1796557829310129700
+        ],
+        "windows.cersnap\\frame-00000000-pending-iO9BKu\\discovery.bin": [
+          "d497ce4d99e3e599a16a11b5b6d018b1121a780071b3ec279ab3953e6bdd15ac",
+          1796557829193181900
+        ],
+        "windows.cersnap\\frame-00000000-pending-iO9BKu\\frame.json": [
+          "5b99b62671481ec39a8e0d1ff4932ba1221dfcd93ff059fa30f809bafbaf2801",
+          1796557829662834500
+        ],
+        "windows.cersnap\\frame-00000000-pending-iO9BKu\\scan-blocks.jsonl": [
+          "7d9a409f8c9d0f36cd1d854cfe6f6522f648d0dd7f813bf2f9bf5cc7d5024935",
+          1796557829170157500
+        ],
+        "windows.cersnap\\frame-00000000-pending-iO9BKu\\selection.bin": [
+          "c85ac645d0b1fd5a5187d9b7d842998213665437c68ba116aff4ab31e844ea94",
+          1796557829209206800
+        ],
+        "windows.cersnap\\frame-00000000-pending-iO9BKu\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557829164078500
+        ],
+        "windows.cersnap\\frame-00000000-pending-iO9BKu\\valid.bin": [
+          "05f7f26bd8b3d86953f5cdff7e4ce8c8f74b8ab9d27600a16b198d42a19c60bc",
+          1796557829310129700
+        ]
+      }
+    },
+    {
+      "id": "P20",
+      "dataset": "cer-pool-195132-64820-1058034687",
+      "day": "2026-12-06",
+      "group": "G06",
+      "initial_count": 15242,
+      "scored_count": 14101,
+      "exclusions": {
+        "range_or_alignment": 833,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 217
+      },
+      "discovery_complete": false,
+      "capture_complete": true,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "84c9865fee86686a3c33391f6bbf880cff50525639cdec3b112345a77b97c371",
+      "snapshot_sha256": "1d5065e317ae177cb67ba530864a1ca3f94af2ba6c8a7839522d4ad35fac11b4",
+      "input_fingerprints": {
+        "annotation.json": [
+          "e2547b5dd1ffde1b9d2d74d2f68debfc00f8b988276b95f019dd23990f5d4a38",
+          1796557944700324800
+        ],
+        "capture.json": [
+          "e7d4a6d3f2459bc1ad8f5739d73c804f0e84f52c6a7e9cdbc38aad28154db5d8",
+          1796557897577711100
+        ],
+        "initial-pool.bin": [
+          "84c9865fee86686a3c33391f6bbf880cff50525639cdec3b112345a77b97c371",
+          1796557895711211700
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796557944760107300
+        ],
+        "region-capability.json": [
+          "7725fe8d2103bb0c7a9db321a86d7bf6463b3cd55c11405dfa9266a7b9884f54",
+          1796557892287665500
+        ],
+        "scan.json": [
+          "c6a4d6c9e7ef21cf9e1d43fc93c0842fae3a2094d87386ccc0c36d94abe54af9",
+          1796557895621143100
+        ],
+        "snapshot-request.json": [
+          "b12c55b68cc5be99df3a98777f169cbc41228ba8298671829595e7255e5d9f09",
+          1796557895889170200
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796557897240425500
+        ],
+        "value-observations.jsonl": [
+          "49c8909d14cade2cf8a5febf408af021e4d3ae960b5d33a0bba7adcef083b40e",
+          1796557897442770200
+        ],
+        "windows.cersnap\\manifest.json": [
+          "1d5065e317ae177cb67ba530864a1ca3f94af2ba6c8a7839522d4ad35fac11b4",
+          1796557896913728300
+        ],
+        "windows.cersnap\\frame-00000000-pending-JUiRRq\\blocks.jsonl": [
+          "cf4bd5487399b334dea361535b5d98a99452634cc190670dd7c7e1c9d0dfd7c2",
+          1796557896252641600
+        ],
+        "windows.cersnap\\frame-00000000-pending-JUiRRq\\data.bin": [
+          "116e29dcff409fbf93bb913012a27b96a62d747dd420b470d4a038fe4873a773",
+          1796557896252641600
+        ],
+        "windows.cersnap\\frame-00000000-pending-JUiRRq\\discovery.bin": [
+          "a24f20aa80d3017bcb9a933a8ed32ce074ff95a65356f2046283e8833bdd2b4a",
+          1796557896094301700
+        ],
+        "windows.cersnap\\frame-00000000-pending-JUiRRq\\frame.json": [
+          "b551ad33db7b04208094c2a5f040a4ae6205643a186169a4826adc5253a3ca26",
+          1796557896810257600
+        ],
+        "windows.cersnap\\frame-00000000-pending-JUiRRq\\scan-blocks.jsonl": [
+          "1051fef4c72047d85bfeed7ccaaa761522d6ecb874a7f1f245160ae83e1fcf18",
+          1796557896070050300
+        ],
+        "windows.cersnap\\frame-00000000-pending-JUiRRq\\selection.bin": [
+          "88a0377422324684a3bea87217908fb5c41c5d5c1fadfb111ffa2c1fae434a2b",
+          1796557896144046000
+        ],
+        "windows.cersnap\\frame-00000000-pending-JUiRRq\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796557896067499900
+        ],
+        "windows.cersnap\\frame-00000000-pending-JUiRRq\\valid.bin": [
+          "b5763c8930f7cd24b8a386942b79ae8fda17ccd98eccbecc41d0b069e00fbfb6",
+          1796557896252641600
+        ]
+      }
+    },
+    {
+      "id": "P21",
+      "dataset": "cer-pool-195625-36884-1058327781",
+      "day": "2026-12-06",
+      "group": "G06",
+      "initial_count": 21464,
+      "scored_count": 18568,
+      "exclusions": {
+        "range_or_alignment": 861,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 1944
+      },
+      "discovery_complete": false,
+      "capture_complete": true,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "61a466bd3ae4904f0a2280e551160aa1308486389fbe0e8e1b2228cb917be412",
+      "snapshot_sha256": "ecd716adce7671a5085d63e0007a4109f11b4a8ff00abff5851871706a85db40",
+      "input_fingerprints": {
+        "annotation.json": [
+          "c46f3998a69e0e4c0825ac85b26a91563488ca58e397cc0db37b449ecfe17cc1",
+          1796558228154897900
+        ],
+        "capture.json": [
+          "b102175efeb2e525aec56dfe0f9dca383e6a84b016428ad1243bae2a3ebf7c96",
+          1796558190649752700
+        ],
+        "initial-pool.bin": [
+          "61a466bd3ae4904f0a2280e551160aa1308486389fbe0e8e1b2228cb917be412",
+          1796558188831597900
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796558228201612200
+        ],
+        "region-capability.json": [
+          "5d0ebf6accb4156e53fd1e723c52dc4c4088c9b1286b2b2d50f4cca129a46989",
+          1796558185451216100
+        ],
+        "scan.json": [
+          "2c6be87601b6cf031fddd40fe6311dd4e77776252093470c22e7c8358b73c1b3",
+          1796558188769861700
+        ],
+        "snapshot-request.json": [
+          "e36e018598b0d8505c05f843f50b4e03d3f08b2744f533faaa986d06f96653a8",
+          1796558188981363700
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796558190202403700
+        ],
+        "value-observations.jsonl": [
+          "6a7469e58a22b7b66919897eb6cfbd84a74bfadc1324dede15bd2bbf0338e1c5",
+          1796558190498406000
+        ],
+        "windows.cersnap\\manifest.json": [
+          "ecd716adce7671a5085d63e0007a4109f11b4a8ff00abff5851871706a85db40",
+          1796558189862311700
+        ],
+        "windows.cersnap\\frame-00000000-pending-h1T4Fn\\blocks.jsonl": [
+          "06b9d9682c63f990f810881d11fd4de3954140bd16eaea370a7ff828083ba99e",
+          1796558189317368000
+        ],
+        "windows.cersnap\\frame-00000000-pending-h1T4Fn\\data.bin": [
+          "539607c123a9273df0900e28bf8933a60da3897ad6ebc454f784b11e68a744f8",
+          1796558189317368000
+        ],
+        "windows.cersnap\\frame-00000000-pending-h1T4Fn\\discovery.bin": [
+          "14cfadbef5a3f79a4df2bee6e3ce2e50426b6d025cf6d56d8b603be60441664a",
+          1796558189177390100
+        ],
+        "windows.cersnap\\frame-00000000-pending-h1T4Fn\\frame.json": [
+          "057c4f45113e49f5cfed3db1337ea12123beee03ddbf836b78c25139af657cac",
+          1796558189739635200
+        ],
+        "windows.cersnap\\frame-00000000-pending-h1T4Fn\\scan-blocks.jsonl": [
+          "b4003fa6b9478829a256981fb1ee98d0f3adec625b8f153e9f46d2e211cb2bc9",
+          1796558189158317600
+        ],
+        "windows.cersnap\\frame-00000000-pending-h1T4Fn\\selection.bin": [
+          "6a3b6c27b28563f44a1caf320a234e50d2c49646f016fcb0b9ad5f45633af974",
+          1796558189204589800
+        ],
+        "windows.cersnap\\frame-00000000-pending-h1T4Fn\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796558189155785700
+        ],
+        "windows.cersnap\\frame-00000000-pending-h1T4Fn\\valid.bin": [
+          "c613eef58fbe37f66f4d2484e3de4444be87270ce61ab73467bfdbc9255ee3a9",
+          1796558189317368000
+        ]
+      }
+    },
+    {
+      "id": "P22",
+      "dataset": "cer-pool-200605-65116-1058908234",
+      "day": "2026-12-06",
+      "group": "G07",
+      "initial_count": 9502,
+      "scored_count": 7680,
+      "exclusions": {
+        "range_or_alignment": 843,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 888
+      },
+      "discovery_complete": true,
+      "capture_complete": false,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "5baaee438cc0005cd90d1fe5770a80e6b50f19d685b82743d56956c275bafb69",
+      "snapshot_sha256": "83885855c4db13f56c42d521bcd2394e19df81e5514773c20e8000f7dc915f59",
+      "input_fingerprints": {
+        "annotation.json": [
+          "e3d468334cc611015cafefeda3e3cc9131fdec119d60d9ca4e99fe46ef7bd0fc",
+          1796558795853133000
+        ],
+        "capture.json": [
+          "90b0edcebcaec743295f4d1332300b088928a65d0d73cbde883f185c152b42e0",
+          1796558771169499100
+        ],
+        "initial-pool.bin": [
+          "5baaee438cc0005cd90d1fe5770a80e6b50f19d685b82743d56956c275bafb69",
+          1796558769583461300
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796558795899521100
+        ],
+        "region-capability.json": [
+          "7f391e3242b76c03a0ba7be3e31542dbd76b32897f38c31459b049bddadcd3d7",
+          1796558765901586000
+        ],
+        "scan.json": [
+          "045851f05ef54b5538fc85003f5145adde173ceaeb56aa8be40158110f9c15ca",
+          1796558769524445200
+        ],
+        "snapshot-request.json": [
+          "dae1344362323e55dacd4c4a62f842b48f668b5778040ca5ce9fab74832df040",
+          1796558769710546300
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796558770842766000
+        ],
+        "value-observations.jsonl": [
+          "a378a6c03cb981fac16c9835dc94ae57e92aa010ec8a71dbaa32579b6f1d48b4",
+          1796558771050581600
+        ],
+        "windows.cersnap\\manifest.json": [
+          "83885855c4db13f56c42d521bcd2394e19df81e5514773c20e8000f7dc915f59",
+          1796558770564762000
+        ],
+        "windows.cersnap\\frame-00000000-pending-1cPwGK\\blocks.jsonl": [
+          "ba12694f3b36d260a5963fe69f16972c17dc289b12b66405a423cc2b4ec48a74",
+          1796558769981841600
+        ],
+        "windows.cersnap\\frame-00000000-pending-1cPwGK\\data.bin": [
+          "0406a22b3797f3eb6a1148463c8847a95e7999e5c2020124541e4085a53ba5d1",
+          1796558769981841600
+        ],
+        "windows.cersnap\\frame-00000000-pending-1cPwGK\\discovery.bin": [
+          "c255e7801a2688e10cbcd184bf82b0b2e10eb3f8476bb3ac78c2724e8728617c",
+          1796558769885255900
+        ],
+        "windows.cersnap\\frame-00000000-pending-1cPwGK\\frame.json": [
+          "084e973a0272cbe654dad0be11a8f85d1ef5eca66e3ba32004d9673d83648c7f",
+          1796558770466027800
+        ],
+        "windows.cersnap\\frame-00000000-pending-1cPwGK\\scan-blocks.jsonl": [
+          "fb607181b909fd97cf5bbe33db093438b2db72252949595d94462071ef352794",
+          1796558769869360400
+        ],
+        "windows.cersnap\\frame-00000000-pending-1cPwGK\\selection.bin": [
+          "ed2f1ef5c18c3e2e8311a4440296f505269ee8cbd001277e691999285d549291",
+          1796558769897376600
+        ],
+        "windows.cersnap\\frame-00000000-pending-1cPwGK\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796558769836183000
+        ],
+        "windows.cersnap\\frame-00000000-pending-1cPwGK\\valid.bin": [
+          "e95564f9af818a244a7928ef80bdaa24b7e6079e45e8f6b8275d881e83b71717",
+          1796558769981841600
+        ]
+      }
+    },
+    {
+      "id": "P23",
+      "dataset": "cer-pool-200728-60148-1058990531",
+      "day": "2026-12-06",
+      "group": "G07",
+      "initial_count": 8986,
+      "scored_count": 7351,
+      "exclusions": {
+        "range_or_alignment": 830,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 714
+      },
+      "discovery_complete": false,
+      "capture_complete": true,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": false,
+      "baseline_rank": 2,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "52a1cdf9cf3700944da61c8f99d757ae5fef17c120744454f5d06d782cea810f",
+      "snapshot_sha256": "38624343d104def7a9203e705e7c410e8615e43dc6be4bb4a959f2001318fbf2",
+      "input_fingerprints": {
+        "annotation.json": [
+          "4f8789db5739b485da5e1e197415d252f41befffd7aec25f0f2529bc116a2dbf",
+          1796558876748308500
+        ],
+        "capture.json": [
+          "8366f31abb7dff3045ad5d8642d1e385540b1f237e443b08d6b09b5f25a8ed58",
+          1796558853123567100
+        ],
+        "initial-pool.bin": [
+          "52a1cdf9cf3700944da61c8f99d757ae5fef17c120744454f5d06d782cea810f",
+          1796558851295219900
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796558876796863800
+        ],
+        "region-capability.json": [
+          "c2a82f7aaf59815800158f8ddb4bada00792e1190aecc8d5ee1aaec330b0b6fc",
+          1796558848097630800
+        ],
+        "scan.json": [
+          "1293bb99929afb7b38c8f493b0e20bd883dd225e306a603c218693958dc9a994",
+          1796558851186631000
+        ],
+        "snapshot-request.json": [
+          "516da4e9a350b247643ad23185bba25933dd60243561a944ee84859da78e5791",
+          1796558851614757900
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796558852730919800
+        ],
+        "value-observations.jsonl": [
+          "9c988baccbe117a818581819044ace942ea32f198903c1ed40b1ff37fa6cdacd",
+          1796558852963458300
+        ],
+        "windows.cersnap\\manifest.json": [
+          "38624343d104def7a9203e705e7c410e8615e43dc6be4bb4a959f2001318fbf2",
+          1796558852405011400
+        ],
+        "windows.cersnap\\frame-00000000-pending-xFoqo0\\blocks.jsonl": [
+          "bcec9eaa22cbf8d650b73a314caf54d90ff51a93c40396e0b18d0d4128b52765",
+          1796558851891720100
+        ],
+        "windows.cersnap\\frame-00000000-pending-xFoqo0\\data.bin": [
+          "e22a6fc8483805728fce535c128d2b253b48e8efb5a581f2367c370f21572d8c",
+          1796558851891720100
+        ],
+        "windows.cersnap\\frame-00000000-pending-xFoqo0\\discovery.bin": [
+          "f65bab29acbd2ff1479ad457f852d499d28de8e69be068d896923fb1e38da02d",
+          1796558851795099000
+        ],
+        "windows.cersnap\\frame-00000000-pending-xFoqo0\\frame.json": [
+          "fa2277cd53b41107c7e69efbd594f61bdf1e8dddec3c8f2e7c325e4d273189e6",
+          1796558852342870300
+        ],
+        "windows.cersnap\\frame-00000000-pending-xFoqo0\\scan-blocks.jsonl": [
+          "13b35115c4c20e690cf1fc601ecf326548f8ca5d42022a5064f628eaab6fe828",
+          1796558851733525700
+        ],
+        "windows.cersnap\\frame-00000000-pending-xFoqo0\\selection.bin": [
+          "bd4b877a1164abcb2a8b6e02c5b72203912a7d4b6fc1a5a258471b5ab247e921",
+          1796558851807827700
+        ],
+        "windows.cersnap\\frame-00000000-pending-xFoqo0\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796558851729518800
+        ],
+        "windows.cersnap\\frame-00000000-pending-xFoqo0\\valid.bin": [
+          "2fd80d0f7a7b2fb73c319183fe3ec0cd5f1010b4b8dae384ad408f91a87361d4",
+          1796558851891720100
+        ]
+      }
+    },
+    {
+      "id": "P24",
+      "dataset": "cer-pool-200821-73488-1059043843",
+      "day": "2026-12-06",
+      "group": "G07",
+      "initial_count": 9522,
+      "scored_count": 8326,
+      "exclusions": {
+        "range_or_alignment": 848,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 257
+      },
+      "discovery_complete": true,
+      "capture_complete": true,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "45385bc409d2544ee8f4dd79fd56744565180df15af182fec7cf04349945c3a9",
+      "snapshot_sha256": "2d1fc520f166f6d17cb70707c429fbcd876c0553adfe0af2eddfe3aef8c8ba80",
+      "input_fingerprints": {
+        "annotation.json": [
+          "7c683607d766ad82e2b2626402cba14ab5d36832bcb246b2530b334afc6c8ff3",
+          1796558939776210500
+        ],
+        "capture.json": [
+          "923790ee223dbe11aa525ccf32bb46b2ef75621b1fec620129ba2b2fa041a225",
+          1796558905671389600
+        ],
+        "initial-pool.bin": [
+          "45385bc409d2544ee8f4dd79fd56744565180df15af182fec7cf04349945c3a9",
+          1796558904267264600
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796558939824674700
+        ],
+        "region-capability.json": [
+          "01736769b0967eadb296d6658bd737e0ee8d2e3c7cb5a7e79795974be93b13b4",
+          1796558901410996300
+        ],
+        "scan.json": [
+          "2b704093fc0e362fa48b8804db6b8d5cfcca28104c0dda0eb0f45080c8980d02",
+          1796558904175169100
+        ],
+        "snapshot-request.json": [
+          "11020e9fc39bb792eb373802b75266c3a6de104413517265db1fe9d04840e05e",
+          1796558904385177500
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796558905420474200
+        ],
+        "value-observations.jsonl": [
+          "5e89854bea63063016dff2201c71e25f2601109c0908dcb8d0abfe919ee8a092",
+          1796558905581756100
+        ],
+        "windows.cersnap\\manifest.json": [
+          "2d1fc520f166f6d17cb70707c429fbcd876c0553adfe0af2eddfe3aef8c8ba80",
+          1796558905144745000
+        ],
+        "windows.cersnap\\frame-00000000-pending-qj35Q8\\blocks.jsonl": [
+          "9f4f5fc8974e184d3bef15c6169d656597158b2e191ef4163afe59c0871651f1",
+          1796558904618860100
+        ],
+        "windows.cersnap\\frame-00000000-pending-qj35Q8\\data.bin": [
+          "c0a761f6bbb98e62e4af515b9be54a7e77412a333d4f9bb20f3952c0adc667ae",
+          1796558904618860100
+        ],
+        "windows.cersnap\\frame-00000000-pending-qj35Q8\\discovery.bin": [
+          "e21db3f34b87690d121df8b2e6ad44a8db9b8f88341b8c9129d6801ad588e6ec",
+          1796558904509632600
+        ],
+        "windows.cersnap\\frame-00000000-pending-qj35Q8\\frame.json": [
+          "8aeee78511f81282f129bdd46890e18dc78f63786841922aed2cfa0b3e2c2f27",
+          1796558905061845900
+        ],
+        "windows.cersnap\\frame-00000000-pending-qj35Q8\\scan-blocks.jsonl": [
+          "daa8b5c87202c52c2733929187962ccc8c6fc3a0cccc98bb66991689acef7c06",
+          1796558904497192300
+        ],
+        "windows.cersnap\\frame-00000000-pending-qj35Q8\\selection.bin": [
+          "c8171c7ac103c0c0d828e9a93943352a41fed35be576fd0b73ac1f2c68c725bd",
+          1796558904524687100
+        ],
+        "windows.cersnap\\frame-00000000-pending-qj35Q8\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796558904470738600
+        ],
+        "windows.cersnap\\frame-00000000-pending-qj35Q8\\valid.bin": [
+          "91bee3feb21a96cdf93e5a9aa6b9e755df21a2bc5e889d9a27c018d6441a4d38",
+          1796558904618860100
+        ]
+      }
+    },
+    {
+      "id": "P25",
+      "dataset": "cer-pool-201004-13384-1059147468",
+      "day": "2026-12-06",
+      "group": "G07",
+      "initial_count": 9417,
+      "scored_count": 8352,
+      "exclusions": {
+        "range_or_alignment": 830,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 144
+      },
+      "discovery_complete": false,
+      "capture_complete": true,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "b0fb19ecf173296c3c9bf65f17d56d3c69dc42647f7bdd73849ef1bc0865b71b",
+      "snapshot_sha256": "80287cdb1749ef9d1e57bf272d3079b86ee297a7e05fb25b68ec10d91f50b7c4",
+      "input_fingerprints": {
+        "annotation.json": [
+          "52c6ef15f06894ec2083127e112fe170921404ef5d049529b34fdbbce634179c",
+          1796559043712024600
+        ],
+        "capture.json": [
+          "7dbd64e604bb0163704a7141b11647a55b2f978a07e6fe48b45a52c8d298f634",
+          1796559009352689900
+        ],
+        "initial-pool.bin": [
+          "b0fb19ecf173296c3c9bf65f17d56d3c69dc42647f7bdd73849ef1bc0865b71b",
+          1796559007866338700
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796559043760445900
+        ],
+        "region-capability.json": [
+          "f796547579b548e41247dbe68d03a28194f7d3671003d3cb9cd40ed3fbb70f73",
+          1796559005036095400
+        ],
+        "scan.json": [
+          "291195b36b3a2b7b7a83cdff2d4b2925046c9bfba111ff17d817a5c34a911709",
+          1796559007793865100
+        ],
+        "snapshot-request.json": [
+          "b7ad816ae5938691bf5f0b242104db81d74da29dc67933a61b626bf95a7c28a3",
+          1796559008014322400
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796559009060434500
+        ],
+        "value-observations.jsonl": [
+          "5a766a3ea3543e35ebf1847feaa2b11392480153f3c3a407dd385fc96dc807ea",
+          1796559009250447300
+        ],
+        "windows.cersnap\\manifest.json": [
+          "80287cdb1749ef9d1e57bf272d3079b86ee297a7e05fb25b68ec10d91f50b7c4",
+          1796559008805535700
+        ],
+        "windows.cersnap\\frame-00000000-pending-JVBDMa\\blocks.jsonl": [
+          "e0b434dd9377c8011ab116d7436727777997bb44240d78848b076ac8228e8d35",
+          1796559008224847900
+        ],
+        "windows.cersnap\\frame-00000000-pending-JVBDMa\\data.bin": [
+          "d5bcf98e8ecdfbc64de98a35190966f482670b76ab0ed17c4c3d5c9d412707a1",
+          1796559008224847900
+        ],
+        "windows.cersnap\\frame-00000000-pending-JVBDMa\\discovery.bin": [
+          "42ef23d3caf5162966eaa60d7288280fe17f6ae63ae500ea31be1027adc65caa",
+          1796559008121989100
+        ],
+        "windows.cersnap\\frame-00000000-pending-JVBDMa\\frame.json": [
+          "fe34a04adeb7181c5e113d46b37724ebf418b5d281ec4bd8a231bee5190f13b4",
+          1796559008738559700
+        ],
+        "windows.cersnap\\frame-00000000-pending-JVBDMa\\scan-blocks.jsonl": [
+          "499d259a0faf6f0a8542f65d308c5231a701fefc6ee7686622d94107b886a788",
+          1796559008085291900
+        ],
+        "windows.cersnap\\frame-00000000-pending-JVBDMa\\selection.bin": [
+          "8041f1cd66e59fe2e4a8bf9b52d31dde8b3092aeb9708b6d117361de00361a73",
+          1796559008141562900
+        ],
+        "windows.cersnap\\frame-00000000-pending-JVBDMa\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796559008081004000
+        ],
+        "windows.cersnap\\frame-00000000-pending-JVBDMa\\valid.bin": [
+          "75d8e949dbe65089bfae9d5fd86911f0b9a0b78536c8bd0e70dd583832449245",
+          1796559008224847900
+        ]
+      }
+    },
+    {
+      "id": "P26",
+      "dataset": "cer-pool-201104-68904-1059206718",
+      "day": "2026-12-06",
+      "group": "G07",
+      "initial_count": 11376,
+      "scored_count": 10290,
+      "exclusions": {
+        "range_or_alignment": 827,
+        "unknown_region": 0,
+        "not_writable": 91,
+        "missing_value": 0,
+        "changed_value": 168
+      },
+      "discovery_complete": false,
+      "capture_complete": true,
+      "replay_status": "COMPUTED",
+      "truth_survives_filter": true,
+      "baseline_unique_top1": true,
+      "baseline_rank": 1,
+      "baseline_leader_count": 1,
+      "initial_pool_sha256": "5705ea9cac2e0cf80d0e05358209ea5fcfb1755fd6ca6b9ac5e1c2f4a2c3b75d",
+      "snapshot_sha256": "8c6d1185d286ec0181682ed1222e0c8ade7932ac95002ddbe6a7411012d12921",
+      "input_fingerprints": {
+        "annotation.json": [
+          "708ef11a08053581b1ab38acc1b9575aef2d2ea68ab4aea56b88a2df3bf36d11",
+          1796559090298810300
+        ],
+        "capture.json": [
+          "25bc99a3b3da56d00a99e0957eef69ac894028995a41465de900616f08581569",
+          1796559068677898200
+        ],
+        "initial-pool.bin": [
+          "5705ea9cac2e0cf80d0e05358209ea5fcfb1755fd6ca6b9ac5e1c2f4a2c3b75d",
+          1796559067132726800
+        ],
+        "operation.json": [
+          "92e96b724bd2872455568c2309ca39da2c0aef64c13a21dffe0228d589db20a1",
+          1796559090351802900
+        ],
+        "region-capability.json": [
+          "011091e0d2485f86b838ae24d829542433531a4b3442f67c092a445fe6ca2382",
+          1796559064307318300
+        ],
+        "scan.json": [
+          "fdab8ecb29b8aaf26b86ae61b0232b0a655322d3ba18837a2bec23d3e8f48438",
+          1796559067055879800
+        ],
+        "snapshot-request.json": [
+          "9a0d8e62ad4965ca0f1972641b3b8ca07123c393d216b2cb1e89abbe3741549e",
+          1796559067258285800
+        ],
+        "snapshot-verification.log": [
+          "7f63505a6817004d3f6bc4dd9f5902162b3e8499bf854f6bab0af8a8bde83c9a",
+          1796559068393221200
+        ],
+        "value-observations.jsonl": [
+          "30a79890d0b0482b9799ebeceb1a4e723cfec0be2dfc06ecf618876cbf5be14f",
+          1796559068572720100
+        ],
+        "windows.cersnap\\manifest.json": [
+          "8c6d1185d286ec0181682ed1222e0c8ade7932ac95002ddbe6a7411012d12921",
+          1796559068070971200
+        ],
+        "windows.cersnap\\frame-00000000-pending-Mcgmqk\\blocks.jsonl": [
+          "7e86c396e5fc244bd23f85a91ad955399b014b9bb57f2b28eb02652bd4d02175",
+          1796559067488270700
+        ],
+        "windows.cersnap\\frame-00000000-pending-Mcgmqk\\data.bin": [
+          "bcfd3926d15ff2a2405046e23b84d223c01d8e3e4bde145ba5ee277dd6665cb2",
+          1796559067488270700
+        ],
+        "windows.cersnap\\frame-00000000-pending-Mcgmqk\\discovery.bin": [
+          "f88905118d22f0400c66f7e02b902b7111ceacedb93f8ef87b2f97ab10b491d1",
+          1796559067376887200
+        ],
+        "windows.cersnap\\frame-00000000-pending-Mcgmqk\\frame.json": [
+          "ebcac54868d06842051f5e967e6581daf8efc897cd582d1ef1ef0fad706c7c67",
+          1796559067992602700
+        ],
+        "windows.cersnap\\frame-00000000-pending-Mcgmqk\\scan-blocks.jsonl": [
+          "1fc3fa6dff6ae5cd628ffbffe8c020ec5292aed11d9b35a39617000413c65037",
+          1796559067361857200
+        ],
+        "windows.cersnap\\frame-00000000-pending-Mcgmqk\\selection.bin": [
+          "897ec022d7b1a3b89cf2a39aecc0241e179498c353bc923e2cd740fcf17cc638",
+          1796559067395108800
+        ],
+        "windows.cersnap\\frame-00000000-pending-Mcgmqk\\sources.jsonl": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          1796559067339900900
+        ],
+        "windows.cersnap\\frame-00000000-pending-Mcgmqk\\valid.bin": [
+          "b35fd898217ad708bf007c1df8f2e83902cb8683480ef645c2f3ab1eec1b62d4",
+          1796559067488270700
+        ]
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "dataset": "cer-pool-160608-20736-1044511218",
+      "reason": "not_labeled"
+    },
+    {
+      "dataset": "cer-pool-164005-72452-1046547593",
+      "reason": "not_labeled"
+    },
+    {
+      "dataset": "cer-pool-164156-10620-1046659296",
+      "reason": "missing_annotation"
+    },
+    {
+      "dataset": "cer-pool-193543-62092-1057085640",
+      "reason": "not_labeled"
+    },
+    {
+      "dataset": "cer-pool-195249-1652-1058112109",
+      "reason": "not_labeled"
+    }
+  ],
+  "groups": 7
+}

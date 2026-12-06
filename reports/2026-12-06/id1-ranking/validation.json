@@ -1,0 +1,96 @@
+{
+  "baseline_commit": "db9016bfd0c9c23769242a1306f51ddb87fa1a66",
+  "baseline_source_equal": true,
+  "tests": {
+    "tests": "53",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "30.919"
+  },
+  "source_and_model_sha256": {
+    "src\\id1\\scoring.cpp": "238a427961db623ac7078ae8c78acdfb055368ca9a26646cf136ce0dc42a20f6",
+    "src\\id1\\scoring.hpp": "67e148a7ab06be75b05a48a8115d36fea25ecd044edc267a182661b5f450d6d5",
+    "src\\id1\\runtime.cpp": "8a88edcb7e0f83c6d510ec045d351d8fb2705df3f7da709e7d6fa280f81a24b2",
+    "src\\id1\\context_model.hpp": "9e98d369ff4d9d6770bc83a669b1feadc79c32928821d6c1bf38783229ffcae0",
+    "reports\\2026-12-06\\id1-ranking\\context-model.json": "035a661d9e138c28ae21be991de67e8a03d820775af4b206f4e9e907eaefec14"
+  },
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "logical_cpus": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "build": {
+    "schema": "cer-id1-build/v1",
+    "architecture": "x64",
+    "abi_version": 3,
+    "version": "",
+    "source_commit": "",
+    "launcher_mode": "isolated",
+    "required_host": "cer-script-host.exe",
+    "built_at_utc": "2026-12-06T12:53:19.7395894Z",
+    "cer_version": "cer 0.6.2",
+    "cer_sha256": "AD571050E020AD9AC0F576CEFBD4830254380405CE0A0033B5550A5767513E3E",
+    "sdk_sha256": "292BBAB263AEAF46E3A60D854ABB426588DC2FDFAF29D8F8BA86728381DBC1BB",
+    "dll_sha256": "22CFE255ACD23EB1F50A3E8BA6608E39469CA49E1DD8E1722D2EC933645F9A4E",
+    "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "flags": [
+      "/nologo",
+      "/std:c++17",
+      "/EHsc",
+      "/W4",
+      "/WX",
+      "/O2",
+      "/MT",
+      "/utf-8",
+      "/fp:strict",
+      "/ID:\\armedforces.io-v2\\reports\\2026-12-06\\id1-ranking-worktree\\src",
+      "/ID:\\Projects\\cheat-engine-in-rust\\target\\dist\\cer\\sdk"
+    ],
+    "sources": [
+      {
+        "sha256": "8A88EDCB7E0F83C6D510EC045D351D8FB2705DF3F7DA709E7D6FA280F81A24B2",
+        "path": "id1/runtime.cpp"
+      },
+      {
+        "sha256": "238A427961DB623AC7078AE8C78ACDFB055368CA9A26646CF136CE0DC42A20F6",
+        "path": "id1/scoring.cpp"
+      },
+      {
+        "sha256": "67E148A7AB06BE75B05A48A8115D36FEA25ECD044EDC267A182661B5F450D6D5",
+        "path": "id1/scoring.hpp"
+      },
+      {
+        "sha256": "9E98D369FF4D9D6770BC83A669B1FEADC79C32928821D6C1BF38783229FFCAE0",
+        "path": "id1/context_model.hpp"
+      },
+      {
+        "sha256": "AAF127C04CB31C406E5B04A63F1AE89369FCCDE6D8FA7CDDA1ED4F32DFC5DE63",
+        "path": "vendor/nlohmann/json.hpp"
+      }
+    ],
+    "reference_sources": [
+      {
+        "sha256": "D88543D0379D4761B4560AC8F233498B5BBF20EFC408169E2DCDD3354A0468C7",
+        "path": "mvp0_candidate_report.lua"
+      },
+      {
+        "sha256": "7F0CEBFE4498265DA8DC3D00AA6E85AAC96B18DE83F130EBAB365B7F5D2A6C24",
+        "path": "mvp0_foundlist_collector.lua"
+      },
+      {
+        "sha256": "FCF790FFE5ECF324DF0024C3941607DDDD2430408774936C460B16F513539150",
+        "path": "mvp0_frozen_choice.lua"
+      },
+      {
+        "sha256": "592AFE49BAFBCD1FF04019671A16D6491578257C8CE3E2745A779B40E919AAFC",
+        "path": "ce_mvp.lua"
+      }
+    ]
+  },
+  "context_study_reproduced_exactly": true,
+  "input_contents_and_mtimes_preserved": true
+}

@@ -19,6 +19,11 @@ import pytest
     ('stop_before_write', 'STOP_REQUESTED', 0, 0),
     ('close_failed', 'CER operation failed', 0, 1),
     ('recovered', 'STOP_REQUESTED', 1, 0),
+    ('context_short', 'CONTEXT_READ_FAILED', 0, 1),
+    ('context_changed', 'CONTEXT_VALUE_CHANGED', 0, 1),
+    ('context_stop', 'STOP_REQUESTED', 0, 0),
+    ('context_tie', 'AMBIGUOUS_MODEL_RANKING', 0, 1),
+    ('context_success', 'STOP_REQUESTED', 1, 0),
 ])
 def test_native_abi_faults(tmp_path, scenario, reason, writes, code):
     source = os.environ.get('ID1_RUNTIME_DRIVER')
@@ -37,3 +42,7 @@ def test_native_abi_faults(tmp_path, scenario, reason, writes, code):
     if scenario == 'recovered':
         assert status['rewrite_count'] == 0
         assert status['write_count'] == 1
+    if scenario == 'context_success':
+        assert status['written_address'] == 0x200028
+        assert status['context_reads'] == status['context_candidate_count'] == 2
+        assert status['readback_verified'] is True

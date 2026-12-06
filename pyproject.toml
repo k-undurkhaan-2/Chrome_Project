@@ -16,6 +16,7 @@ armedforces-tool = "armedforces_tool.cli:main"
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 test = ["pytest>=8"]
+research = ["numpy>=2", "scipy>=1.14", "lupa>=2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

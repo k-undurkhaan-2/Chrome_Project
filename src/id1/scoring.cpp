@@ -2,12 +2,14 @@
 // Defaults and arithmetic are deliberately fixed to the shipped Single profile.
 // SPDX-License-Identifier: GPL-3.0-only
 #include "scoring.hpp"
+#include "context_model.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <limits>
 #include <map>
+#include <numeric>
 #include <set>
 #include <stdexcept>
 #include <tuple>
@@ -235,6 +237,23 @@ Layout analyze(const Candidate& c) {
     if (text_count < 2 && !repeats(text_chunks) && !utf_count) a.text_score = 0;
     return a;
 }
+// Six object fields need at most six counters. Fixed storage avoids per-field
+// tree allocations; only counts (not map iteration order) are consumed below.
+struct ObjectCounts {
+    std::array<std::pair<std::uint32_t, int>, 6> entries{};
+    std::size_t used = 0;
+    int add(std::uint32_t key) {
+        for (std::size_t i = 0; i < used; ++i) if (entries[i].first == key) return ++entries[i].second;
+        entries[used++] = {key, 1};
+        return 1;
+    }
+    int repeated(bool groups) const {
+        int total = 0;
+        for (std::size_t i = 0; i < used; ++i)
+            total += groups ? entries[i].second > 1 : entries[i].second - 1;
+        return total;
+    }
+};
 int base_score(const Candidate& c, std::uint32_t target, int& negatives) {
     int score = c.value && *c.value == target ? 10 : 0;
     negatives = c.value && *c.value == target ? 0 : 1;
@@ -256,25 +275,26 @@ int base_score(const Candidate& c, std::uint32_t target, int& negatives) {
     subtract(floatlike >= 3, 10); subtract(floatlike >= 5, 15);
     subtract(c.words[2] == Word(target) && c.value == Word(target), 6);
     int front = 0, tail = 0, dense = 0, near = 0;
-    std::vector<std::uint32_t> pointers;
-    std::map<std::uint32_t, int> counts, buckets;
+    std::array<std::uint32_t, 6> pointers{};
+    std::size_t pointer_count = 0;
+    ObjectCounts counts, buckets;
     for (int i : {0, 1, 2, 4, 5, 6}) {
-        const auto w = c.words[i].value_or(0); if (w) ++counts[w];
-        if (w >= 0x10000 && !suspicious(w)) { if (i < 3) ++front; else ++tail; pointers.push_back(w); dense = std::max(dense, ++buckets[w >> 12]); }
+        const auto w = c.words[i].value_or(0); if (w) counts.add(w);
+        if (w >= 0x10000 && !suspicious(w)) { if (i < 3) ++front; else ++tail; pointers[pointer_count++] = w; dense = std::max(dense, buckets.add(w >> 12)); }
     }
-    std::sort(pointers.begin(), pointers.end());
-    for (std::size_t i = 1; i < pointers.size(); ++i) near += delta(pointers[i], pointers[i - 1]) <= 0x400;
+    std::sort(pointers.begin(), pointers.begin() + pointer_count);
+    for (std::size_t i = 1; i < pointer_count; ++i) near += delta(pointers[i], pointers[i - 1]) <= 0x400;
     const auto count = front + tail;
     const bool balanced = front > 0 && tail > 0 && std::abs(front - tail) <= 1;
-    int groups = 0; for (auto p : counts) groups += p.second > 1;
-    const bool clone = groups >= 1 && repeats(counts) >= 2;
-    const bool mirror = mirrored(c) >= 2;
-    const bool blob = count >= 4 && buckets.size() <= 2 && (near >= 2 || dense >= 3);
+    const int groups = counts.repeated(true), duplicates = counts.repeated(false), mirrors = mirrored(c);
+    const bool clone = groups >= 1 && duplicates >= 2;
+    const bool mirror = mirrors >= 2;
+    const bool blob = count >= 4 && buckets.used <= 2 && (near >= 2 || dense >= 3);
     score += balanced ? 1 : 0;
     subtract(count >= 4 && (!front || !tail || std::abs(front - tail) >= 2), 1);
-    subtract(clone, 1, false); subtract(groups >= 2 || repeats(counts) >= 3, 2, false);
-    subtract(mirror, 1, false); subtract(mirrored(c) >= 3, 2, false);
-    subtract(blob, 1, false); subtract(count >= 5 && buckets.size() <= 2 && (near >= 3 || dense >= 4), 2, false);
+    subtract(clone, 1, false); subtract(groups >= 2 || duplicates >= 3, 2, false);
+    subtract(mirror, 1, false); subtract(mirrors >= 3, 2, false);
+    subtract(blob, 1, false); subtract(count >= 5 && buckets.used <= 2 && (near >= 3 || dense >= 4), 2, false);
     subtract(small(c.words[3]) && !balanced && (count < 4 || clone || mirror || blob), 1, false);
     return score;
 }
@@ -349,7 +369,7 @@ std::array<double, 86> features(const Candidate& c, const std::array<int, 13>& c
     const double span = high >= low ? static_cast<double>(high) - low : 0;
     for (int kind = 0; kind < 2; ++kind) for (int i = 0; i < 6; ++i) for (int j = i + 1; j < 7; ++j) {
         double v = 0;
-        if (c.words[i] && c.words[j]) { const double d = static_cast<double>(delta(*c.words[i], *c.words[j])); v = kind == 0 ? (span ? d / span : 0) : std::log2(1 + d) / 32; }
+        if (c.words[i] && c.words[j]) { const double d = static_cast<double>(delta(*c.words[i], *c.words[j])); v = kind == 0 ? (span ? d / span : 0) : (d ? std::log2(1 + d) / 32 : 0); }
         f[n++] = v;
     }
     if (c.words[0] && c.words[1] && c.words[2] && c.words[4] && c.words[5] && c.words[6]) {
@@ -408,11 +428,14 @@ Ranking rank(const std::vector<Candidate>& candidates, std::uint32_t target_bits
         s.model_score = predict(s.baseline_score, features(s.candidate, s.components));
     }
     checkpoint();
-    std::sort(result.rows.begin(), result.rows.end(), [&](const auto& a, const auto& b) { checkpoint(); return baseline_less(a, b); });
-    for (std::size_t i = 0; i < result.rows.size(); ++i) { checkpoint(); result.rows[i].baseline_rank = i + 1; }
+    // Rank lightweight indices instead of moving every large Score twice.
+    std::vector<std::size_t> order(result.rows.size());
+    std::iota(order.begin(), order.end(), 0);
+    std::sort(order.begin(), order.end(), [&](auto a, auto b) { checkpoint(); return baseline_less(result.rows[a], result.rows[b]); });
+    for (std::size_t i = 0; i < order.size(); ++i) { checkpoint(); result.rows[order[i]].baseline_rank = i + 1; }
     // Recommendation is informational; execution uses only the model leader's hard filter.
     if (!result.rows.empty()) {
-        const auto& best = result.rows.front(); const int gap = best.baseline_score - (result.rows.size() > 1 ? result.rows[1].baseline_score : 0);
+        const auto& best = result.rows[order.front()]; const int gap = best.baseline_score - (order.size() > 1 ? result.rows[order[1]].baseline_score : 0);
         bool object = true; for (int i : {0, 1, 2, 4, 5, 6}) object &= nonzero(best.candidate.words[i]);
         const auto& v = best.components;
         result.baseline_recommendation = best.baseline_score >= 30 && gap >= 10 && object && v[1] > 0 && !v[8] && !v[9] && !v[10] && !v[11] && !v[12] ? "ACCEPT" : best.baseline_score >= 20 ? "REVIEW" : "REJECT";
@@ -420,5 +443,58 @@ Ranking rank(const std::vector<Candidate>& candidates, std::uint32_t target_bits
     std::sort(result.rows.begin(), result.rows.end(), [&](const auto& a, const auto& b) { checkpoint(); return a.model_score != b.model_score ? a.model_score > b.model_score : a.baseline_rank < b.baseline_rank; });
     if (!result.rows.empty()) for (const auto& row : result.rows) { checkpoint(); if (result.rows.front().model_score - row.model_score <= 1e-10) result.leaders.push_back(row.candidate.address); }
     return result;
+}
+
+double context_adjustment(const Context& context) {
+    double sum = 0, correction = 0;
+    for (const auto& term : context_model::weights) {
+        const auto w = context[term.index];
+        const double f = w ? as_float(*w) : 0;
+        const std::array<bool, 7> values{!w, zero(w), w && *w == 1,
+            w && *w > 0 && *w <= 65535, w && *w > 65535 && *w % 4 == 0,
+            w && std::isfinite(f) && f > 0 && f <= 1,
+            w && std::isfinite(f) && std::abs(f) > 1 && std::abs(f) <= 10000};
+        for (std::size_t j = 0; j < values.size(); ++j) if (values[j]) {
+            const double value = term.coefficients[j], next = sum + value;
+            correction += std::abs(sum) >= std::abs(value) ? (sum - next) + value : (value - next) + sum;
+            sum = next;
+        }
+    }
+    const auto result = sum + correction;
+    if (!std::isfinite(result)) throw std::runtime_error("NONFINITE_CONTEXT_SCORE");
+    return result;
+}
+
+void refine(Ranking& result, const ContextReader& read_context, const Checkpoint& checkpoint) {
+    checkpoint();
+    if (result.rows.empty()) return;
+    const double maximum = result.rows.front().model_score;
+    std::size_t count = 0;
+    for (const auto& row : result.rows) {
+        checkpoint();
+        if (maximum - row.model_score > context_model::band + 1e-10) break;
+        ++count;
+    }
+    if (count < 2) return; // A single band member cannot change its rank.
+    for (std::size_t i = 0; i < count; ++i) {
+        checkpoint();
+        auto& row = result.rows[i];
+        const auto context = read_context(row.candidate.address);
+        checkpoint();
+        for (auto word : context) if (!word) throw std::runtime_error("INCOMPLETE_CONTEXT");
+        if (context[32] != row.candidate.value) throw std::runtime_error("CONTEXT_VALUE_CHANGED");
+        row.context_score = row.model_score + context_adjustment(context);
+    }
+    std::sort(result.rows.begin(), result.rows.begin() + count, [&](const auto& a, const auto& b) {
+        checkpoint();
+        return a.context_score != b.context_score ? a.context_score > b.context_score : a.baseline_rank < b.baseline_rank;
+    });
+    result.leaders.clear();
+    for (std::size_t i = 0; i < count; ++i) {
+        checkpoint();
+        if (result.rows.front().context_score - result.rows[i].context_score <= 1e-10)
+            result.leaders.push_back(result.rows[i].candidate.address);
+    }
+    result.context_candidates = count;
 }
 } // namespace id1

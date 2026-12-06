@@ -1,8 +1,8 @@
 # Native ID1 for CER in isolated mode
 
-The x64 C++ DLL implements the current `ce_mvp.lua` ID1 path: explicit PID
+The x64 C++ DLL extends the `ce_mvp.lua` ID1 path: explicit PID
 attachment through CER, exact aligned writable-memory discovery, full-pool
-Single baseline scoring, frozen choice prediction, first write with Float32
+Single baseline scoring, frozen choice prediction, typed-context refinement, first write with Float32
 readback, and periodic maintenance of the selected address. It contains no Lua
 interpreter, Python runtime, model training, candidate cap, or automatic rescan.
 
@@ -20,7 +20,8 @@ its matching SDK installed. Pass `-CerPath` to select a particular installation.
 MSVC x64 is required to build, and not required to run the DLL.
 The default package is `reports/YYYY-MM-DD/cer-id1-isolated-build/cer_id1.zip`.
 The ZIP contains the DLL, configuration, launcher, licenses, build hashes, and
-this guide. Keep the original Lua implementation as the reference.
+this guide. The original Lua implementation remains the first-stage reference;
+the context refinement is native-only on this experimental branch.
 
 For a release build, pass both `-ReleaseVersion 2.0.0-alpha.1` and
 `-SourceCommit <full-commit-sha>` with a new empty `-OutputDirectory`.
@@ -95,6 +96,27 @@ Seven neighboring words and the value word feed the same fixed local features,
 full-cohort family penalties, baseline ordering and 86-dimensional frozen model.
 Missing neighboring words remain missing. The native implementation includes
 the two extra baseline penalties outside the model's 13 component columns.
+
+The native `frozen_choice_context_v1` second stage refines every candidate within
+2.0 frozen-score points of the maximum, including boundary ties. A sole band
+member needs no extra read. Otherwise each band member receives one contiguous
+260-byte read spanning offsets -128 through +128. The searched word is excluded
+from context features; typed indicators describe zero, integer one, small or
+aligned uint32, and bounded Float32 values. Fixed coefficients are recorded in
+`reports/2026-12-06/id1-ranking/context-model.json`. Runtime fitting is absent.
+
+Only the band is reordered; the remaining complete population retains its
+frozen order. `model_score` remains the frozen score, and `context_score` records
+the second-stage score when applied. `context_candidate_count` reports the extra
+read count. The original 1e-10 ambiguity rule applies to the refined leaders.
+An incomplete context read, changed searched value, cancellation or deadline
+failure stops selection before writing. A baseline index sort avoids moving the
+large scored records twice while preserving baseline ranks and recommendations.
+
+The development report separates nested group-excluded accuracy from fitted
+accuracy and native computation timing from live scan/read latency. The
+four-byte scan alignment remains in force: unaligned labeled truth is not
+recoverable by this second stage. This branch does not change the CT release.
 
 A unique model leader within the original `1e-10` tie rule must pass its original
 target-bit hard filter. Empty pools, ambiguous leaders, incomplete scans,

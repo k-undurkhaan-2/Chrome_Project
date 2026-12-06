@@ -75,7 +75,7 @@ try {
 }
 if ($ScoringOnly) { return }
 $dll = Join-Path $destination 'cer_id1.dll'
-$files = @('id1/runtime.cpp', 'id1/scoring.cpp', 'id1/scoring.hpp', 'vendor/nlohmann/json.hpp')
+$files = @('id1/runtime.cpp', 'id1/scoring.cpp', 'id1/scoring.hpp', 'id1/context_model.hpp', 'vendor/nlohmann/json.hpp')
 $receipt = [ordered]@{
     schema = 'cer-id1-build/v1'; architecture = 'x64'; abi_version = 3
     version = $ReleaseVersion; source_commit = $SourceCommit
