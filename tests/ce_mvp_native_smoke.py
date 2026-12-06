@@ -1,15 +1,20 @@
 """Manual Windows smoke using real CE, an isolated table and an owned process.
 
 Run: python tests/ce_mvp_native_smoke.py [candidate_count]
+Add --package-dir <extracted-release> --output-dir <new-directory> to test a
+delivered CT without regenerating it or reading a private repository config.
 The isolated config binds this driver's PID and allocated test-memory bounds.
 Other settings come from the local config, or the example if no local file exists.
 The runtime never imports this driver or its target. No CE APIs are mocked.
 """
+import argparse
 import ctypes
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -58,15 +63,25 @@ def target(count):
             assert kernel.VirtualFree(base, 0, 0x8000)
 
 
-def run(count):
+def run(count, package_dir=None, output_dir=None):
     if os.name != "nt" or count < 1:
         raise SystemExit("Windows and a positive candidate count are required")
     sys.path.insert(0, str(ROOT / "src"))
     from prepare_ce_mvp import lua_path, prepare
-    location = ROOT / "reports" / time.strftime("%Y-%m-%d") / ("id1-context-smoke-" + time.strftime("%H%M%S"))
+    location = output_dir or ROOT / "reports" / time.strftime("%Y-%m-%d") / ("id1-context-smoke-" + time.strftime("%H%M%S"))
+    location = location.absolute()
     location.mkdir(parents=True)
     # No source modules, adapters or fixtures are copied beside the table.
-    table = prepare(ROOT / "src", location / "ce_mvp.local.CT")
+    table = location / "ce_mvp.local.CT"
+    if package_dir:
+        shutil.copyfile(package_dir / table.name, table)
+        config_source = package_dir / "ce_mvp_config.local.lua"
+    else:
+        prepare(ROOT / "src", table)
+        config_source = ROOT / "src/ce_mvp_config.local.lua"
+        if not config_source.exists():
+            config_source = ROOT / "src/ce_mvp_config.example.lua"
+    table_hash = hashlib.sha256(table.read_bytes()).hexdigest()
     child = subprocess.Popen([sys.executable, str(__file__), "--target", str(count)],
                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                              text=True, creationflags=subprocess.CREATE_NO_WINDOW)
@@ -74,9 +89,6 @@ def run(count):
     try:
         ready = json.loads(child.stdout.readline())
         print(json.dumps({"stage": "target_ready", **ready, "directory": str(location)}), flush=True)
-        config_source = ROOT / "src/ce_mvp_config.local.lua"
-        if not config_source.exists():
-            config_source = ROOT / "src/ce_mvp_config.example.lua"
         config = config_source.read_text(encoding="utf-8")
         config, replacements = re.subn(r"target_pid\s*=\s*\d+", f'target_pid = {ready["pid"]}', config, count=1)
         assert replacements == 1
@@ -95,12 +107,26 @@ local signal_path={lua_path(signal.as_posix())}
 local expected_pid={ready['pid']}
 local expected_address={ready['address']}
 local minimum_count={count}
-local expected_config=assert(loadfile({lua_path((location / 'ce_mvp_config.local.lua').as_posix())},'t',{{}}))()
+local function read_text(path)
+  local stream=createMemoryStream()
+  local ok,text=pcall(function()
+    local loaded,reason=stream.loadFromFileNoError(path)
+    assert(loaded,reason)
+    return stream.readString(stream.Size)
+  end)
+  stream.destroy()
+  assert(ok,text)
+  return text
+end
+local expected_config=assert(load(read_text({lua_path((location / 'ce_mvp_config.local.lua').as_posix())}),'@expected-config','t',{{}}))()
 local expected_value=string.unpack('<f',string.pack('<f',expected_config.write_value))
 assert(_VERSION=='Lua 5.3','EXPECTED_NATIVE_LUA53')
 local timer,stage,started,stop_time=nil,0,getTickCount(),nil
 local function save(path,value)
-  local f=assert(io.open(path,'w')); f:write(value); f:close()
+  local stream=createFileStream(path,fmCreate)
+  local ok,err=pcall(function() stream.writeString(value) end)
+  stream.destroy()
+  assert(ok,err)
 end
 local function finish(value)
   if timer then timer.Enabled=false; timer.destroy(); timer=nil end
@@ -188,6 +214,9 @@ timer.Enabled=true
                 break
             time.sleep(.1)
         result = output.read_text(encoding="utf-8") if output.exists() else f"NO_RESULT ce_exit={ce.poll()}"
+        assert hashlib.sha256(table.read_bytes()).hexdigest() == table_hash
+        print(json.dumps({"stage": "table_verified", "table_sha256": table_hash,
+                          "packaged": bool(package_dir)}), flush=True)
         print(result, flush=True)
         (location / "driver-result.txt").write_text(result, encoding="utf-8")
         return 0 if result.startswith("PASS") else 1
@@ -209,4 +238,9 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--target"]:
         target(int(sys.argv[2]))
     else:
-        raise SystemExit(run(int(sys.argv[1]) if sys.argv[1:] else 1))
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("candidate_count", nargs="?", type=int, default=1)
+        parser.add_argument("--package-dir", type=Path)
+        parser.add_argument("--output-dir", type=Path)
+        args = parser.parse_args()
+        raise SystemExit(run(args.candidate_count, args.package_dir, args.output_dir))

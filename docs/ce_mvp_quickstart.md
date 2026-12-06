@@ -1,5 +1,9 @@
 # Native CE 7.6 / Lua 5.3: ID1 v2.1.0
 
+**Release preparation: not published yet.** The C++ path has operator-reported
+manual acceptance. Intended-application manual acceptance of this Lua path is
+pending; parity and disposable-target smoke results are separate evidence.
+
 The prepared table runs in Cheat Engine 7.6 x64 / Lua 5.3 on Windows. It embeds
 `ce_mvp.lua`, `mvp0_candidate_report.lua`, `mvp0_foundlist_collector.lua`,
 `mvp0_frozen_choice.lua` and `mvp0_context_choice.lua`. It ports the C++ v2.1.0
@@ -28,9 +32,14 @@ changes nor table regeneration are needed. The PID must exist and be accessible
 to CE; the complete baseline and frozen model evaluate its memory candidates.
 There is no process-name or PID allowlist and no fixed test-input requirement.
 
-The CT uses the config beside the currently opened table. Its prepared absolute
-config path points beside the generated output CT and is a fallback for hosts
-that do not expose the opened filename or SaveDialog property.
+The release CT uses only the config beside the currently opened table. It embeds
+no build-machine config path. If the opened filename or SaveDialog property is
+unavailable, Start reports `CT_PATH_UNAVAILABLE` before attaching; open the saved
+CT in CE before starting. Local table-only builds retain an absolute fallback
+beside their generated output CT for hosts that do not expose the opened filename.
+The release table reads config through CE's UTF-8-capable file stream, so moved
+folders can contain spaces or Unicode characters. This reader is local to the
+embedded runtime's environment; it does not replace CE's global `loadfile`.
 When the table filename is known, a missing sibling config is an error; the
 runner does not silently use a config from another installation.
 
@@ -49,6 +58,13 @@ is a template for a new installation; do not overwrite an existing private
 config with it. Its defaults match C++ v2.1.0: search 100, write 1250, monitor
 every 100 ms, and a 120000 ms scan/ranking deadline. Set a current numeric PID
 before Start. Upgrading the CT does not change values in an existing config.
+
+The v2.0.0-alpha.1 Lua package used defaults of write 125 and monitor every
+1000 ms. The v2.1.0 defaults are 1250 and 100 ms. Existing configurations retain
+their values; stop the old session and extract into a separate folder before
+carrying your configuration forward. The release ZIP includes both a PID-zero
+`ce_mvp_config.local.lua` and the public example, plus this guide, `LICENSE`
+and `build.json`. It does not include a Python runtime or test drivers.
 
 | Setting | Behavior |
 | --- | --- |
@@ -151,6 +167,19 @@ Only developers changing source need Python:
 & .venv/Scripts/python.exe -B -m pytest tests/test_ce_mvp_native.py tests/test_id1_lua_context.py -q
 ```
 
+The no-argument generator keeps its existing local output and does not modify
+private configuration. For release packaging, use a clean source export and:
+
+```powershell
+python src/prepare_ce_mvp.py --package-dir <empty-output-directory> --release-version 2.1.0 --source-commit <full-source-commit>
+```
+
+Replace the angle-bracket placeholders with actual values. The builder rejects
+nonempty output directories and mismatched product metadata. It creates
+`armedforces-io-v2.1.0-ct-id1-ce76-lua53.zip` from public inputs only. `build.json`
+records the source commit, frozen algorithm, all five module hashes and shipped
+file hashes. The release CT is portable; the local table-only fallback is omitted.
+
 For C++ parity, build the current reference driver, set its path and run the
 same Lua pipeline plus the existing first-stage parity tests:
 
@@ -170,6 +199,14 @@ For a manual real-CE smoke on Windows with CE installed at its default location:
 ```powershell
 & .venv/Scripts/python.exe tests/ce_mvp_native_smoke.py 2101
 ```
+
+To check a delivered CT, extract its ZIP, then add
+`--package-dir <extracted-package> --output-dir <new-smoke-directory>` to that
+command. This copies the delivered CT unchanged into the smoke directory and
+uses only its public config; it does not regenerate the CT. The driver modifies
+an isolated configuration copy, instruments a separate trainer, and verifies
+that the copied CT's SHA-256 is unchanged. Use a moved directory, including
+spaces or Unicode characters, when checking release portability.
 
 The driver launches its own disposable target and CE session, binds its PID and
 allocated memory bounds in an isolated config copy, and exercises the generated

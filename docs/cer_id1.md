@@ -1,5 +1,10 @@
 # Native ID1 v2.1.0 for CER in isolated mode
 
+**Release preparation: not published yet.** The operator has confirmed manual
+acceptance of the C++ v2.1.0 path. This acceptance does not cover the Lua path,
+whose intended-application manual acceptance remains pending. Current candidate
+checks are recorded separately from the historical evidence below.
+
 The x64 C++ DLL implements the current `ce_mvp.lua` ID1 path: explicit PID
 attachment through CER, exact aligned writable-memory discovery, full-pool
 Single baseline scoring, frozen choice prediction, typed-context refinement,
@@ -23,9 +28,24 @@ The default package is `reports/YYYY-MM-DD/cer-id1-v2.1.0-build/armedforces-io-v
 The ZIP contains the DLL, configuration, launcher, licenses, build hashes,
 algorithm provenance, and this guide. `version.hpp` defines product version
 2.1.0; the DLL's Windows version resource, runtime status, and `build.json`
-report that version. This is a test package, with a prerelease resource flag.
-Use a fresh output directory for a distributable package so its PID stays zero.
-The builder preserves an existing sibling configuration when rebuilding.
+report that version. Ordinary development builds retain a test-package marker
+and prerelease resource flag; they preserve an existing sibling configuration.
+Release builds require both `-ReleaseVersion 2.1.0` and `-SourceCommit` with the
+full commit SHA of the clean source export. They reject a nonempty output
+directory or a version mismatch, use the public PID-zero configuration and set
+the DLL's final release resource flag and description.
+
+```powershell
+$cer = 'C:\Tools\cer\cer.exe'
+# Run in a clean export; replace the placeholders with actual values.
+.\src\Build-CerId1.ps1 -CerPath $cer -OutputDirectory <empty-output-directory> -ReleaseVersion 2.1.0 -SourceCommit <full-source-commit> -BuildTests
+```
+
+The eight shipped files are `cer_id1.dll`, `cer_id1.json`, `Invoke-CerId1.ps1`,
+`build.json`, `algorithm.json`, `README.md`, `LICENSE` and
+`nlohmann-json-LICENSE.txt`. Test drivers built by `-BuildTests` stay outside the
+ZIP. `build.json` records `package_kind: release`, the source commit, compiler,
+CER/SDK hashes, frozen algorithm provenance, source hashes and shipped file hashes.
 
 The algorithm is frozen from `experimental/id1-ranking-20261206`, commit
 `b96abe351a44b908041d3baa777093684cf02fef`. `algorithm.json` identifies the model
@@ -49,14 +69,15 @@ the selected PID into this config; it never modifies the original Lua config.
 
 ```powershell
 # In the extracted package directory; replace 1234 with the intended PID.
-./Invoke-CerId1.ps1 -Action Start -TargetProcessId 1234
+$cer = 'C:\Tools\cer\cer.exe'
+./Invoke-CerId1.ps1 -Action Start -TargetProcessId 1234 -CerPath $cer
 
 # In a second terminal, using the same package directory:
 ./Invoke-CerId1.ps1 -Action Status -TargetProcessId 1234
 ./Invoke-CerId1.ps1 -Action Stop -TargetProcessId 1234
 ```
 
-Pass `-CerPath` for a different CLI installation, or `-DllPath` when using the
+Pass `-CerPath` to select your CLI installation, or `-DllPath` when using the
 launcher in the repository. Start remains in the foreground. The separate
 Stop operation signals an event and waits for the writer to finish; it reports
 a pending stop if a synchronous CER call has not returned within 30 seconds.
@@ -100,7 +121,7 @@ full-cohort family penalties, baseline ordering and 86-dimensional frozen model.
 Missing neighboring words remain missing. The native implementation includes
 the two extra baseline penalties outside the model's 13 component columns.
 
-v2.1.0 adds the experimental `frozen_choice_context_v1` second stage. Every
+v2.1.0 adds the frozen `frozen_choice_context_v1` second stage. Every
 candidate within 2.0 first-stage score points of the leader, including boundary
 ties, enters the refinement band. A single band member requires no extra read.
 Otherwise each member gets one complete 260-byte read from -128 through +128
@@ -148,10 +169,9 @@ The scoring driver is a test-only executable and is not shipped in the ZIP.
 Set `ID1_SCORE_DRIVER` to its absolute path and run
 `python -m pytest tests/test_id1_cpp.py`. Parity also needs `lupa` and the original
 Lua reference files `mvp0_candidate_report.lua` and `mvp0_frozen_choice.lua`.
-The frozen Lua reference remains local and is not a DLL build/runtime dependency.
-Set `ID1_LUA_REFERENCE_DIR` to a directory containing both files, or use the local
-copies under `src/`. Without a local frozen reference the optional parity checks
-are skipped; an explicitly supplied invalid reference path fails the tests.
+Both reference modules are tracked under `src/`; they are not DLL build/runtime
+dependencies. Set `ID1_LUA_REFERENCE_DIR` to the clean export's `src/` directory
+for release checks. An explicitly supplied invalid reference path fails the tests.
 Native tests are opt-in through
 `ID1_NATIVE_TESTS=1` and `ID1_DLL`; they create their own disposable target and
 exercise the real CER isolated entry. They check the external host PID and
@@ -165,16 +185,16 @@ This driver uses a fake memory map and tests short reads/writes, incomplete
 discovery, page truncation, cancellation, hard-filter rejection, scan cleanup,
 readback mismatch and a value recovering between monitor and rewrite reads.
 
-The v2.1.0 validation passed 14 first-stage Lua/C++ parity tests, 23 frozen
+The earlier v2.1.0 test-build validation passed 14 first-stage Lua/C++ parity tests, 23 frozen
 context/model tests, and 15 native ABI tests. CER v0.6.1 passed all 15 isolated
 integration tests; the same DLL and launcher extracted from the ZIP passed all
 15 on v0.6.2. These cases include 2101 ambiguous context-band members, 9001
 scanned candidates, a context-selected winner, cancellation, duplicate starts,
 monitoring faults, and packaged Start/Status/Stop with version checks.
 
-The build uses MSVC C++17 with warnings as errors. CER inspection confirms x64,
+That test build used MSVC C++17 with warnings as errors. CER inspection confirmed x64,
 both ABI entry exports, and only KERNEL32.dll imports. The DLL's file and product
-versions are 2.1.0 with a prerelease flag, and the package manifest identifies the
+versions were 2.1.0 with a prerelease flag, and its package manifest identified the
 same version and frozen algorithm. These checks do not describe CER's separate
 runtime dependencies or establish live accuracy on the intended application.
 
@@ -184,7 +204,12 @@ score parity does not assert identical candidate pools between separate live Lua
 and isolated runs. Validate the intended application separately before treating
 the port as a release checkpoint.
 
-## v2.1.0 test acceptance
+## v2.1.0 acceptance and candidate checks
+
+The operator has already reported successful intended-application C++ testing.
+Preserve that scope in release notes. Packaging checks exercise disposable
+targets and verify the final extracted DLL and launcher; they do not turn the
+pending Lua manual acceptance into a completed result.
 
 Run the packaged Start/Status/Stop workflow on the selected test PID. Confirm
 `version: 2.1.0`, `ranking_model: frozen_choice_context_v1`, and

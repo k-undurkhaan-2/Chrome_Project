@@ -11,6 +11,7 @@ if syntaxcheck then return end
 local config_path=nil -- CE_MVP_CONFIG_PATH
 local sources={} -- CE_MVP_SOURCES
 assert(config_path and sources['ce_mvp.lua'], 'Run prepare_ce_mvp.py and open ce_mvp.local.CT')
+local portable_config=config_path==''
 if CE_MVP_PRODUCT then
   local previous=CE_MVP_PRODUCT.status()
   assert(not previous.running, 'Already running: uncheck ID1 first')
@@ -22,7 +23,28 @@ local has_filename,filename=pcall(function() return getMainForm().SaveDialog1.Fi
 if has_filename and type(filename)=='string' and (filename:match('^%a:[/\\]') or filename:match('^[/\\][/\\]')) then
   config_path=assert(filename:match('^(.*[/\\])'))..'ce_mvp_config.local.lua'
 end
-local m=assert(load(sources['ce_mvp.lua'],'@ce_mvp.lua','t',_G))()
+assert(config_path~='', 'CT_PATH_UNAVAILABLE: Open the saved CT in CE before starting')
+local runtime_env=_G
+if portable_config then
+  -- CE's file streams accept UTF-8 paths; the stock Lua loadfile uses ANSI on
+  -- Windows. Override only this module's config reader, without changing _G.
+  runtime_env=setmetatable({loadfile=function(path,mode,env)
+    assert(path==config_path, 'UNEXPECTED_CONFIG_PATH')
+    local stream=createMemoryStream()
+    local ok,text=pcall(function()
+      local loaded,reason=stream.loadFromFileNoError(path)
+      assert(loaded,reason)
+      return stream.readString(stream.Size)
+    end)
+    stream.destroy()
+    if not ok then return nil,text end
+    -- Retain loadfile's UTF-8 BOM and first-line shebang handling.
+    text=text:gsub('^\239\187\191','')
+    if text:sub(1,1)=='#' then text=text:gsub('^[^\n]*','',1) end
+    return load(text,'@'..path,mode,env)
+  end},{__index=_G})
+end
+local m=assert(load(sources['ce_mvp.lua'],'@ce_mvp.lua','t',runtime_env))()
 CE_MVP_PRODUCT=m
 local list=getAddressList()
 local ok,reason=m.start(config_path,sources,list.getMemoryRecordByID(1),list.getMemoryRecordByID(3))

@@ -38,6 +38,7 @@ log/
 /tests/*
 !/tests/test_ce_mvp_native.py
 !/tests/test_id1_lua_context.py
+!/tests/test_id1_release.py
 !/tests/ce_mvp_native_smoke.py
 !/tests/fixtures/
 /tests/fixtures/*
