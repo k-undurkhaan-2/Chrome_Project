@@ -1,0 +1,146 @@
+{
+  "schema": "id1-release-candidate/v1",
+  "version": "2.1.0",
+  "candidate": "candidate-002",
+  "status": "validated-not-published",
+  "validated_at_utc": "2026-12-06T18:01:34.088498+00:00",
+  "source_commit": "ccf266ad4ae85db4917ebc75c3ce8a2b743d72b2",
+  "source_signature": "verified-good",
+  "source_signing_fingerprint": "86D51BCDBC946CF1389969D530479D840D9D562B",
+  "baseline_commit": "0ca3aee554d04343afc37016250cff58e68e7cc9",
+  "evidence_path": "reports/2026-12-07/id1-v2.1.0-release/candidates/candidate-002",
+  "release_notes_sha256": "3e939c163744b3b85b68edebbef2ff5dd4c39f37437449b3750f514c9dfdfb5d",
+  "algorithm": {
+    "ranking_model": "frozen_choice_context_v1",
+    "source_branch": "experimental/id1-ranking-20261206",
+    "source_commit": "b96abe351a44b908041d3baa777093684cf02fef",
+    "source_model_path": "reports/2026-12-06/id1-ranking/context-model.json",
+    "source_model_sha256": "53cfff0bc2d2be850555ae0812f304cc1d60df24d28949169ba1cdc713362844",
+    "band": 2.0,
+    "context_bytes": 260,
+    "context_word_count": 65,
+    "model_policy": "Frozen ridge-1 coefficients; no runtime fitting."
+  },
+  "toolchain": {
+    "platform": "Windows x64",
+    "cer": "cer 0.6.2",
+    "cer_sha256": "ad571050e020ad9ac0f576cefbd4830254380405ce0a0033b5550a5767513e3e",
+    "cer_sdk_sha256": "292bbab263aeaf46e3a60d854abb426588dc2fdfaf29d8f8ba86728381dbc1bb",
+    "msvc_toolset": "14.44.35207",
+    "ce": "7.6",
+    "native_lua": "5.3",
+    "regression_lua": [
+      "5.3",
+      "5.4"
+    ],
+    "compiler_file_version": "19.44.35228.0",
+    "powershell": "7.6.9",
+    "python": "3.14.3"
+  },
+  "assets": [
+    {
+      "name": "armedforces-io-v2.1.0-cpp-id1-win-x64.zip",
+      "bytes": 292943,
+      "sha256": "e090a9b5c6451277d3430406e70fdbfa06fe076706d82c6559d79e646fe10d69",
+      "files": [
+        "Invoke-CerId1.ps1",
+        "LICENSE",
+        "README.md",
+        "algorithm.json",
+        "build.json",
+        "cer_id1.dll",
+        "cer_id1.json",
+        "nlohmann-json-LICENSE.txt"
+      ],
+      "build_manifest_sha256": "dc3f37468951b566fd63b07e46a762819d2ad06d1689ec946a3eb6b6a122f780"
+    },
+    {
+      "name": "armedforces-io-v2.1.0-ct-id1-ce76-lua53.zip",
+      "bytes": 65497,
+      "sha256": "a8c8475493a0e33ece9bf455488fc4c761da1c25a3ddb4a2b005d37fb5a02156",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "build.json",
+        "ce_mvp.local.CT",
+        "ce_mvp_config.example.lua",
+        "ce_mvp_config.local.lua"
+      ],
+      "build_manifest_sha256": "4206b5774fe1ab2328251e686883933d4132d814d4daa0a2337b6ad0ac4ce481"
+    }
+  ],
+  "public_defaults": {
+    "target_pid": 0,
+    "search_value": 100,
+    "write_value": 1250,
+    "monitor_interval_ms": 100,
+    "scan_timeout_ms": 120000
+  },
+  "validation": {
+    "suites": {
+      "regressions": {
+        "tests": 270,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "native": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "ce_smoke": {
+      "status": "passed",
+      "candidates": 2101,
+      "context_candidates": 2101,
+      "writes": 2,
+      "rewrites": 1,
+      "stop_reason": "VALUE_UNREADABLE",
+      "no_writes_after_stop": true,
+      "table_bytes_unchanged": true,
+      "relocation": "directory containing spaces and Chinese characters"
+    },
+    "dll": {
+      "architecture": "x64",
+      "abi_version": 3,
+      "exports": [
+        "ce_script_abi_version",
+        "ce_script_main"
+      ],
+      "imports": [
+        "KERNEL32.dll"
+      ],
+      "file_version": "2.1.0",
+      "product_version": "2.1.0",
+      "is_prerelease": false
+    },
+    "passed_checks": [
+      "zip_integrity_and_exact_file_lists",
+      "public_configuration_only",
+      "source_and_shipped_file_hashes",
+      "five_embedded_module_identities",
+      "nonempty_output_refusal",
+      "missing_config_and_table_path_failures",
+      "zip_hashes_unchanged_by_tests",
+      "frozen_runtime_and_defaults_unchanged",
+      "private_config_and_local_ct_unchanged",
+      "documentation_links",
+      "candidate_report_gitignore_whitelist",
+      "canonical_release_note_rendering_and_rejection_checks"
+    ]
+  },
+  "manual_acceptance": {
+    "cpp": {
+      "status": "user-reported pass",
+      "reported_on": "2026-12-07",
+      "scope": "Intended-application manual testing; no additional cases or measurements inferred."
+    },
+    "lua": {
+      "status": "pending",
+      "scope": "Intended-application manual acceptance remains outstanding."
+    }
+  },
+  "supersedes": "candidate-001"
+}

@@ -1,0 +1,2 @@
+e090a9b5c6451277d3430406e70fdbfa06fe076706d82c6559d79e646fe10d69  armedforces-io-v2.1.0-cpp-id1-win-x64.zip
+a8c8475493a0e33ece9bf455488fc4c761da1c25a3ddb4a2b005d37fb5a02156  armedforces-io-v2.1.0-ct-id1-ce76-lua53.zip
