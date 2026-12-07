@@ -96,4 +96,4 @@ The CT and C++ ID1 packages are experimental previews. Their controlled-target a
 
 This non-profit project is for learning and research in explicitly authorized, operator-owned environments. Unauthorized or unethical use is prohibited. Configuration and tests do not confer permission to access a third-party application or game.
 
-Licensed under the GNU General Public License v3.0.
+Licensed under the [GNU General Public License v3.0](LICENSE).
