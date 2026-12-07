@@ -14,7 +14,6 @@ Python 3.11+ is needed only for offline analysis.
 
 ```powershell
 & 'D:\armedforces.io-v2\src\Build-CerModule2PoolSnapshot.ps1'
-& 'D:\armedforces.io-v2\src\Invoke-CerModule2PoolSnapshot.ps1'
 ```
 
 The build defaults to `reports/YYYY-MM-DD/cer-module2-pool-dll/` and produces
@@ -23,9 +22,24 @@ The package contains the launcher, example configuration, analysis script,
 this guide, project license and JSON parser license. Capture needs no compiler
 or Python installation. Keep both licenses when distributing the package.
 
-Without `-ConfigPath`, the launcher asks for PID, before/after window size,
-alignment, scan bounds and a new output directory. Enter accepts a shown default.
-For repeatable runs, copy and edit `module2_pool_config.example.json`, then:
+The standard release uses manual configuration, matching the first module's
+pool collector. Start it with the intended DLL and no preset configuration:
+
+```powershell
+& 'D:\armedforces.io-v2\src\Invoke-CerModule2PoolSnapshot.ps1' `
+    -DllPath 'D:\armedforces.io-v2\reports\2026-12-07\cer-module2-pool-dll\cer_module2_pool_snapshot.dll'
+```
+
+Use your actual build date/path. From an extracted release package, run
+`.\Invoke-CerModule2PoolSnapshot.ps1`; it finds the DLL beside the launcher.
+The launcher asks for PID, before/after window size, alignment, scan bounds and
+a new output directory. Enter accepts a shown default. It asks for the optional
+ground-truth address (`true_addr`) only after capture and verification finish.
+No adjacent configuration file is loaded automatically. The bundled example
+configuration does not bypass any prompts in this standard startup flow.
+
+For an explicitly configured run, copy and edit
+`module2_pool_config.example.json`, then opt in with `-ConfigPath`:
 
 ```powershell
 .\Invoke-CerModule2PoolSnapshot.ps1 -ConfigPath .\my-module2.json `
@@ -37,6 +51,10 @@ Replace 1234 with the intended current PID. Explicit `-TargetProcessId`,
 corresponding configuration fields. A complete configuration suppresses capture
 configuration prompts; PID 0 still requests a PID. The ground-truth prompt is
 always deferred until the host has exited successfully.
+
+Machine-specific quick launchers and fixed local profiles belong under
+`reports/`. They are separate local assets and are not included in the standard
+release ZIP or automatically selected by the standard launcher.
 
 | Configuration field | Default |
 | --- | --- |

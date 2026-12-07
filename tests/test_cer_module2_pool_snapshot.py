@@ -71,6 +71,42 @@ def success(result):
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+@pytest.mark.parametrize("entry", ["source", "package"])
+def test_standard_startup_keeps_manual_configuration(target, tmp_path, sdk, entry):
+    directory = tmp_path / "manual package"
+    directory.mkdir()
+    if entry == "package":
+        with zipfile.ZipFile(DLL.with_suffix(".zip")) as package:
+            package.extractall(directory)
+        launcher = directory / "Invoke-CerModule2PoolSnapshot.ps1"
+        arguments = []  # The released launcher discovers its adjacent DLL.
+    else:
+        launcher = ROOT / "src/Invoke-CerModule2PoolSnapshot.ps1"
+        arguments = ["-DllPath", str(DLL)]
+    # Neither an adjacent profile nor one in the working directory is implicit.
+    for name in ("module2_pool_config.json", "module2_pool_config.example.json"):
+        (directory / name).write_text("not an automatically selected config", encoding="utf-8")
+    address = target["readonly"] + 128
+    output = tmp_path / "manual capture"
+    answers = [str(target["pid"]), "12", "20", "4", hex(address), hex(address + 4), str(output), hex(address)]
+    result = subprocess.run([PS, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(launcher),
+                             "-CerPath", str(CER), *arguments], input="\n".join(answers) + "\n",
+                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
+                            cwd=directory, creationflags=subprocess.CREATE_NO_WINDOW)
+    success(result)
+    request = read(output / "request.json")
+    assert (request["target_pid"], request["before"], request["after"], request["alignment"]) == (target["pid"], 12, 20, 4)
+    assert int(request["start"], 16) == address and int(request["end"], 16) == address + 4
+    prompts = ["Target PID:", "Window bytes before [", "Window bytes after [", "Scan alignment (",
+               "Scan start, hexadecimal, inclusive [", "Scan end, hexadecimal, exclusive [", "New output directory ["]
+    assert all(result.stdout.count(prompt) == 1 for prompt in prompts), result.stdout
+    assert result.stdout.index("Capture finished:") < result.stdout.index("Known ground-truth address (")
+    assert read(output / "annotation.json")["candidate_key"] == f"address:{address:016X}:04"
+    assert read(output / "operation.json")["status"] == "COMPLETED"
+    summary = analyze_case(output, sdk)
+    assert summary["candidates"] == 1 and summary["annotation"]["in_initial_pool"] is True
+
+
 def test_isolated_full_unaligned_pool_label_and_analysis(target, tmp_path, sdk):
     result, output = capture(target, tmp_path, truth=hex(target["truth"]), output_name="full pool 中文 spaces")
     success(result)
