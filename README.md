@@ -86,13 +86,14 @@ Dated `reports/` folders contain local outputs and a small whitelist of curated
 release validation records. Legacy records remain in `archive/` and `history/`.
 Private configurations, runtime logs and generated binaries stay local.
 
-## Contributing and authorized use
+## Limitations
 
-Follow [AGENTS.md](AGENTS.md): keep source and outputs in their designated
-directories, use focused conventional commits, and validate affected behavior.
+Real-environment ranking accuracy and performance remain under research and are not qualified. Historical finite-domain synthetic results do not establish external validity. A score, confidence label, recommendation, or value match does not establish semantic correctness or permission to act on a target.
 
-This non-profit project is for learning and research in explicitly authorized,
-operator-owned environments. Controlled tests and a score do not establish
-accuracy in an arbitrary application.
+The CT and C++ ID1 packages are experimental previews. Their controlled-target and regression checks do not qualify ranking effectiveness in an arbitrary application. Historical CE MVP and qualification experiments are separate from the standalone CT entry included here.
 
-Licensed under the [GNU General Public License v3.0](LICENSE).
+## Authorized use
+
+This non-profit project is for learning and research in explicitly authorized, operator-owned environments. Unauthorized or unethical use is prohibited. Configuration and tests do not confer permission to access a third-party application or game.
+
+Licensed under the GNU General Public License v3.0.
