@@ -88,9 +88,9 @@ Private configurations, runtime logs and generated binaries stay local.
 
 ## Limitations
 
-Real-environment ranking accuracy and performance remain under research and are not qualified. Historical finite-domain synthetic results do not establish external validity. A score, confidence label, recommendation, or value match does not establish semantic correctness or permission to act on a target.
+Historical finite-domain synthetic results do not establish external validity. A score, confidence label, recommendation, or value match does not establish semantic correctness or permission to act on a target.
 
-The CT and C++ ID1 packages are experimental previews. Their controlled-target and regression checks do not qualify ranking effectiveness in an arbitrary application. Historical CE MVP and qualification experiments are separate from the standalone CT entry included here.
+The CT and C++ ID1 packages are experimental products. Their controlled-target and regression checks do not qualify ranking effectiveness in an arbitrary application. Historical CE MVP and qualification experiments are separate from the standalone CT entry included here.
 
 ## Authorized use
 
