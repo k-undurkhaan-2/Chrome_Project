@@ -2,7 +2,8 @@
 param(
     [string]$CerPath = 'D:\Projects\cheat-engine-in-rust\target\dist\cer\cer.exe',
     [string]$SdkDirectory,
-    [string]$OutputDirectory
+    [string]$OutputDirectory,
+    [switch]$Module2
 )
 
 $ErrorActionPreference = 'Stop'
@@ -24,12 +25,14 @@ if ((Get-Content -LiteralPath $sdkHeader -Raw) -notmatch 'inline\s+std::string\s
 $cerVersion = (& $cerExecutable --version | Out-String).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Cannot read CER version.' }
 if (-not $OutputDirectory) {
-    $OutputDirectory = Join-Path $repository ('reports/{0}/cer-pool-dll' -f (Get-Date -Format 'yyyy-MM-dd'))
+    $buildFolder = if ($Module2) { 'cer-module2-pool-dll' } else { 'cer-pool-dll' }
+    $OutputDirectory = Join-Path $repository ('reports/{0}/{1}' -f (Get-Date -Format 'yyyy-MM-dd'), $buildFolder)
 }
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 $destination = (Resolve-Path -LiteralPath $OutputDirectory).Path
-$source = Join-Path $PSScriptRoot 'cer_pool_snapshot.cpp'
-$dll = Join-Path $destination 'cer_pool_snapshot.dll'
+$stem = if ($Module2) { 'cer_module2_pool_snapshot' } else { 'cer_pool_snapshot' }
+$source = Join-Path $PSScriptRoot ($stem + '.cpp')
+$dll = Join-Path $destination ($stem + '.dll')
 
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
 $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -72,7 +75,7 @@ try {
     try {
         & $compiler /nologo /LD /std:c++17 /EHsc /W4 /WX /O2 /MT /utf-8 `
             ('/I{0}' -f (Split-Path -Parent $sdkHeader)) $source `
-            /Focer_pool_snapshot.obj /Fecer_pool_snapshot.dll /link /INCREMENTAL:NO /MACHINE:X64 | Out-Host
+            ('/Fo{0}.obj' -f $stem) ('/Fe{0}.dll' -f $stem) /link /INCREMENTAL:NO /MACHINE:X64 | Out-Host
         if ($LASTEXITCODE -ne 0) { throw "Capture DLL build failed: $LASTEXITCODE" }
     } finally { Pop-Location }
 } finally {
@@ -99,6 +102,10 @@ $manifest = [ordered]@{
     source_sha256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
     dependencies = @(
         [ordered]@{
+            path = Join-Path $PSScriptRoot 'cer_pool_snapshot_core.hpp'
+            sha256 = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'cer_pool_snapshot_core.hpp') -Algorithm SHA256).Hash
+        }
+        [ordered]@{
             path = Join-Path $PSScriptRoot 'vendor/nlohmann/json.hpp'
             version = 'nlohmann/json v3.12.0'
             sha256 = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'vendor/nlohmann/json.hpp') -Algorithm SHA256).Hash
@@ -111,9 +118,31 @@ $manifest = [ordered]@{
     cer_sha256 = (Get-FileHash -LiteralPath $cerExecutable -Algorithm SHA256).Hash
     compiler = $compiler
 }
+$packageFiles = @($dll, $license)
+if ($Module2) {
+    $manifest.module = 'module2'
+    $manifest.value_type = 'u32'
+    $manifest.value = 3
+    $manifest.execution_mode = 'isolated'
+    $assets = @(
+        @{ Source = Join-Path $PSScriptRoot 'Invoke-CerModule2PoolSnapshot.ps1'; Name = 'Invoke-CerModule2PoolSnapshot.ps1' }
+        @{ Source = Join-Path $PSScriptRoot 'module2_pool_config.example.json'; Name = 'module2_pool_config.example.json' }
+        @{ Source = Join-Path $PSScriptRoot 'module2_pool_analysis.py'; Name = 'module2_pool_analysis.py' }
+        @{ Source = Join-Path $repository 'docs/cer_module2_pool_snapshot.md'; Name = 'README.md' }
+        @{ Source = Join-Path $repository 'LICENSE'; Name = 'LICENSE' }
+    )
+    $manifest.package_files = @()
+    foreach ($asset in $assets) {
+        $path = Join-Path $destination $asset.Name
+        Copy-Item -LiteralPath $asset.Source -Destination $path -Force
+        $packageFiles += $path
+        $manifest.package_files += [ordered]@{ name = $asset.Name; sha256 = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash }
+    }
+}
 $manifestPath = Join-Path $destination 'build.json'
 [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 4) + "`n", [Text.UTF8Encoding]::new($false))
-$package = Join-Path $destination 'cer_pool_snapshot.zip'
-Compress-Archive -LiteralPath $dll, $manifestPath, $license -DestinationPath $package -Force
+$package = Join-Path $destination ($stem + '.zip')
+$packageFiles += $manifestPath
+Compress-Archive -LiteralPath $packageFiles -DestinationPath $package -Force
 Write-Host "Built CER V3 x64 DLL with native region metadata: $dll"
 [PSCustomObject]@{ DllPath = $dll; BuildManifest = $manifestPath; PackagePath = $package }

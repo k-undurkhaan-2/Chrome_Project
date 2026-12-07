@@ -1,0 +1,12 @@
+{
+  "schema": "cer-module2-pool-config/v1",
+  "target_pid": 0,
+  "value_type": "u32",
+  "value": 3,
+  "before": 256,
+  "after": 256,
+  "alignment": 1,
+  "start": "0x0000000000000000",
+  "end": "0xFFFFFFFFFFFFFFFF",
+  "timeout_minutes": 120
+}

@@ -15,6 +15,9 @@ C++/CER implementations for selecting and maintaining a Float32 value.
   algorithm in a standalone Cheat Table with embedded runtime modules.
 - [Initial-pool and candidate-window capture](docs/cer_initial_pool_snapshot.md)
   through a CER source script or precompiled DLL, with optional annotation.
+- [Module2 integer pool capture and analysis](docs/cer_module2_pool_snapshot.md):
+  full-pool u32=3 capture in an isolated CER host, optional truth annotation,
+  and offline neighborhood/region statistics.
 - Candidate scoring, ranking, confidence, and recommendations through the
   [collector](src/mvp0_foundlist_collector.lua) and
   [report modules](src/mvp0_candidate_report.lua).
