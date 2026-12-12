@@ -1,0 +1,59 @@
+{
+  "annotation": "annotation.json",
+  "capture_complete": false,
+  "captured_candidates": 14612,
+  "collector_mode": "quick",
+  "complete": false,
+  "discovery_complete": true,
+  "eligible_for_complete_pool_evaluation": true,
+  "initial_candidates": 14612,
+  "initial_pool_sha256": "9f23444662aafe349c2bb51739755784c74b9cc066fd7c8ef15b88ea08c84d70",
+  "operation": "operation.json",
+  "pool_encoding": "little-endian u64 addresses, no header",
+  "pool_file": "initial-pool.bin",
+  "region_metadata": {
+    "bounds": "[base,base+size)",
+    "completeness": "stats.region_metadata_complete",
+    "frame": 0,
+    "query": "region_query",
+    "raw_fields": [
+      "state",
+      "protect",
+      "type",
+      "allocation_base",
+      "allocation_protect"
+    ],
+    "source": "snapshot-frame",
+    "validity": "win32.valid_fields"
+  },
+  "region_metadata_complete": true,
+  "required_snapshot_version": 3,
+  "scan_request": {
+    "after": 256,
+    "alignment": 1,
+    "before": 256,
+    "end": "0xFFFFFFFFFFFFFFFF",
+    "epsilon": 0,
+    "mode": "exact",
+    "start": "0x0000000000000000",
+    "value": "100",
+    "value_type": "f32"
+  },
+  "schema": "cer-initial-pool/v3",
+  "snapshot": "windows.cersnap",
+  "status": "CAPTURED",
+  "validation": {
+    "pool_selection_consistent": true,
+    "process_identity_matched": true,
+    "snapshot_verified": true
+  },
+  "value_observations": {
+    "affects_completeness": false,
+    "changed": 124,
+    "file": "value-observations.jsonl",
+    "sha256": "d9ba71270a251d5f5c1629e546cc4e8005900715e1fb71d4b803370f7b70c410",
+    "unchanged": 14487,
+    "unknown": 1
+  },
+  "value_width": 4
+}

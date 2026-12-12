@@ -1,0 +1,1380 @@
+{
+  "chunk_size": 1048576,
+  "files": [
+    {
+      "bytes": 246725,
+      "name": "blocks.jsonl",
+      "sha256": "b1dbd16314a8e01ea76a1ba2aa986b05c28751916d25473d6a69dc2fed3ae291"
+    },
+    {
+      "bytes": 1821801,
+      "name": "data.bin",
+      "sha256": "fddbed43e3df383945520a8e4b827a1ee0c5776984478c8b9ceab353060030dc"
+    },
+    {
+      "bytes": 158772,
+      "name": "discovery.bin",
+      "sha256": "0f512222ffc5a3cf1427081ed5980bdf9fda833eabd311f6f56a6cca9e31b757"
+    },
+    {
+      "bytes": 288261,
+      "name": "scan-blocks.jsonl",
+      "sha256": "61f5389070f756b9f1c29c3585afc7451867983b81d626680d176e3547f5806f"
+    },
+    {
+      "bytes": 635088,
+      "name": "selection.bin",
+      "sha256": "8dd41a9e4939eb30003b5172dcb058bf751ca3cc06d9c79ae9517819225e22ad"
+    },
+    {
+      "bytes": 0,
+      "name": "sources.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 228471,
+      "name": "valid.bin",
+      "sha256": "1aca2c1785e6c8bd9916aac891e665c841ba8f8a0b5f0f098ff636854236a52a"
+    }
+  ],
+  "finished_us": 3899530,
+  "index": 0,
+  "interval_ms": 0,
+  "memory_budget": 268435456,
+  "mode": "candidate-windows",
+  "modules": [
+    {
+      "base": "0x00007FF624350000",
+      "name": "chrome.exe",
+      "size": 4423680
+    },
+    {
+      "base": "0x00007FFC4A4F0000",
+      "name": "ntdll.dll",
+      "size": 2195456
+    },
+    {
+      "base": "0x00007FFC48210000",
+      "name": "KERNEL32.DLL",
+      "size": 802816
+    },
+    {
+      "base": "0x00007FFC47680000",
+      "name": "KERNELBASE.dll",
+      "size": 4009984
+    },
+    {
+      "base": "0x00007FFBBDC70000",
+      "name": "chrome_elf.dll",
+      "size": 3121152
+    },
+    {
+      "base": "0x00007FFC44360000",
+      "name": "VERSION.dll",
+      "size": 40960
+    },
+    {
+      "base": "0x00007FFC48BE0000",
+      "name": "msvcrt.dll",
+      "size": 684032
+    },
+    {
+      "base": "0x00007FFC47F80000",
+      "name": "bcryptprimitives.dll",
+      "size": 503808
+    },
+    {
+      "base": "0x00007FFC48870000",
+      "name": "ADVAPI32.dll",
+      "size": 724992
+    },
+    {
+      "base": "0x00007FFC49400000",
+      "name": "sechost.dll",
+      "size": 688128
+    },
+    {
+      "base": "0x00007FFC48160000",
+      "name": "bcrypt.dll",
+      "size": 163840
+    },
+    {
+      "base": "0x00007FFC48D00000",
+      "name": "RPCRT4.dll",
+      "size": 1146880
+    },
+    {
+      "base": "0x00007FFB59C00000",
+      "name": "chrome.dll",
+      "size": 318504960
+    },
+    {
+      "base": "0x00007FFC494F0000",
+      "name": "WS2_32.dll",
+      "size": 462848
+    },
+    {
+      "base": "0x00007FFC47E10000",
+      "name": "CRYPT32.dll",
+      "size": 1474560
+    },
+    {
+      "base": "0x00007FFC47BB0000",
+      "name": "ucrtbase.dll",
+      "size": 1118208
+    },
+    {
+      "base": "0x00007FFC3DDC0000",
+      "name": "WINMM.dll",
+      "size": 212992
+    },
+    {
+      "base": "0x00007FFC426B0000",
+      "name": "DWrite.dll",
+      "size": 2588672
+    },
+    {
+      "base": "0x00007FFC47360000",
+      "name": "DPAPI.DLL",
+      "size": 40960
+    },
+    {
+      "base": "0x00007FFC49060000",
+      "name": "combase.dll",
+      "size": 3739648
+    }
+  ],
+  "overrun_us": 0,
+  "region_query": {
+    "errors": [],
+    "finished_us": 3519336,
+    "started_us": 3494950
+  },
+  "regions": [
+    {
+      "base": "0x000000FE4C1EB000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 86016,
+      "win32": {
+        "allocation_base": "0x000000FE4BA00000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D15500000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Mapped",
+      "readable": true,
+      "size": 1572864,
+      "win32": {
+        "allocation_base": "0x0000020D15500000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 262144,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D15700000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D15700000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D15740000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D15740000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D15760000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D15760000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D15780000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D15780000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D157A0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D157A0000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D157C0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D157C0000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D157E0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D157E0000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D15800000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D15800000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D15820000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D15820000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020D61780000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 65536,
+      "win32": {
+        "allocation_base": "0x0000020D61780000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020DA6040000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Mapped",
+      "readable": true,
+      "size": 1048576,
+      "win32": {
+        "allocation_base": "0x0000020DA6040000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 262144,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020DA61E0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Mapped",
+      "readable": true,
+      "size": 253952,
+      "win32": {
+        "allocation_base": "0x0000020DA61E0000",
+        "allocation_protect": 2,
+        "protect": 2,
+        "state": 4096,
+        "type": 262144,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x0000020DA62D0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Mapped",
+      "readable": true,
+      "size": 253952,
+      "win32": {
+        "allocation_base": "0x0000020DA62D0000",
+        "allocation_protect": 2,
+        "protect": 2,
+        "state": 4096,
+        "type": 262144,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x0000020DA7449000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 184320,
+      "win32": {
+        "allocation_base": "0x0000020DA7420000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x0000020DA8220000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Mapped",
+      "readable": true,
+      "size": 8388608,
+      "win32": {
+        "allocation_base": "0x0000020DA8220000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 262144,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000002EF01000000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 43515904,
+      "win32": {
+        "allocation_base": "0x000002EF00000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000002F3EAA04000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 30371840,
+      "win32": {
+        "allocation_base": "0x000002F000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000002F3FC404000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 61841408,
+      "win32": {
+        "allocation_base": "0x000002F000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000002F600000000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 268435456,
+      "win32": {
+        "allocation_base": "0x000002F600000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00002E7C02000000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 24117248,
+      "win32": {
+        "allocation_base": "0x00002E7C00000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98E478000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 12288,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98E486000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 16384,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98E999000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 36864,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98EB8A000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 155648,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98EC8E000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 221184,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98ECC5000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 139264,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98ECF0000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 172032,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F02D000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 94208,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F109000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 40960,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F21A000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 20480,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F275000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 45056,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F284000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 98304,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F367000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 73728,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F450000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 512000,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F629000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 102400,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F675000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 229376,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F7D3000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 282624,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F819000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 86016,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F835000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 1679360,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98F9D0000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 495616,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98FA5D000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 1167360,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98FB84000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 217088,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98FBBA000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 98304,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98FBF9000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 208896,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98FC2F000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 958464,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98FD1A000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 352256,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00004DE98FD8D000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Private",
+      "readable": true,
+      "size": 1159168,
+      "win32": {
+        "allocation_base": "0x00004DE98DD90000",
+        "allocation_protect": 1,
+        "protect": 64,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000051D101100000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 1048576,
+      "win32": {
+        "allocation_base": "0x000051D100000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B400498000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 184320,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B4006B8000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 1056768,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B401604000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 126976,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B401788000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 61440,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B401A04000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 425984,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B401E14000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 335872,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B401F3C000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 61440,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B402C38000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 81920,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B4141A0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 225280,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B4141D8000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 61440,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B4158DC000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 49152,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B7FAA04000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 30371840,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000067B7FFC04000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 2686976,
+      "win32": {
+        "allocation_base": "0x000067B000000000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x00007FFB59C01000",
+      "copy_on_write": false,
+      "executable": true,
+      "kind": "Image",
+      "readable": true,
+      "size": 269467648,
+      "win32": {
+        "allocation_base": "0x00007FFB59C00000",
+        "allocation_protect": 128,
+        "protect": 32,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFB69CFD000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 35229696,
+      "win32": {
+        "allocation_base": "0x00007FFB59C00000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFC42844000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 679936,
+      "win32": {
+        "allocation_base": "0x00007FFC426B0000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFC47363000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 8192,
+      "win32": {
+        "allocation_base": "0x00007FFC47360000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFC47836000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 1875968,
+      "win32": {
+        "allocation_base": "0x00007FFC47680000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFC47FDD000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 98304,
+      "win32": {
+        "allocation_base": "0x00007FFC47F80000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    }
+  ],
+  "sampling": "fixed",
+  "scan": {
+    "creation_time": 1,
+    "finished_us": 3050347,
+    "first": true,
+    "options": {
+      "alignment": 1,
+      "chunk_size": 1048576,
+      "end": "0xFFFFFFFFFFFFFFFF",
+      "executable": null,
+      "kind": null,
+      "memory_budget": 268435456,
+      "module": null,
+      "snapshot_root": ".",
+      "start": "0x0000000000000000",
+      "workers": 4,
+      "writable": null
+    },
+    "pid": 4,
+    "pointer_width": 8,
+    "query": {
+      "epsilon": 0.0,
+      "mode": "exact",
+      "upper": null,
+      "value": "100"
+    },
+    "started_us": 149884,
+    "value_type": "f32",
+    "width": 4
+  },
+  "scheduled_us": 3381274,
+  "skipped": [],
+  "source_sha256": null,
+  "started_us": 3381614,
+  "stats": {
+    "capture_complete": true,
+    "discovery_complete": false,
+    "discovery_seconds": 0.1113392,
+    "file_bytes": 3379118,
+    "matching_records": 0,
+    "publish_seconds": 0.2261965,
+    "read_attempt_bytes": 1821801,
+    "read_transferred_bytes": 1821801,
+    "readable_bytes": 1821801,
+    "records": 13231,
+    "region_metadata_complete": true,
+    "requested_bytes": 1821801,
+    "sample_seconds": 0.1784945,
+    "valid_records": 13231
+  },
+  "version": 3,
+  "workers": 4
+}

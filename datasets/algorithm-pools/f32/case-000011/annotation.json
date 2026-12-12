@@ -1,0 +1,14 @@
+{
+  "candidate_key": "address:0000027D06F39220:08",
+  "frame": 0,
+  "ground_truth_address": "0x0000027D06F39220",
+  "in_initial_pool": true,
+  "label": "positive",
+  "other_candidates": "unlabeled",
+  "recall_status": "in_pool",
+  "schema": "cer-ground-truth/v2",
+  "snapshot": "windows.cersnap",
+  "source": "operator",
+  "status": "labeled",
+  "value_type": "f32"
+}

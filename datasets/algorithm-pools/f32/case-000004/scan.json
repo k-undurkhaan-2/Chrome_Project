@@ -1,0 +1,51 @@
+{
+  "discovery_complete": false,
+  "initial_candidates": 13231,
+  "native": {
+    "handle": 1,
+    "metadata": {
+      "creation_time": 1,
+      "finished_us": 3050347,
+      "first": true,
+      "options": {
+        "alignment": 1,
+        "chunk_size": 1048576,
+        "end": "0xFFFFFFFFFFFFFFFF",
+        "executable": null,
+        "kind": null,
+        "memory_budget": 268435456,
+        "module": null,
+        "snapshot_root": ".",
+        "start": "0x0000000000000000",
+        "workers": 4,
+        "writable": null
+      },
+      "pid": 4,
+      "pointer_width": 8,
+      "query": {
+        "epsilon": 0.0,
+        "mode": "exact",
+        "upper": null,
+        "value": "100"
+      },
+      "started_us": 149884,
+      "value_type": "f32",
+      "width": 4
+    },
+    "stats": {
+      "complete": false,
+      "elapsed_seconds": 2.8983228,
+      "matches": 13231,
+      "peak_snapshot_bytes": 158772,
+      "scanned_bytes": 1098231808,
+      "snapshot_bytes": 158772,
+      "unreadable_bytes": 344064,
+      "worker_timings": {
+        "match_seconds": 6.4513668,
+        "read_seconds": 4.359140499999991,
+        "snapshot_seconds": 0.27263730000000064
+      }
+    }
+  },
+  "status_code": 6
+}

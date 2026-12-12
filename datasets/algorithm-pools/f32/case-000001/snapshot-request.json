@@ -1,0 +1,11 @@
+{
+  "after": 256,
+  "before": 256,
+  "frames": 1,
+  "mode": "candidate-windows",
+  "output": "windows.cersnap",
+  "sampling": "fixed",
+  "source": {
+    "kind": "current-scan"
+  }
+}

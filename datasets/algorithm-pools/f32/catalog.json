@@ -1,0 +1,317 @@
+{
+  "case_order": "Anonymous sequence; no ordering or session independence is promised.",
+  "cases": [
+    {
+      "archive": "case-000001/archive.json",
+      "archive_sha256": "36bfa28501a9671c9aa03132c73968d16fa4b9c94ece68c385a8cf69cfee6abf",
+      "candidates": 27032,
+      "capture_complete": false,
+      "case_id": "case-000001",
+      "complete": false,
+      "discovery_complete": true,
+      "observation_fingerprint": "9f6beaac8d6b120f3054021a86c41b9a84fa424c2c582cf4dbd118ca9c2677f1",
+      "positive_labels": 1,
+      "readable_bytes": 226085,
+      "region_metadata_complete": true,
+      "requested_bytes": 226852,
+      "value_observations": {
+        "unchanged": 27032
+      }
+    },
+    {
+      "archive": "case-000002/archive.json",
+      "archive_sha256": "8a37954d3839b4533d1dca5ffc1b620cedcee9f15f7fceefb6936d3fd6220310",
+      "candidates": 11166,
+      "capture_complete": false,
+      "case_id": "case-000002",
+      "complete": false,
+      "discovery_complete": false,
+      "observation_fingerprint": "6b7a2107284732d93239b4476edfa4c002edcbea989fb0e2c32df1f946760f0b",
+      "positive_labels": 1,
+      "readable_bytes": 1367263,
+      "region_metadata_complete": true,
+      "requested_bytes": 1368343,
+      "value_observations": {
+        "changed": 1683,
+        "unchanged": 9479,
+        "unknown": 4
+      }
+    },
+    {
+      "archive": "case-000003/archive.json",
+      "archive_sha256": "5923a27fc35004d7bdb781d503881ae256102249e9d76e776a84806930ed7b68",
+      "candidates": 9226,
+      "capture_complete": false,
+      "case_id": "case-000003",
+      "complete": false,
+      "discovery_complete": false,
+      "observation_fingerprint": "ba8c371ac9a5cd5303c3b8922a8d72586ed1ab91e01c44e78abf229e34a2f4e4",
+      "positive_labels": 1,
+      "readable_bytes": 1353695,
+      "region_metadata_complete": true,
+      "requested_bytes": 1354264,
+      "value_observations": {
+        "changed": 652,
+        "unchanged": 8573,
+        "unknown": 1
+      }
+    },
+    {
+      "archive": "case-000004/archive.json",
+      "archive_sha256": "954ea2c78fd0a6613657daf9f6cd38588764287c9c49e16132bf6c4161d48cfa",
+      "candidates": 13231,
+      "capture_complete": true,
+      "case_id": "case-000004",
+      "complete": false,
+      "discovery_complete": false,
+      "observation_fingerprint": "97636482afc3f33ed4e997a8841810fd7cc51fa1375cc664ee32764002d0b380",
+      "positive_labels": 1,
+      "readable_bytes": 1821801,
+      "region_metadata_complete": true,
+      "requested_bytes": 1821801,
+      "value_observations": {
+        "changed": 104,
+        "unchanged": 13127
+      }
+    },
+    {
+      "archive": "case-000005/archive.json",
+      "archive_sha256": "77fe67270fac521eb13a86c82bffb2cd0cbbcee1bb3a68e6a23f033b11594bee",
+      "candidates": 13974,
+      "capture_complete": false,
+      "case_id": "case-000005",
+      "complete": false,
+      "discovery_complete": false,
+      "observation_fingerprint": "c33e7f1732c6483c4c94f4c02bdabfacac456f7fd85a6670a4a41b81aeb3a6ac",
+      "positive_labels": 1,
+      "readable_bytes": 1963401,
+      "region_metadata_complete": true,
+      "requested_bytes": 1963435,
+      "value_observations": {
+        "changed": 228,
+        "unchanged": 13746
+      }
+    },
+    {
+      "archive": "case-000006/archive.json",
+      "archive_sha256": "bf82b0a83c7b5362ef7f96322365de0f3b6b1eb23cdb5e9c204c797be313344b",
+      "candidates": 14612,
+      "capture_complete": false,
+      "case_id": "case-000006",
+      "complete": false,
+      "discovery_complete": true,
+      "observation_fingerprint": "ca929c4961b7ba25dca52aa3f6ff24053177061d2095facfc2b4c183fcc798be",
+      "positive_labels": 1,
+      "readable_bytes": 2012545,
+      "region_metadata_complete": true,
+      "requested_bytes": 2013095,
+      "value_observations": {
+        "changed": 124,
+        "unchanged": 14487,
+        "unknown": 1
+      }
+    },
+    {
+      "archive": "case-000007/archive.json",
+      "archive_sha256": "fe4dfc0ff3210ff7792e2fa90607de5aaa1a13aaeb9c98c06b8f080a4da8bbc6",
+      "candidates": 14109,
+      "capture_complete": false,
+      "case_id": "case-000007",
+      "complete": false,
+      "discovery_complete": true,
+      "observation_fingerprint": "7f4f1cb2a15012cb50f1c74274c820a027420af5c04848c6ff3604341b13a8ae",
+      "positive_labels": 1,
+      "readable_bytes": 2051797,
+      "region_metadata_complete": true,
+      "requested_bytes": 2051831,
+      "value_observations": {
+        "changed": 111,
+        "unchanged": 13998
+      }
+    },
+    {
+      "archive": "case-000008/archive.json",
+      "archive_sha256": "7cebd67eded13e3b0e48ab76ef0c727b7de5c74abaa1e6c98df9e20495b4c3ff",
+      "candidates": 8670,
+      "capture_complete": false,
+      "case_id": "case-000008",
+      "complete": false,
+      "discovery_complete": true,
+      "observation_fingerprint": "495b447c6c180704347edb0ff6c9d4cba58d18fc367234e0d964de319d18cfd8",
+      "positive_labels": 1,
+      "readable_bytes": 1349617,
+      "region_metadata_complete": true,
+      "requested_bytes": 1349750,
+      "value_observations": {
+        "changed": 848,
+        "unchanged": 7822
+      }
+    },
+    {
+      "archive": "case-000009/archive.json",
+      "archive_sha256": "91d1e15d5e6824362b20cc0d4462ce539047fd8eef4b2bb20c88f754acf22695",
+      "candidates": 9769,
+      "capture_complete": false,
+      "case_id": "case-000009",
+      "complete": false,
+      "discovery_complete": true,
+      "observation_fingerprint": "52d0c53dd054253548814ecba4fd80aaa84e3d501277a92564eb8f9e78bb782c",
+      "positive_labels": 1,
+      "readable_bytes": 1484161,
+      "region_metadata_complete": true,
+      "requested_bytes": 1485374,
+      "value_observations": {
+        "changed": 1207,
+        "unchanged": 8558,
+        "unknown": 4
+      }
+    },
+    {
+      "archive": "case-000010/archive.json",
+      "archive_sha256": "d04ea857666698a1c25682c151accad38632ed798ec87b91bd5164c2d1a7d746",
+      "candidates": 16196,
+      "capture_complete": false,
+      "case_id": "case-000010",
+      "complete": false,
+      "discovery_complete": true,
+      "observation_fingerprint": "e56ccaae7c707f3861fa38fa485d78e4f6c0ff49c1c2c2404c8d8fb454c99ff6",
+      "positive_labels": 1,
+      "readable_bytes": 2065297,
+      "region_metadata_complete": true,
+      "requested_bytes": 2065541,
+      "value_observations": {
+        "changed": 170,
+        "unchanged": 16026
+      }
+    },
+    {
+      "archive": "case-000011/archive.json",
+      "archive_sha256": "498a6dbfa47573165d58d0ae116931d932e99a32e55e28cd82f0a438b3aeed2d",
+      "candidates": 15242,
+      "capture_complete": true,
+      "case_id": "case-000011",
+      "complete": false,
+      "discovery_complete": false,
+      "observation_fingerprint": "12b017ab429b60bb3c44f8af8b3ed729dad7aafcdf73e453f1aedca613badc4b",
+      "positive_labels": 1,
+      "readable_bytes": 2067617,
+      "region_metadata_complete": true,
+      "requested_bytes": 2067617,
+      "value_observations": {
+        "changed": 217,
+        "unchanged": 15025
+      }
+    },
+    {
+      "archive": "case-000012/archive.json",
+      "archive_sha256": "ce42a6e0ef72a2d798b8f2d886bf0f5cb83e6128b9817ebf04214156fafc8e58",
+      "candidates": 21464,
+      "capture_complete": true,
+      "case_id": "case-000012",
+      "complete": false,
+      "discovery_complete": false,
+      "observation_fingerprint": "48c984f0845396aadc1cf211a7d9a681cb4a4c7c0d3624a101258f185b3b92f5",
+      "positive_labels": 1,
+      "readable_bytes": 2509241,
+      "region_metadata_complete": true,
+      "requested_bytes": 2509241,
+      "value_observations": {
+        "changed": 1956,
+        "unchanged": 19508
+      }
+    },
+    {
+      "archive": "case-000013/archive.json",
+      "archive_sha256": "bf712a6855e3b4e937b8d663e648ee5ba2b01d8da3a2159a55be224cc48a6cb1",
+      "candidates": 9502,
+      "capture_complete": false,
+      "case_id": "case-000013",
+      "complete": false,
+      "discovery_complete": true,
+      "observation_fingerprint": "7817ea7c1852beb6fc354c99c1a1e36cb0a0f580b9be4ae68cd36ef4f87f0fd1",
+      "positive_labels": 1,
+      "readable_bytes": 1403546,
+      "region_metadata_complete": true,
+      "requested_bytes": 1407807,
+      "value_observations": {
+        "changed": 892,
+        "unchanged": 8602,
+        "unknown": 8
+      }
+    },
+    {
+      "archive": "case-000014/archive.json",
+      "archive_sha256": "61d8aa66364b646157ae3efe4f817929ecfdc392f9a6352f4ad6135fc0bd63ef",
+      "candidates": 8986,
+      "capture_complete": true,
+      "case_id": "case-000014",
+      "complete": false,
+      "discovery_complete": false,
+      "observation_fingerprint": "57189e40621487b6c23f52e6e150efab642d493894b3334269e5b82f71e479a1",
+      "positive_labels": 1,
+      "readable_bytes": 1427320,
+      "region_metadata_complete": true,
+      "requested_bytes": 1427320,
+      "value_observations": {
+        "changed": 714,
+        "unchanged": 8272
+      }
+    },
+    {
+      "archive": "case-000015/archive.json",
+      "archive_sha256": "83fab8623597daa99abae26bf710b90eabc9eefd8b786e0ffc441c71691bf405",
+      "candidates": 9522,
+      "capture_complete": true,
+      "case_id": "case-000015",
+      "complete": true,
+      "discovery_complete": true,
+      "observation_fingerprint": "62804c4b335c6c9db0611299f5d71a08d64f7583583e4c512e69fd362e920cd2",
+      "positive_labels": 1,
+      "readable_bytes": 1535782,
+      "region_metadata_complete": true,
+      "requested_bytes": 1535782,
+      "value_observations": {
+        "changed": 260,
+        "unchanged": 9262
+      }
+    },
+    {
+      "archive": "case-000016/archive.json",
+      "archive_sha256": "90aa10a722655c638dd37d4520e688403c3af40a2712517bcc01dc4a7fa1f6ac",
+      "candidates": 11376,
+      "capture_complete": true,
+      "case_id": "case-000016",
+      "complete": false,
+      "discovery_complete": false,
+      "observation_fingerprint": "d9e7c8655b9d29db11ec4ce9109611956167ba6e52962b2f7aa52d22e597709c",
+      "positive_labels": 1,
+      "readable_bytes": 1760968,
+      "region_metadata_complete": true,
+      "requested_bytes": 1760968,
+      "value_observations": {
+        "changed": 168,
+        "unchanged": 11208
+      }
+    }
+  ],
+  "deduplication": "Equal candidate addresses, selection, discovery values, captured bytes, validity, window/scan mappings, modules, regions, labels, query, completeness, and observations; point timestamps excluded.",
+  "purpose": "archival",
+  "schema": "algorithm-pool-catalog/v1",
+  "selection": {
+    "annotated_v3_considered": 23,
+    "excluded_duplicate_content": 1,
+    "held_for_payload_review": 6,
+    "inventory_captures": 31,
+    "published_cases": 16
+  },
+  "series": "f32",
+  "totals": {
+    "candidates": 214077,
+    "capture_complete_cases": 6,
+    "complete_cases": 1,
+    "discovery_complete_cases": 8,
+    "discovery_incomplete_cases": 8,
+    "positive_labels": 16,
+    "region_metadata_complete_cases": 16
+  }
+}

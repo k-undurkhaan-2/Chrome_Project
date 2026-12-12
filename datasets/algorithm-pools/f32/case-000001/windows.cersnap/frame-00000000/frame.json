@@ -1,0 +1,445 @@
+{
+  "chunk_size": 1048576,
+  "files": [
+    {
+      "bytes": 2408,
+      "name": "blocks.jsonl",
+      "sha256": "360ef835fb1277b64e76d7d9a1b0223792be3d6af4ddc87f50196ed73d8e8013"
+    },
+    {
+      "bytes": 226852,
+      "name": "data.bin",
+      "sha256": "149053ef9f952666393aed09e5a2f6724d402055f4c250b195be2491599997e7"
+    },
+    {
+      "bytes": 324384,
+      "name": "discovery.bin",
+      "sha256": "43a8838277fef7dfab88933079a7b96edcffcb717746d02d3c6b8fa4246ee35c"
+    },
+    {
+      "bytes": 9812,
+      "name": "scan-blocks.jsonl",
+      "sha256": "048e5b2abfaeac50af8dce92637de902ce4460e21fe68d1479694add9bcf020c"
+    },
+    {
+      "bytes": 1297536,
+      "name": "selection.bin",
+      "sha256": "25c3c4b0eba9f72ae23ce0dc94a4daabe598eda073db08c9091d6a71f33186a7"
+    },
+    {
+      "bytes": 0,
+      "name": "sources.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28366,
+      "name": "valid.bin",
+      "sha256": "a0ba50e206febec7a7075e8cf935bc25b9d235fdad46976cd6d8bb31679fc345"
+    }
+  ],
+  "finished_us": 1259216,
+  "index": 0,
+  "interval_ms": 0,
+  "memory_budget": 268435456,
+  "mode": "candidate-windows",
+  "modules": [
+    {
+      "base": "0x00007FF7537D0000",
+      "name": "python.exe",
+      "size": 106496
+    },
+    {
+      "base": "0x00007FFC4A4F0000",
+      "name": "ntdll.dll",
+      "size": 2195456
+    },
+    {
+      "base": "0x00007FFC48210000",
+      "name": "KERNEL32.DLL",
+      "size": 802816
+    },
+    {
+      "base": "0x00007FFC47680000",
+      "name": "KERNELBASE.dll",
+      "size": 4009984
+    },
+    {
+      "base": "0x00007FFC47BB0000",
+      "name": "ucrtbase.dll",
+      "size": 1118208
+    },
+    {
+      "base": "0x00007FFB7BD20000",
+      "name": "python314.dll",
+      "size": 7262208
+    },
+    {
+      "base": "0x00007FFC033B0000",
+      "name": "VCRUNTIME140.dll",
+      "size": 122880
+    },
+    {
+      "base": "0x00007FFC494F0000",
+      "name": "WS2_32.dll",
+      "size": 462848
+    },
+    {
+      "base": "0x00007FFC48D00000",
+      "name": "RPCRT4.dll",
+      "size": 1146880
+    },
+    {
+      "base": "0x00007FFC48160000",
+      "name": "bcrypt.dll",
+      "size": 163840
+    },
+    {
+      "base": "0x00007FFC44360000",
+      "name": "VERSION.dll",
+      "size": 40960
+    },
+    {
+      "base": "0x00007FFC48870000",
+      "name": "ADVAPI32.dll",
+      "size": 724992
+    },
+    {
+      "base": "0x00007FFC48BE0000",
+      "name": "msvcrt.dll",
+      "size": 684032
+    },
+    {
+      "base": "0x00007FFC49400000",
+      "name": "sechost.dll",
+      "size": 688128
+    },
+    {
+      "base": "0x00007FFC47F80000",
+      "name": "bcryptprimitives.dll",
+      "size": 503808
+    },
+    {
+      "base": "0x000001D314DD0000",
+      "name": "python3.DLL",
+      "size": 65536
+    },
+    {
+      "base": "0x00007FFBFE080000",
+      "name": "_ctypes.pyd",
+      "size": 147456
+    },
+    {
+      "base": "0x00007FFC49610000",
+      "name": "ole32.dll",
+      "size": 1708032
+    },
+    {
+      "base": "0x00007FFC480C0000",
+      "name": "msvcp_win.dll",
+      "size": 630784
+    },
+    {
+      "base": "0x00007FFC49570000",
+      "name": "GDI32.dll",
+      "size": 167936
+    },
+    {
+      "base": "0x00007FFC25480000",
+      "name": "libffi-8.dll",
+      "size": 45056
+    },
+    {
+      "base": "0x00007FFC47B80000",
+      "name": "win32u.dll",
+      "size": 155648
+    },
+    {
+      "base": "0x00007FFC47A60000",
+      "name": "gdi32full.dll",
+      "size": 1159168
+    },
+    {
+      "base": "0x00007FFC48EA0000",
+      "name": "USER32.dll",
+      "size": 1777664
+    },
+    {
+      "base": "0x00007FFC49060000",
+      "name": "combase.dll",
+      "size": 3739648
+    },
+    {
+      "base": "0x00007FFC4A2D0000",
+      "name": "OLEAUT32.dll",
+      "size": 884736
+    },
+    {
+      "base": "0x00007FFC494B0000",
+      "name": "IMM32.DLL",
+      "size": 200704
+    }
+  ],
+  "overrun_us": 0,
+  "region_query": {
+    "errors": [],
+    "finished_us": 1006268,
+    "started_us": 1001330
+  },
+  "regions": [
+    {
+      "base": "0x000001D3149D0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 1044480,
+      "win32": {
+        "allocation_base": "0x000001D3149D0000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000001D314AD0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 1466368,
+      "win32": {
+        "allocation_base": "0x000001D314AD0000",
+        "allocation_protect": 4,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000001D315010000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Mapped",
+      "readable": true,
+      "size": 1576960,
+      "win32": {
+        "allocation_base": "0x000001D315010000",
+        "allocation_protect": 2,
+        "protect": 2,
+        "state": 4096,
+        "type": 262144,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x000001D3166C0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": false,
+      "size": 131072,
+      "win32": {
+        "allocation_base": "0x000001D3166C0000",
+        "allocation_protect": 1,
+        "protect": 1,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x000001D3166E0000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 131072,
+      "win32": {
+        "allocation_base": "0x000001D3166C0000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000001D316700000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": false,
+      "size": 4096,
+      "win32": {
+        "allocation_base": "0x000001D3166C0000",
+        "allocation_protect": 1,
+        "protect": 260,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000001D316740000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Private",
+      "readable": true,
+      "size": 131072,
+      "win32": {
+        "allocation_base": "0x000001D316720000",
+        "allocation_protect": 1,
+        "protect": 4,
+        "state": 4096,
+        "type": 131072,
+        "valid_fields": 31
+      },
+      "writable": true
+    },
+    {
+      "base": "0x000001D316760000",
+      "executable": false,
+      "kind": "Private",
+      "readable": false,
+      "size": 131072,
+      "win32": {
+        "allocation_base": "0x000001D316720000",
+        "allocation_protect": 1,
+        "protect": 0,
+        "state": 8192,
+        "type": 131072,
+        "valid_fields": 29
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFC47836000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 1875968,
+      "win32": {
+        "allocation_base": "0x00007FFC47680000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFC47B07000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 339968,
+      "win32": {
+        "allocation_base": "0x00007FFC47A60000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFC47B9F000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 28672,
+      "win32": {
+        "allocation_base": "0x00007FFC47B80000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    },
+    {
+      "base": "0x00007FFC47FDD000",
+      "copy_on_write": false,
+      "executable": false,
+      "kind": "Image",
+      "readable": true,
+      "size": 98304,
+      "win32": {
+        "allocation_base": "0x00007FFC47F80000",
+        "allocation_protect": 128,
+        "protect": 2,
+        "state": 4096,
+        "type": 16777216,
+        "valid_fields": 31
+      },
+      "writable": false
+    }
+  ],
+  "sampling": "fixed",
+  "scan": {
+    "creation_time": 1,
+    "finished_us": 606544,
+    "first": true,
+    "options": {
+      "alignment": 1,
+      "chunk_size": 1048576,
+      "end": "0xFFFFFFFFFFFFFFFF",
+      "executable": null,
+      "kind": null,
+      "memory_budget": 268435456,
+      "module": null,
+      "snapshot_root": ".",
+      "start": "0x0000000000000000",
+      "workers": 4,
+      "writable": null
+    },
+    "pid": 1,
+    "pointer_width": 8,
+    "query": {
+      "epsilon": 0.0,
+      "mode": "exact",
+      "upper": null,
+      "value": "100"
+    },
+    "started_us": 534779,
+    "value_type": "f32",
+    "width": 4
+  },
+  "scheduled_us": 949447,
+  "skipped": [],
+  "source_sha256": null,
+  "started_us": 949571,
+  "stats": {
+    "capture_complete": false,
+    "discovery_complete": true,
+    "discovery_seconds": 0.0474673,
+    "file_bytes": 1889358,
+    "matching_records": 0,
+    "publish_seconds": 0.141806,
+    "read_attempt_bytes": 228400,
+    "read_transferred_bytes": 226085,
+    "readable_bytes": 226085,
+    "records": 27032,
+    "region_metadata_complete": true,
+    "requested_bytes": 226852,
+    "sample_seconds": 0.1200224,
+    "valid_records": 27032
+  },
+  "version": 3,
+  "workers": 4
+}

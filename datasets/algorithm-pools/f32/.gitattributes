@@ -1,0 +1,8 @@
+# Hashes cover exact archive bytes, including JSON and JSONL line endings.
+*.bin binary
+*.json -text
+*.jsonl -text
+*.md text eol=lf
+SHA256SUMS.txt text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

@@ -1,0 +1,31 @@
+{
+  "frames": [
+    {
+      "directory": "frame-00000000",
+      "sha256": "c0818558b50bb1a352d81e77a87dfc62cfca64db037ca89fc8c0527a902d2988"
+    }
+  ],
+  "identity": {
+    "creation_time": 1,
+    "pid": 7,
+    "pointer_width": 8
+  },
+  "request": {
+    "after": 256,
+    "append": false,
+    "before": 256,
+    "chunk_size": 1048576,
+    "frames": 1,
+    "interval_ms": 0,
+    "memory_budget": 268435456,
+    "mode": "candidate-windows",
+    "output": "windows.cersnap",
+    "sampling": "fixed",
+    "source": {
+      "kind": "current-scan"
+    },
+    "workers": 4
+  },
+  "tool_version": "0.6.2",
+  "version": 3
+}

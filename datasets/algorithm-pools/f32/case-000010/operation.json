@@ -1,0 +1,8 @@
+{
+  "annotation": "annotation.json",
+  "capture": "capture.json",
+  "capture_published": true,
+  "phase": "annotation",
+  "schema": "cer-pool-operation/v1",
+  "status": "COMPLETED"
+}

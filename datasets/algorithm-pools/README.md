@@ -12,8 +12,8 @@ manage data splits, training, evaluation, and interpretation of results.
 References to collection or analysis tools describe the data's origin and format;
 they do not make those tools a required or managed training environment.
 
-No snapshots have been published in this directory yet. The layout below describes
-future archive entries; it is not a record of completed sanitization or validation.
+The [f32 archive](f32/README.md) contains the first curated series. Its catalog and
+per-case metadata record selection, sanitization, completeness, and validation.
 
 ## Location and contents
 
@@ -24,26 +24,18 @@ use anonymous identifiers without PIDs, usernames, or local paths.
 ```text
 datasets/algorithm-pools/
   README.md
-  cases/
-    f32-100/
-      case-000001/
-        archive.json
-        annotation.json
-        capture.json
-        scan.json
-        initial-pool.bin
-        value-observations.jsonl
-        windows.cersnap/
-    u32-3/
-      case-000001/
-        archive.json
-        annotation.json
-        capture.json
-        request.json
-        scan.json
-        initial-pool.bin
-        value-observations.jsonl
-        windows.cersnap/
+  f32/
+    README.md
+    catalog.json
+    SHA256SUMS.txt
+    case-000001/
+      archive.json
+      annotation.json
+      capture.json
+      scan.json
+      initial-pool.bin
+      value-observations.jsonl
+      windows.cersnap/
 ```
 
 Each entry contains the sanitized snapshot and metadata needed to interpret it.
@@ -111,10 +103,8 @@ bytes and undefined region fields are missing observations, not measured zeroes.
 ## Format references
 
 - [Initial f32 pool and snapshot contract](../../docs/cer_initial_pool_snapshot.md)
-- [Module2 u32 pool and snapshot contract](../../docs/cer_module2_pool_snapshot.md)
 
 Compatibility with a particular reader is an entry-specific observation, not an
-archive-wide promise. For example, the current Module2 analyzer checks provenance
-and checksums, accepts u32=3 cases, and uses a recorded CER path to locate its SDK
-unless the consumer supplies `--sdk-path`. Path redaction may therefore require
-consumer configuration even when the snapshot's data is otherwise unchanged.
+archive-wide promise. Archive copies do not retain original tool installation
+paths. Consumers must configure their chosen readers and SDK locations even when
+the snapshot's data is otherwise unchanged.

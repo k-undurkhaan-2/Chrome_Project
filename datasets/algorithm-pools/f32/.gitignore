@@ -1,0 +1,8 @@
+# Only static snapshot metadata is eligible for this archive.
+!case-*/value-observations.jsonl
+!case-*/windows.cersnap/frame-*/blocks.jsonl
+!case-*/windows.cersnap/frame-*/scan-blocks.jsonl
+!case-*/windows.cersnap/frame-*/sources.jsonl
+**/.writer.lock
+*.pending
+*.log
