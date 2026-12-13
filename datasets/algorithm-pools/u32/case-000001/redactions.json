@@ -1,0 +1,1646 @@
+{
+  "method": "Zero complete ASCII or UTF-16 ASCII text runs containing a screening match; clear native validity bits for every replaced byte.",
+  "payload": "windows.cersnap/frame-00000000/data.bin",
+  "previously_valid_bytes": 10480,
+  "ranges": [
+    {
+      "data_offset": 37061,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 16,
+      "previously_valid_bytes": 16,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 39798,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 37,
+      "previously_valid_bytes": 37,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 41083,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 25,
+      "previously_valid_bytes": 25,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 41127,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 63,
+      "previously_valid_bytes": 63,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 41267,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 43214,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 109,
+      "previously_valid_bytes": 109,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 43506,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 129,
+      "previously_valid_bytes": 129,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 45026,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 107,
+      "previously_valid_bytes": 107,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 49117,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 38,
+      "previously_valid_bytes": 38,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 50453,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 106,
+      "previously_valid_bytes": 106,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 53064,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 64,
+      "previously_valid_bytes": 64,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 54016,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 140,
+      "previously_valid_bytes": 140,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 54892,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 96,
+      "previously_valid_bytes": 96,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 55099,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 9,
+      "previously_valid_bytes": 9,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 55371,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 221,
+      "previously_valid_bytes": 221,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 56736,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 58,
+      "previously_valid_bytes": 58,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 56896,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 60,
+      "previously_valid_bytes": 60,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 57296,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 66,
+      "previously_valid_bytes": 66,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 57376,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 58,
+      "previously_valid_bytes": 58,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 59685,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 130,
+      "previously_valid_bytes": 130,
+      "rules": [
+        "known_local_identifier"
+      ]
+    },
+    {
+      "data_offset": 60233,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 178,
+      "previously_valid_bytes": 178,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 60809,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 35,
+      "previously_valid_bytes": 35,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 70138,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 138,
+      "previously_valid_bytes": 138,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 90361,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 80,
+      "previously_valid_bytes": 80,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 90841,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 78,
+      "previously_valid_bytes": 78,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 91069,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 78,
+      "previously_valid_bytes": 78,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 91357,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 78,
+      "previously_valid_bytes": 78,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 181207,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 109,
+      "previously_valid_bytes": 109,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 181499,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 135,
+      "previously_valid_bytes": 135,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 183019,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 107,
+      "previously_valid_bytes": 107,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 186806,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 109,
+      "previously_valid_bytes": 109,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 187098,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 131,
+      "previously_valid_bytes": 131,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 188618,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 107,
+      "previously_valid_bytes": 107,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 189309,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 189609,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 141,
+      "previously_valid_bytes": 141,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 191129,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 107,
+      "previously_valid_bytes": 107,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 240483,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 45,
+      "previously_valid_bytes": 45,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 240579,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 45,
+      "previously_valid_bytes": 45,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 240675,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 45,
+      "previously_valid_bytes": 45,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 240867,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 53,
+      "previously_valid_bytes": 53,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 240963,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 54,
+      "previously_valid_bytes": 54,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 277817,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 58,
+      "previously_valid_bytes": 58,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 277929,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 278041,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 64,
+      "previously_valid_bytes": 64,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 278153,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 278333,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 60,
+      "previously_valid_bytes": 60,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 278445,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 278557,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 57,
+      "previously_valid_bytes": 57,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 278669,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 67,
+      "previously_valid_bytes": 67,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 278781,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 58,
+      "previously_valid_bytes": 58,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 278893,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 58,
+      "previously_valid_bytes": 58,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 279813,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 67,
+      "previously_valid_bytes": 67,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 296859,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 104,
+      "previously_valid_bytes": 104,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 297019,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 109,
+      "previously_valid_bytes": 109,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 300902,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 110,
+      "previously_valid_bytes": 110,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 435229,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 77,
+      "previously_valid_bytes": 77,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 437273,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 79,
+      "previously_valid_bytes": 79,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 437789,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 78,
+      "previously_valid_bytes": 78,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 438305,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 85,
+      "previously_valid_bytes": 85,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 438433,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 85,
+      "previously_valid_bytes": 85,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 438561,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 76,
+      "previously_valid_bytes": 76,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 438689,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 76,
+      "previously_valid_bytes": 76,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 439201,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 74,
+      "previously_valid_bytes": 74,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 453252,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 453528,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 455172,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 34,
+      "previously_valid_bytes": 34,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 455252,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 545190,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 67,
+      "previously_valid_bytes": 67,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 545706,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 65,
+      "previously_valid_bytes": 65,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 545930,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 64,
+      "previously_valid_bytes": 64,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 570257,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 77,
+      "previously_valid_bytes": 77,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 571161,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 72,
+      "previously_valid_bytes": 72,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 571677,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 72,
+      "previously_valid_bytes": 72,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 571805,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 74,
+      "previously_valid_bytes": 74,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 589600,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 53,
+      "previously_valid_bytes": 53,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 590116,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 53,
+      "previously_valid_bytes": 53,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 590744,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 44,
+      "previously_valid_bytes": 44,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 613545,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 35,
+      "previously_valid_bytes": 35,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 614941,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 36,
+      "previously_valid_bytes": 36,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 636200,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 8,
+      "previously_valid_bytes": 8,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 649144,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 7,
+      "previously_valid_bytes": 7,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 649248,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 7,
+      "previously_valid_bytes": 7,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 701244,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 702404,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 24,
+      "previously_valid_bytes": 24,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 723794,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 80,
+      "previously_valid_bytes": 80,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 724050,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 76,
+      "previously_valid_bytes": 76,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 724462,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 76,
+      "previously_valid_bytes": 76,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 725230,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 79,
+      "previously_valid_bytes": 79,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 726262,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 72,
+      "previously_valid_bytes": 72,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 726626,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 72,
+      "previously_valid_bytes": 72,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 729098,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 75,
+      "previously_valid_bytes": 75,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 729354,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 75,
+      "previously_valid_bytes": 75,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 730238,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 74,
+      "previously_valid_bytes": 74,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 730494,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 74,
+      "previously_valid_bytes": 74,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 730622,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 731138,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 731394,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 72,
+      "previously_valid_bytes": 72,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 731522,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 72,
+      "previously_valid_bytes": 72,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 731906,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 771221,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 70,
+      "previously_valid_bytes": 70,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 772199,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 66,
+      "previously_valid_bytes": 66,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 773859,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 67,
+      "previously_valid_bytes": 67,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 773971,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 70,
+      "previously_valid_bytes": 70,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 774083,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 67,
+      "previously_valid_bytes": 67,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 774195,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 62,
+      "previously_valid_bytes": 62,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 774643,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 60,
+      "previously_valid_bytes": 60,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 775159,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 65,
+      "previously_valid_bytes": 65,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 775675,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 821660,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 65,
+      "previously_valid_bytes": 65,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 975035,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 237,
+      "previously_valid_bytes": 237,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 986281,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 404,
+      "previously_valid_bytes": 404,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 997992,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 189,
+      "previously_valid_bytes": 189,
+      "rules": [
+        "known_local_identifier"
+      ]
+    },
+    {
+      "data_offset": 1036542,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 139,
+      "previously_valid_bytes": 139,
+      "rules": [
+        "known_local_identifier"
+      ]
+    },
+    {
+      "data_offset": 1127561,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 189,
+      "previously_valid_bytes": 189,
+      "rules": [
+        "known_local_identifier"
+      ]
+    },
+    {
+      "data_offset": 1360597,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 72,
+      "previously_valid_bytes": 72,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1361237,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1361625,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 74,
+      "previously_valid_bytes": 74,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1362141,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 81,
+      "previously_valid_bytes": 81,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1364829,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1365213,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1365617,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 76,
+      "previously_valid_bytes": 76,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1366133,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 75,
+      "previously_valid_bytes": 75,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1413837,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 70,
+      "previously_valid_bytes": 70,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1414353,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 68,
+      "previously_valid_bytes": 68,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1414981,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 68,
+      "previously_valid_bytes": 68,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1415609,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1416013,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1416529,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 68,
+      "previously_valid_bytes": 68,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1416821,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1417045,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 1552732,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 2132833,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 21,
+      "previously_valid_bytes": 21,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 2265671,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 8,
+      "previously_valid_bytes": 8,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 2265701,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 10,
+      "previously_valid_bytes": 10,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 2383454,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 67,
+      "previously_valid_bytes": 67,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 2418316,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 49,
+      "previously_valid_bytes": 49,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 2950429,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 11,
+      "previously_valid_bytes": 11,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 4025511,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 35,
+      "previously_valid_bytes": 35,
+      "rules": [
+        "windows_path"
+      ]
+    }
+  ],
+  "redacted_bytes": 10480,
+  "schema": "algorithm-pool-redactions/v1",
+  "validity": "windows.cersnap/frame-00000000/valid.bin"
+}

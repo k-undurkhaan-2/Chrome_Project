@@ -1,0 +1,3050 @@
+{
+  "method": "Zero complete ASCII or UTF-16 ASCII text runs containing a screening match; clear native validity bits for every replaced byte.",
+  "payload": "windows.cersnap/frame-00000000/data.bin",
+  "previously_valid_bytes": 20316,
+  "ranges": [
+    {
+      "data_offset": 242541,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 168,
+      "previously_valid_bytes": 168,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 517307,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 534502,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 1056216,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 14,
+      "previously_valid_bytes": 14,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3191649,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 37,
+      "previously_valid_bytes": 37,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3192934,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 25,
+      "previously_valid_bytes": 25,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3192978,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 63,
+      "previously_valid_bytes": 63,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3193118,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 73,
+      "previously_valid_bytes": 73,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3195073,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 87,
+      "previously_valid_bytes": 87,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3195365,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 107,
+      "previously_valid_bytes": 107,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3265582,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 117,
+      "previously_valid_bytes": 117,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3269494,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 4,
+      "previously_valid_bytes": 4,
+      "rules": [
+        "known_local_identifier"
+      ]
+    },
+    {
+      "data_offset": 3269653,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 215,
+      "previously_valid_bytes": 215,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3270188,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 62,
+      "previously_valid_bytes": 62,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3270426,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 62,
+      "previously_valid_bytes": 62,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3270586,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 60,
+      "previously_valid_bytes": 60,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3272806,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 80,
+      "previously_valid_bytes": 80,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3278956,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 63,
+      "previously_valid_bytes": 63,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3290236,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 117,
+      "previously_valid_bytes": 117,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3290536,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 137,
+      "previously_valid_bytes": 137,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 3305182,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 137,
+      "previously_valid_bytes": 137,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3305734,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 153,
+      "previously_valid_bytes": 153,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3306206,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 145,
+      "previously_valid_bytes": 145,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3307742,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 137,
+      "previously_valid_bytes": 137,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3314017,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 94,
+      "previously_valid_bytes": 94,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3317462,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3317717,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 27,
+      "previously_valid_bytes": 27,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3374150,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3386816,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3387254,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3758344,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3774177,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3775253,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3775769,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3776285,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3776801,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3777317,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3777833,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3778349,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3778865,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3779381,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3912507,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3994707,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 3995402,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 119,
+      "previously_valid_bytes": 119,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 4900685,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 21,
+      "previously_valid_bytes": 21,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 6338308,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 141,
+      "previously_valid_bytes": 141,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 6338484,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 141,
+      "previously_valid_bytes": 141,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 6342648,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 45,
+      "previously_valid_bytes": 45,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 6342704,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 46,
+      "previously_valid_bytes": 46,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 13763985,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 14,
+      "previously_valid_bytes": 14,
+      "rules": [
+        "user_directory"
+      ]
+    },
+    {
+      "data_offset": 14039849,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 84,
+      "previously_valid_bytes": 84,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 14040557,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 89,
+      "previously_valid_bytes": 89,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 14040801,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 94,
+      "previously_valid_bytes": 94,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 15801550,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 15801698,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 66,
+      "previously_valid_bytes": 66,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 18734744,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 141,
+      "previously_valid_bytes": 141,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 23634400,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 70,
+      "previously_valid_bytes": 70,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 23634944,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 70,
+      "previously_valid_bytes": 70,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 23643460,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 90,
+      "previously_valid_bytes": 90,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 23643844,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 90,
+      "previously_valid_bytes": 90,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 23645036,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 37,
+      "previously_valid_bytes": 37,
+      "rules": [
+        "url",
+        "user_directory"
+      ]
+    },
+    {
+      "data_offset": 23648612,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 90,
+      "previously_valid_bytes": 90,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 26502592,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 90,
+      "previously_valid_bytes": 90,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 26564192,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 501,
+      "previously_valid_bytes": 501,
+      "rules": [
+        "url",
+        "user_directory"
+      ]
+    },
+    {
+      "data_offset": 26564708,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 90,
+      "previously_valid_bytes": 90,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 26581208,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 429,
+      "previously_valid_bytes": 429,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 26581768,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 36,
+      "previously_valid_bytes": 36,
+      "rules": [
+        "url",
+        "user_directory"
+      ]
+    },
+    {
+      "data_offset": 26581904,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 90,
+      "previously_valid_bytes": 90,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 26584720,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 90,
+      "previously_valid_bytes": 90,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 26695139,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 85,
+      "previously_valid_bytes": 85,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 30203634,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 58,
+      "previously_valid_bytes": 58,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 30203902,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 59,
+      "previously_valid_bytes": 59,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 30203962,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 55,
+      "previously_valid_bytes": 55,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 30204030,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 50,
+      "previously_valid_bytes": 50,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 30204158,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 53,
+      "previously_valid_bytes": 53,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 30204238,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 67,
+      "previously_valid_bytes": 67,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 30204418,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 57,
+      "previously_valid_bytes": 57,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 34422837,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 41,
+      "previously_valid_bytes": 41,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40374882,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 53,
+      "previously_valid_bytes": 53,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40374936,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40811508,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 37,
+      "previously_valid_bytes": 37,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40812739,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 40,
+      "previously_valid_bytes": 40,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40813807,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 65,
+      "previously_valid_bytes": 65,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40813875,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 64,
+      "previously_valid_bytes": 64,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40814287,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 50,
+      "previously_valid_bytes": 50,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40814340,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 40814412,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 68,
+      "previously_valid_bytes": 68,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 43031358,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 37,
+      "previously_valid_bytes": 37,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 43032589,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 40,
+      "previously_valid_bytes": 40,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 43033657,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 65,
+      "previously_valid_bytes": 65,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 43033725,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 64,
+      "previously_valid_bytes": 64,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 43034137,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 50,
+      "previously_valid_bytes": 50,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 43034190,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 43034262,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 68,
+      "previously_valid_bytes": 68,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 46419964,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 53,
+      "previously_valid_bytes": 53,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 46420018,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 47172088,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 25,
+      "previously_valid_bytes": 25,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 47935461,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 36,
+      "previously_valid_bytes": 36,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 48360881,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 7,
+      "previously_valid_bytes": 7,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 50122964,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 147,
+      "previously_valid_bytes": 147,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 50482159,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 43,
+      "previously_valid_bytes": 43,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 50605639,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 50605783,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 43,
+      "previously_valid_bytes": 43,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 50605895,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 43,
+      "previously_valid_bytes": 43,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 50607306,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 50607370,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 50712180,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 192,
+      "previously_valid_bytes": 192,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 50825493,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 62,
+      "previously_valid_bytes": 62,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 53894405,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 5,
+      "previously_valid_bytes": 5,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 57155084,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 60678813,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 66,
+      "previously_valid_bytes": 66,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 60684637,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 106,
+      "previously_valid_bytes": 106,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 60690985,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 40,
+      "previously_valid_bytes": 40,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 60691032,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 43,
+      "previously_valid_bytes": 43,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 60691080,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 43,
+      "previously_valid_bytes": 43,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 60705283,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 60705427,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 25,
+      "previously_valid_bytes": 25,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 60706683,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 25,
+      "previously_valid_bytes": 25,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 60707455,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 24,
+      "previously_valid_bytes": 24,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 60708087,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 25,
+      "previously_valid_bytes": 25,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 60710191,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 24,
+      "previously_valid_bytes": 24,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 60803536,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 157,
+      "previously_valid_bytes": 157,
+      "rules": [
+        "known_local_identifier",
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 60863919,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 76,
+      "previously_valid_bytes": 76,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 60957419,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 18,
+      "previously_valid_bytes": 18,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61082266,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 34,
+      "previously_valid_bytes": 34,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61082327,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61084130,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 45,
+      "previously_valid_bytes": 45,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61122418,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 84,
+      "previously_valid_bytes": 84,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61122530,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 43,
+      "previously_valid_bytes": 43,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61123382,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 50,
+      "previously_valid_bytes": 50,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61123672,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 91,
+      "previously_valid_bytes": 91,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61123786,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 94,
+      "previously_valid_bytes": 94,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61123896,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 86,
+      "previously_valid_bytes": 86,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61137918,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 80,
+      "previously_valid_bytes": 80,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61138302,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 69,
+      "previously_valid_bytes": 69,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61140318,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 75,
+      "previously_valid_bytes": 75,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61140414,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61150853,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 20,
+      "previously_valid_bytes": 20,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61151209,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 16,
+      "previously_valid_bytes": 16,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61188232,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 89,
+      "previously_valid_bytes": 89,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61307076,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 145,
+      "previously_valid_bytes": 145,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61307339,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 253,
+      "previously_valid_bytes": 253,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61307875,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 370,
+      "previously_valid_bytes": 370,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61315552,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 26,
+      "previously_valid_bytes": 26,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61316219,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 22,
+      "previously_valid_bytes": 22,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61327763,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 35,
+      "previously_valid_bytes": 35,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 61392891,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 29,
+      "previously_valid_bytes": 29,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61392939,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 24,
+      "previously_valid_bytes": 24,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61394135,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 29,
+      "previously_valid_bytes": 29,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61394183,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 24,
+      "previously_valid_bytes": 24,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61409475,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 52,
+      "previously_valid_bytes": 52,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61423692,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 44,
+      "previously_valid_bytes": 44,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61423772,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 47,
+      "previously_valid_bytes": 47,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 61898885,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 91,
+      "previously_valid_bytes": 91,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 62131802,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 248,
+      "previously_valid_bytes": 248,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 62807795,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 54,
+      "previously_valid_bytes": 54,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63267855,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63334759,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63637612,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 136,
+      "previously_valid_bytes": 136,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63642912,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 140,
+      "previously_valid_bytes": 140,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63646346,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 140,
+      "previously_valid_bytes": 140,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63648530,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 152,
+      "previously_valid_bytes": 152,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63649022,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 109,
+      "previously_valid_bytes": 109,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63650366,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 136,
+      "previously_valid_bytes": 136,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63650526,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 82,
+      "previously_valid_bytes": 82,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63652289,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 136,
+      "previously_valid_bytes": 136,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63795127,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 63,
+      "previously_valid_bytes": 63,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 63819133,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 136,
+      "previously_valid_bytes": 136,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 64114700,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 70,
+      "previously_valid_bytes": 70,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 64578930,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 64579185,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 27,
+      "previously_valid_bytes": 27,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 64688873,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 161,
+      "previously_valid_bytes": 161,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 65234810,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 137,
+      "previously_valid_bytes": 137,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 66030181,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 37,
+      "previously_valid_bytes": 37,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 66034984,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 40,
+      "previously_valid_bytes": 40,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 66038957,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 37,
+      "previously_valid_bytes": 37,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 68881765,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 68922110,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 29,
+      "previously_valid_bytes": 29,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 68930916,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 68949961,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 43,
+      "previously_valid_bytes": 43,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 68986911,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 27,
+      "previously_valid_bytes": 27,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 69124002,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 330,
+      "previously_valid_bytes": 330,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 69329115,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 137,
+      "previously_valid_bytes": 137,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 69340308,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 70,
+      "previously_valid_bytes": 70,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 69340404,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 16,
+      "previously_valid_bytes": 16,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 69772666,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 160,
+      "previously_valid_bytes": 160,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 73581176,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 73887329,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 68,
+      "previously_valid_bytes": 68,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 73887449,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 68,
+      "previously_valid_bytes": 68,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 74013113,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 141,
+      "previously_valid_bytes": 141,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 74016860,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 141,
+      "previously_valid_bytes": 141,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 78288539,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 4,
+      "previously_valid_bytes": 4,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 79070173,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 4,
+      "previously_valid_bytes": 4,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 80569516,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 4,
+      "previously_valid_bytes": 4,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 82222283,
+      "encodings": [
+        "UTF-16LE"
+      ],
+      "length": 28,
+      "previously_valid_bytes": 28,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 82726823,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 91,
+      "previously_valid_bytes": 91,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 82727191,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 63,
+      "previously_valid_bytes": 63,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 82754891,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 17,
+      "previously_valid_bytes": 17,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 115489370,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 91,
+      "previously_valid_bytes": 91,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 115489738,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 63,
+      "previously_valid_bytes": 63,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 115491586,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 54,
+      "previously_valid_bytes": 54,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 115886815,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 33,
+      "previously_valid_bytes": 33,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115886855,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 97,
+      "previously_valid_bytes": 97,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115887275,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 32,
+      "previously_valid_bytes": 32,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115887339,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 43,
+      "previously_valid_bytes": 43,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115887395,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 20,
+      "previously_valid_bytes": 20,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115887759,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 45,
+      "previously_valid_bytes": 45,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115887831,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 47,
+      "previously_valid_bytes": 47,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115887879,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 62,
+      "previously_valid_bytes": 62,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115888315,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 52,
+      "previously_valid_bytes": 52,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115888395,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 130,
+      "previously_valid_bytes": 130,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 115910949,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 42,
+      "previously_valid_bytes": 42,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116045940,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 51,
+      "previously_valid_bytes": 51,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116059805,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 71,
+      "previously_valid_bytes": 71,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116066789,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 46,
+      "previously_valid_bytes": 46,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116071691,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 60,
+      "previously_valid_bytes": 60,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116073173,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 57,
+      "previously_valid_bytes": 57,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116073333,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116073373,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116073413,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 51,
+      "previously_valid_bytes": 51,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116075937,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 57,
+      "previously_valid_bytes": 57,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116123760,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 35,
+      "previously_valid_bytes": 35,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116182760,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 60,
+      "previously_valid_bytes": 60,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116340882,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 46,
+      "previously_valid_bytes": 46,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116340953,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 79,
+      "previously_valid_bytes": 79,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116341925,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 79,
+      "previously_valid_bytes": 79,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116342114,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116365380,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 63,
+      "previously_valid_bytes": 63,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116393518,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 256,
+      "previously_valid_bytes": 256,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116412145,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 16,
+      "previously_valid_bytes": 16,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 116420497,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 50,
+      "previously_valid_bytes": 50,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116422645,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 56,
+      "previously_valid_bytes": 56,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116422709,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 30,
+      "previously_valid_bytes": 30,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116446426,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 50,
+      "previously_valid_bytes": 50,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116453333,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 18,
+      "previously_valid_bytes": 18,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116455425,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 53,
+      "previously_valid_bytes": 53,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116465739,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 113,
+      "previously_valid_bytes": 113,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116465915,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 30,
+      "previously_valid_bytes": 30,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116468604,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 64,
+      "previously_valid_bytes": 64,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116477376,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 78,
+      "previously_valid_bytes": 78,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116506043,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 4,
+      "previously_valid_bytes": 4,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 116506573,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 4,
+      "previously_valid_bytes": 4,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 116507127,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 4,
+      "previously_valid_bytes": 4,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 116769882,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 52,
+      "previously_valid_bytes": 52,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 116769938,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 39,
+      "previously_valid_bytes": 39,
+      "rules": [
+        "google_api_key"
+      ]
+    },
+    {
+      "data_offset": 117060477,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 50,
+      "previously_valid_bytes": 50,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117093195,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 60,
+      "previously_valid_bytes": 60,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117095295,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 40,
+      "previously_valid_bytes": 40,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117107166,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 105,
+      "previously_valid_bytes": 105,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117124320,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 57,
+      "previously_valid_bytes": 57,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117163197,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 41,
+      "previously_valid_bytes": 41,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117164303,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 27,
+      "previously_valid_bytes": 27,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117223959,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 203,
+      "previously_valid_bytes": 203,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117228784,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 33,
+      "previously_valid_bytes": 33,
+      "rules": [
+        "user_directory"
+      ]
+    },
+    {
+      "data_offset": 117291733,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 37,
+      "previously_valid_bytes": 37,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117363642,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 41,
+      "previously_valid_bytes": 41,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 117541362,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 65,
+      "previously_valid_bytes": 65,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117552681,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 24,
+      "previously_valid_bytes": 24,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117655837,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 10,
+      "previously_valid_bytes": 10,
+      "rules": [
+        "windows_path"
+      ]
+    },
+    {
+      "data_offset": 117673140,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 46,
+      "previously_valid_bytes": 46,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117673228,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 45,
+      "previously_valid_bytes": 45,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117673404,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 75,
+      "previously_valid_bytes": 75,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117677532,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 54,
+      "previously_valid_bytes": 54,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 117984971,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 220,
+      "previously_valid_bytes": 220,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 118094996,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 59,
+      "previously_valid_bytes": 59,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 118125745,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 41,
+      "previously_valid_bytes": 41,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 118125793,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 58,
+      "previously_valid_bytes": 58,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 118405845,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 34,
+      "previously_valid_bytes": 34,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 118506429,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 54,
+      "previously_valid_bytes": 54,
+      "rules": [
+        "url"
+      ]
+    },
+    {
+      "data_offset": 120195898,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 91,
+      "previously_valid_bytes": 91,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 120196266,
+      "encodings": [
+        "bytes"
+      ],
+      "length": 63,
+      "previously_valid_bytes": 63,
+      "rules": [
+        "email"
+      ]
+    },
+    {
+      "data_offset": 121713050,
+      "encodings": [
+        "UTF-16BE",
+        "UTF-16LE"
+      ],
+      "length": 35,
+      "previously_valid_bytes": 35,
+      "rules": [
+        "windows_path"
+      ]
+    }
+  ],
+  "redacted_bytes": 20316,
+  "schema": "algorithm-pool-redactions/v1",
+  "validity": "windows.cersnap/frame-00000000/valid.bin"
+}

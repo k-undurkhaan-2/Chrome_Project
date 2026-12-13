@@ -1,0 +1,259 @@
+{
+  "annotation": {
+    "file": "annotation.json",
+    "other_candidates": "unlabeled",
+    "positive_labels": 1,
+    "recall_status": "in_pool",
+    "status": "labeled"
+  },
+  "case_id": "case-000008",
+  "collector": {
+    "cer_sha256": "6b71a58c0ec8ab4d012f49b17987ef73a79c57571f2d37a7eae792506b29169e",
+    "dll_sha256": "310dbae778ce920701810133165215cd726d0f28d5db627b9ed476e9741dffbb",
+    "module": "Module2",
+    "snapshot_version": 3,
+    "tool_version": "0.7.0"
+  },
+  "completeness": {
+    "capture_complete": false,
+    "complete": false,
+    "discovery_complete": true,
+    "eligible_for_complete_pool_evaluation": true,
+    "region_metadata_complete": true
+  },
+  "counts": {
+    "candidates": 620298,
+    "scalar_observations_affected_by_redaction": 0,
+    "value_observations": {
+      "affects_completeness": false,
+      "changed": 124983,
+      "file": "value-observations.jsonl",
+      "sha256": "043be8a517eb201e22ebb59b8bbb3ff46998babba03269c87f25f7553fa31fab",
+      "unchanged": 495315,
+      "unknown": 0
+    }
+  },
+  "files": [
+    {
+      "bytes": 368,
+      "path": "annotation.json",
+      "sha256": "cce1dfd0dd83e04d90746378a97b413bf3075d1c139ab418c20b7e74285f0821"
+    },
+    {
+      "bytes": 2159,
+      "path": "capture.json",
+      "sha256": "11e7f158792d67d573384345cf41f9bf3350804e8d4dd6c3b2c6f56a8a982f37"
+    },
+    {
+      "bytes": 4962384,
+      "path": "initial-pool.bin",
+      "sha256": "9709b1552272220d1b5da52d7c001be7bb0216fa2bfda12b61735b2a151415ea"
+    },
+    {
+      "bytes": 233,
+      "path": "operation.json",
+      "sha256": "e8b06761cf65bb4cb4a7a03f98733712d172e950b2e8cd20cd70921d4594e7b7"
+    },
+    {
+      "bytes": 49876,
+      "path": "redactions.json",
+      "sha256": "0c77584dd581ba878176f57420d64d963720bd1ce7ffc2bbd9dd225f356d20fc"
+    },
+    {
+      "bytes": 95,
+      "path": "region-capability.json",
+      "sha256": "c6a9e20007ff55cc5f177da803c88942975ee030b7e8f3dce94803fb05e4af8d"
+    },
+    {
+      "bytes": 591,
+      "path": "request.json",
+      "sha256": "499591b9613c7ed0501c87f6e7fb96a78248a18cde9f4599607e92f42da69765"
+    },
+    {
+      "bytes": 1220,
+      "path": "scan.json",
+      "sha256": "0a7802af06fa4986c05b08f8cfa133670409fb4e919c16ce78749a7d90193a33"
+    },
+    {
+      "bytes": 182,
+      "path": "snapshot-request.json",
+      "sha256": "c76496579a1f645287205e285b8b8c68edc95a59737860a3b7fd295cb6f0f5dd"
+    },
+    {
+      "bytes": 190460843,
+      "path": "value-observations.jsonl",
+      "sha256": "043be8a517eb201e22ebb59b8bbb3ff46998babba03269c87f25f7553fa31fab"
+    },
+    {
+      "bytes": 19045055,
+      "path": "windows.cersnap/frame-00000000/blocks.jsonl",
+      "sha256": "438281e186f4c208ce3b9fdeea5d9d66727403fb2d664b4adb63d36f20fe8805"
+    },
+    {
+      "bytes": 120466564,
+      "path": "windows.cersnap/frame-00000000/data.bin",
+      "sha256": "02fbb58e5799431b9f49337b36cd6c7ee626b56013c4211793045308c7bd0915"
+    },
+    {
+      "bytes": 7443576,
+      "path": "windows.cersnap/frame-00000000/discovery.bin",
+      "sha256": "875204c832de35ac8cf4822b05f5357cfd200e2eed03fd28df6c138386e68eac"
+    },
+    {
+      "bytes": 867777,
+      "path": "windows.cersnap/frame-00000000/frame.json",
+      "sha256": "ecf3af776e57cd0d840694613b81fc69c544d425e5142175a46a34fa4fc150b7"
+    },
+    {
+      "bytes": 354571,
+      "path": "windows.cersnap/frame-00000000/scan-blocks.jsonl",
+      "sha256": "a3036bba93feab0ecfa70170f508fdec0864a6e8c74f53539a0e2bb2b6abdb7f"
+    },
+    {
+      "bytes": 29774304,
+      "path": "windows.cersnap/frame-00000000/selection.bin",
+      "sha256": "072947a79e4f85b078a52566ceca7cbc401b9933cad37653ee4fdbbd2bf8a3f9"
+    },
+    {
+      "bytes": 0,
+      "path": "windows.cersnap/frame-00000000/sources.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15113444,
+      "path": "windows.cersnap/frame-00000000/valid.bin",
+      "sha256": "277e606b61967310b31b138b4e57e3d093800ae129c6710d6cd4f6c44446e479"
+    },
+    {
+      "bytes": 615,
+      "path": "windows.cersnap/manifest.json",
+      "sha256": "31e1a14f42f42097e7b52d54da5d966eafb19b4f183ad1d1eb7aad0f855bf477"
+    }
+  ],
+  "purpose": "archival",
+  "query": {
+    "after": 256,
+    "alignment": 1,
+    "before": 256,
+    "end": "0xFFFFFFFFFFFFFFFF",
+    "epsilon": 0,
+    "mode": "exact",
+    "start": "0x0000000000000000",
+    "value": "3",
+    "value_type": "u32"
+  },
+  "sanitization": {
+    "addresses_modified": false,
+    "creation_time_and_scan_handle": "Synthetic integer 1, preserving original field types.",
+    "fields_changed": [
+      "blocks.jsonl.finished_us",
+      "blocks.jsonl.started_us",
+      "capture.json.provenance.cer_path",
+      "capture.json.provenance.dll_path",
+      "capture.json.provenance.host_pid",
+      "capture.json.provenance.run_id",
+      "capture.json.provenance.target_creation_time",
+      "capture.json.provenance.target_pid",
+      "frame.json.finished_us",
+      "frame.json.region_query.finished_us",
+      "frame.json.region_query.started_us",
+      "frame.json.scan.creation_time",
+      "frame.json.scan.finished_us",
+      "frame.json.scan.options.snapshot_root",
+      "frame.json.scan.pid",
+      "frame.json.scan.started_us",
+      "frame.json.scheduled_us",
+      "frame.json.started_us",
+      "manifest.json.identity.creation_time",
+      "manifest.json.identity.pid",
+      "manifest.json.request.output",
+      "operation.json.run_id",
+      "region-capability.json.finished_us",
+      "region-capability.json.started_us",
+      "request.json.cer_path",
+      "request.json.dll_path",
+      "request.json.output_directory",
+      "request.json.run_id",
+      "request.json.target_creation_time",
+      "request.json.target_pid",
+      "scan-blocks.jsonl.finished_us",
+      "scan-blocks.jsonl.started_us",
+      "scan.json.native.handle",
+      "scan.json.native.metadata.creation_time",
+      "scan.json.native.metadata.finished_us",
+      "scan.json.native.metadata.options.snapshot_root",
+      "scan.json.native.metadata.pid",
+      "scan.json.native.metadata.started_us",
+      "snapshot-request.json.output",
+      "value-observations.jsonl.captured.intervals[].finished_us",
+      "value-observations.jsonl.captured.intervals[].started_us",
+      "value-observations.jsonl.discovery.finished_us",
+      "value-observations.jsonl.discovery.started_us"
+    ],
+    "losses": [
+      "Matched text runs are unavailable as observations.",
+      "Original process identity, local paths and absolute times are unavailable.",
+      "No session grouping or independence is asserted."
+    ],
+    "paths": "Relative archive paths and generic executable names; tools are not included.",
+    "payload_bytes_modified": true,
+    "pid": "Case-local synthetic target PID; synthetic host PID is target plus 1000000.",
+    "previously_valid_bytes_redacted": 19781,
+    "reader_behavior": "Native validity bits exclude replacement bytes. No separate redaction-mask support is required.",
+    "redacted_bytes": 19781,
+    "redactions": "redactions.json",
+    "run_id": "Anonymous case identifier, consistent across request and provenance.",
+    "statistics": "Recompute public readable-byte and valid-record counts, value observations, completeness, member lengths and hashes. Read-attempt and read-transferred counters remain historical collection measurements.",
+    "timestamps": "One private per-case origin is subtracted from point timestamps; durations and relative intervals remain unchanged.",
+    "validity_masks_modified": true
+  },
+  "schema": "algorithm-pool-archive/v1",
+  "screening": {
+    "encodings": [
+      "ASCII text runs",
+      "UTF-16LE ASCII text runs",
+      "UTF-16BE ASCII text runs"
+    ],
+    "limitation": "Bounded pattern screening does not prove absence of all sensitive information, arbitrary encodings, compressed content or unstructured secrets.",
+    "metadata_string_values_checked": true,
+    "rules": [
+      "aws_access_key",
+      "credential_assignment",
+      "email",
+      "github_token",
+      "google_api_key",
+      "jwt",
+      "known_local_identifier",
+      "private_key",
+      "service_token",
+      "url",
+      "user_directory",
+      "windows_path"
+    ],
+    "typed_members": "Pool, selection and discovery records are structurally verified numeric data; validity is a derived bitmap.",
+    "unresolved_matches": 0
+  },
+  "series": "u32",
+  "session_group": null,
+  "validation": {
+    "candidate_mapping_and_annotations_preserved": true,
+    "original_native_snapshot": {
+      "tool": "cer 0.7.0",
+      "verified": true
+    },
+    "original_observations_match_payload_and_masks": true,
+    "public_native_snapshot": {
+      "executable_sha256": "6b71a58c0ec8ab4d012f49b17987ef73a79c57571f2d37a7eae792506b29169e",
+      "tool": "cer 0.7.0",
+      "verified": true
+    },
+    "public_observations_equal_original": true,
+    "public_python_sdk": {
+      "frames": 1,
+      "sdk_sha256": "a42f2e3a8b6f4b2b6a8806cbae370488231c96debe4ac427012be3fe43fca134",
+      "verified": true
+    },
+    "raw_source_files_unchanged": true,
+    "unchanged_bytes_outside_redaction_ranges": true
+  }
+}

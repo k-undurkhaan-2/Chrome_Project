@@ -1,0 +1,8 @@
+# Reassembled archives and expanded datasets belong in local reports.
+*.zip
+case-*/windows.cersnap/
+case-*/initial-pool.bin
+case-*/value-observations.jsonl
+**/.writer.lock
+*.pending
+*.log

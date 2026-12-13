@@ -12,7 +12,9 @@ manage data splits, training, evaluation, and interpretation of results.
 References to collection or analysis tools describe the data's origin and format;
 they do not make those tools a required or managed training environment.
 
-The [f32 archive](f32/README.md) contains the first curated series. Its catalog and
+The [f32 archive](f32/README.md) contains the first curated series. The
+[u32 archive](u32/README.md) adds labeled Module2 pools as lossless ZIP parts
+with documented payload redaction and native validity masks. Their catalogs and
 per-case metadata record selection, sanitization, completeness, and validation.
 
 ## Location and contents
