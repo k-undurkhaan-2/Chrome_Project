@@ -1,9 +1,9 @@
 # Module2 u32 candidate-pool archive
 
-This series contains 16 sanitized CER V3 candidate pools from exact
-u32=3 scans, with 11,057,059 candidate records and 16 operator-confirmed
+This series contains 19 sanitized CER V3 candidate pools from exact
+u32=3 scans, with 12,437,599 candidate records and 19 operator-confirmed
 positive labels. Only captures whose annotation status is `labeled` are included.
-The inventory contained 19 u32 captures; one `unlabeled` and two `pending`
+The inventory contained 23 u32 captures; one `unlabeled` and three `pending`
 captures are excluded. Each selected pool is retained in full, including the
 other candidates, which remain unlabeled rather than confirmed negatives.
 
@@ -16,7 +16,7 @@ data splits, training and evaluation. See the [shared archive policy](../README.
 `catalog.json` identifies every case, its counts, completeness, and ordered ZIP
 parts. `SHA256SUMS.txt` covers every other published file in this series,
 including documentation and Git rules. Each part is at most 90 MiB. There are
-16 parts totaling 792,228,536 compressed bytes.
+19 parts totaling 929,174,537 compressed bytes.
 Even a one-part case uses the `.zip.part001` suffix; larger archives continue
 with `.part002`, `.part003`, and so on. Parts are pieces of one ordinary ZIP,
 not independently extractable ZIP files. No Git LFS client is required.
@@ -96,15 +96,15 @@ of this archive, not authenticity of the original memory capture.
 `initial-pool.bin` contains sorted little-endian u64 addresses without a header.
 The discovery value is the four bytes `03 00 00 00`. Candidate keys use
 `address:<16-digit-uppercase-hex>:04`. For matching the confirmed positive, use
-the candidate identified by `annotation.json`. All 16 positive addresses occur
+the candidate identified by `annotation.json`. All 19 positive addresses occur
 in their corresponding initial pools; other candidates are not negative labels.
 
 | Property | Complete cases | Incomplete cases |
 | --- | ---: | ---: |
-| Candidate discovery | 15 | 1 |
-| Window-byte availability | 0 | 16 |
-| Region metadata | 16 | 0 |
-| All three | 0 | 16 |
+| Candidate discovery | 18 | 1 |
+| Window-byte availability | 0 | 19 |
+| Region metadata | 19 | 0 |
+| All three | 0 | 19 |
 
 `eligible_for_complete_pool_evaluation` describes discovery coverage only.
 Respect the native byte-validity bitmap and `win32.valid_fields`; unavailable
@@ -131,8 +131,8 @@ are unavailable observations and must never be treated as measured values.
 Existing CER readers honor these native validity bits; a separate mask adapter
 is not required.
 
-Across this series, 345,256 payload bytes were replaced,
-including 345,255 previously valid bytes.
+Across this series, 412,294 payload bytes were replaced,
+including 412,293 previously valid bytes.
 9 candidate scalar observations
 were affected. Candidate addresses, selection/window mappings, discovery values,
 annotations and region address relationships are preserved. Payload bytes outside
